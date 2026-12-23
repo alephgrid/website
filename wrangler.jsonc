@@ -1,0 +1,14 @@
+// Cloudflare Workers static hosting for the public site.
+// Nothing deploys on a push until the repository is connected in the Cloudflare dashboard.
+// By hand: npm ci && npm run build && npx wrangler deploy
+// Production serves https://alephgrid.dev (custom domain attached to this
+// Worker in the dashboard; apex + www). SITE_BASE stays "/".
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "alephgrid-site",
+  "compatibility_date": "2026-10-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  }
+}

@@ -1,0 +1,73 @@
+# Alephgrid website
+
+Public site: landing, install, releases, docs and blog. Astro + [Starlight](https://starlight.astro.build/)
+(docs + blog chrome) with custom landing pages. The product itself,
+its browser client included, is in [alephgrid/alephgrid](https://github.com/alephgrid/alephgrid).
+
+## Develop
+
+Requires Node.js 22.23.4 or newer (Astro 7 refuses to start on older versions). Cloudflare
+Workers Builds' default Node (24.x) already satisfies this.
+
+```bash
+npm ci
+npm run dev        # http://localhost:4321/
+npm run build      # static output in dist/
+npm run preview
+```
+
+## Deployment and the custom domain
+
+Hosting is **Cloudflare Workers static assets** (`wrangler.jsonc`).
+
+- **By hand:** `npm ci && npm run build && npx wrangler deploy`. This uploads `dist/` to the Worker
+  `alephgrid-site`, which serves <https://alephgrid.dev> (the domain is set on the Worker in the
+  Cloudflare dashboard, not here).
+- **On a push, if wanted:** Workers & Pages → the Worker → Settings → Builds → connect this
+  repository, root directory `/`, build command `npm ci && npm run build`, deploy command
+  `npx wrangler deploy`, no watch paths.
+- `SITE_URL` changes the address in links and the sitemap, for previews.
+- `SITE_BASE` defaults to `/`; set it only for a host that serves under a subpath (e.g. a
+  GitHub Pages project site). Every internal link is base-relative either way.
+
+## Honesty rules
+
+- `src/data/releases.json` is the single source of truth for install/download UI. A channel shows
+  as ready **only** when `published: true` with real artifacts; never make a channel look ready by
+  editing page copy.
+- No fabricated stats, logos, sponsor lists or benchmark counters. Pictures are captures of
+  the real app in `src/assets/home/`. A picture of unreleased work carries the `Preview` mark,
+  which is explained once under the hero buttons. Drop the mark when the version ships.
+- The support page carries no payment link until a verified funding recipient exists.
+
+## Content layout
+
+- `src/pages/*.astro` — landing, install, releases, contribute, support (marketing chrome).
+- `src/content/docs/docs/**` — documentation (Starlight chrome, sidebar in `astro.config.mjs`).
+- `src/content/docs/blog/**` — blog posts (starlight-blog; add `title`, `date`, `authors`, `excerpt`).
+- `src/components/` — header, footer and code boxes used by every page; `docs/` holds the Starlight
+  overrides (header, theme, page frame, phone menu).
+- Styles: `src/styles/tokens.css` (colours, fonts, spacing), `chrome.css` (header and footer),
+  `site.css` (marketing pages), `custom.css` (docs and blog). Black and white with one emerald
+  accent. Dark by default; the docs also offer light.
+- Fonts: Geist and Geist Mono in `src/fonts/`, with their OFL licence.
+- Share picture: edit `scripts/og.html`, then `PLAYWRIGHT_FROM=../alephgrid/web/package.json npm run og`.
+  Playwright comes from a checkout of the product repository beside this one.
+- Icons: `npm run icons`, from `public/favicon.svg`.
+
+## What comes from the product repository
+
+These are copies. When the product changes, change them here too.
+
+| Here | Source in `alephgrid/alephgrid` |
+| --- | --- |
+| `src/content/docs/docs/**` | Written for the site. The long guides it links to are in `docs/` there |
+| `src/data/functions.json` | `crates/alephgrid-core/data/function_catalog.json` |
+| `src/data/releases.json` | Each release's version, files and SHA-256 sums |
+| `public/.well-known/mcp/server.json` | The entry in the MCP registry |
+| `src/assets/alephgrid-*.svg`, `public/favicon.svg` | `assets/brand/` |
+| `src/assets/home/` | Pictures of the running app |
+
+## Licence
+
+Apache-2.0, see `LICENSE`. The Geist fonts are under the SIL Open Font License, see `src/fonts/OFL-Geist.txt`.
