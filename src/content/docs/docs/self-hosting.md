@@ -9,7 +9,7 @@ owner, editor or viewer roles.
 
 :::note[Container image]
 `ghcr.io/alephgrid/alephgrid` (linux/amd64 and linux/arm64) starts with accounts sign-in:
-`docker run -d --name alephgrid -p 7878:7878 -v alephgrid-data:/data ghcr.io/alephgrid/alephgrid:0.5.0`,
+`docker run -d --name alephgrid -p 7878:7878 -v alephgrid-data:/data ghcr.io/alephgrid/alephgrid:0.5.1`,
 then `docker logs alephgrid | grep setup` for the one-time setup code. A Helm chart comes later.
 :::
 

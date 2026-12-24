@@ -18,6 +18,7 @@ const v = releases.current.version;
     <div class="body">
       <p class="txt">Big tables and ordinary cells now live on the same sheet, with charts beside them. A table from Postgres can stay connected, refresh on a schedule and, if an owner allows it, take changes back. MySQL tables connect read only. A built-in assistant answers questions and makes changes on your own Anthropic key. New tools for cells include dropdowns, locks, groups, notes, pictures and goal seek. The formula engine calculates 546 functions.</p>
       <p class="txt">Agents can edit. A change applies at once only when it is small, only adds things and can be undone as one step. Everything else waits for a person, and the agent cannot choose. On a team server every change waits until an owner allows small ones.</p>
+      <p class="txt">0.5.1 came out the same day and fixes 0.5.0. The page that asks you to connect an agent by OAuth opens again; in 0.5.0 it answered "not found". The libraries that check sign-in tokens are newer.</p>
       <p class="txt">Back up before you upgrade. {v} converts each workbook when it first opens it, and 0.1.0 cannot open it again. The old file is kept beside it. The changelog lists what else to check first.</p>
       <div class="act" style="margin-top:32px">
         <a class="btn solid" href={url('/install/')}>Install {v}</a>

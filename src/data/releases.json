@@ -1,9 +1,9 @@
 {
   "comment": "Release manifest: the single source of truth for every download control on the site. CI must never show a channel as ready unless its entry here is published:true with a real url and sha256. See docs/RELEASING.md and docs/LAUNCH.md.",
   "current": {
-    "version": "0.5.0",
+    "version": "0.5.1",
     "maturity": "second release",
-    "label": "v0.5.0 · released 24 December 2026",
+    "label": "v0.5.1 · released 24 December 2026",
     "date": "2026-12-24",
     "notes": "/releases/"
   },
@@ -28,32 +28,32 @@
       ],
       "published": true,
       "notes": "tar.gz downloads with SHA256SUMS (not yet signed)",
-      "url": "https://github.com/alephgrid/alephgrid/releases/tag/v0.5.0",
-      "checksums": "https://github.com/alephgrid/alephgrid/releases/download/v0.5.0/SHA256SUMS",
+      "url": "https://github.com/alephgrid/alephgrid/releases/tag/v0.5.1",
+      "checksums": "https://github.com/alephgrid/alephgrid/releases/download/v0.5.1/SHA256SUMS",
       "artifacts": [
         {
           "platform": "Linux x86_64",
-          "file": "alephgrid-0.5.0-x86_64-unknown-linux-gnu.tar.gz",
-          "url": "https://github.com/alephgrid/alephgrid/releases/download/v0.5.0/alephgrid-0.5.0-x86_64-unknown-linux-gnu.tar.gz",
-          "sha256": "ee8bcddc4f8bf80ea86e27b1ffae00182ee12bc038c2c187389a9d4fe3e5ce3c"
+          "file": "alephgrid-0.5.1-x86_64-unknown-linux-gnu.tar.gz",
+          "url": "https://github.com/alephgrid/alephgrid/releases/download/v0.5.1/alephgrid-0.5.1-x86_64-unknown-linux-gnu.tar.gz",
+          "sha256": "75a9d0f40e2cf324c264a2538b13554212246ad3dfaddc71098bfb1ce8852f0b"
         },
         {
           "platform": "Linux arm64",
-          "file": "alephgrid-0.5.0-aarch64-unknown-linux-gnu.tar.gz",
-          "url": "https://github.com/alephgrid/alephgrid/releases/download/v0.5.0/alephgrid-0.5.0-aarch64-unknown-linux-gnu.tar.gz",
-          "sha256": "1cd70a43059a3add5f4c6df3c4c3c357b0498c88911cfe7a368f92a4bcb79d9e"
+          "file": "alephgrid-0.5.1-aarch64-unknown-linux-gnu.tar.gz",
+          "url": "https://github.com/alephgrid/alephgrid/releases/download/v0.5.1/alephgrid-0.5.1-aarch64-unknown-linux-gnu.tar.gz",
+          "sha256": "45b9f31f1756088890de654529d5285ed43f0ff81be4dc7a9fd0c6bb125bf7c2"
         },
         {
           "platform": "macOS Apple silicon",
-          "file": "alephgrid-0.5.0-aarch64-apple-darwin.tar.gz",
-          "url": "https://github.com/alephgrid/alephgrid/releases/download/v0.5.0/alephgrid-0.5.0-aarch64-apple-darwin.tar.gz",
-          "sha256": "e1aa377e7fb9d7c24f9504019f6e0b5fb320d8ed3710f182c8bd2cd007432f79"
+          "file": "alephgrid-0.5.1-aarch64-apple-darwin.tar.gz",
+          "url": "https://github.com/alephgrid/alephgrid/releases/download/v0.5.1/alephgrid-0.5.1-aarch64-apple-darwin.tar.gz",
+          "sha256": "2d1dc0e6952bc017b05a766d8cfca6253f1a5c7a366f1106f771dfe116a390b7"
         },
         {
           "platform": "macOS Intel",
-          "file": "alephgrid-0.5.0-x86_64-apple-darwin.tar.gz",
-          "url": "https://github.com/alephgrid/alephgrid/releases/download/v0.5.0/alephgrid-0.5.0-x86_64-apple-darwin.tar.gz",
-          "sha256": "700bb36d9f4fd1882fca5568de2bb19e8570957a93fce6268e930495808a8eb3"
+          "file": "alephgrid-0.5.1-x86_64-apple-darwin.tar.gz",
+          "url": "https://github.com/alephgrid/alephgrid/releases/download/v0.5.1/alephgrid-0.5.1-x86_64-apple-darwin.tar.gz",
+          "sha256": "81fcb350aa46d41bde8bb4b9419888cce3894c582a382e90e9ebedae20822f10"
         }
       ]
     },
@@ -74,7 +74,7 @@
       "name": "PyPI — uvx alephgrid",
       "published": true,
       "notes": "also pipx install / pip install; wheels only, pip 20.3+",
-      "url": "https://pypi.org/project/alephgrid/0.5.0/",
+      "url": "https://pypi.org/project/alephgrid/0.5.1/",
       "command": "uvx alephgrid",
       "platforms": [
         "macOS 11+",
@@ -90,8 +90,8 @@
       ],
       "published": true,
       "url": "https://github.com/alephgrid/alephgrid/pkgs/container/alephgrid",
-      "image": "ghcr.io/alephgrid/alephgrid:0.5.0",
-      "digest": "sha256:9beb4967844ec5b8eb23e81c641bfafa285e0f0aaa64f1ffd520a49e0de11093",
+      "image": "ghcr.io/alephgrid/alephgrid:0.5.1",
+      "digest": "sha256:9b3af5f4b5122f977bc4fbe60a77c02902fcd1c5bc046c6e85b22524d01cc37e",
       "notes": "runs as UID 10001; sign-in is on by default"
     },
     {
