@@ -13,12 +13,16 @@ a file is never read into memory whole — and reviewed before anything is creat
 | CSV / TSV | Table | Delimiter and types auto-detected |
 | Parquet | Table | Read by DuckDB's native reader |
 | JSON / JSONL | Table | One table per file |
+| Arrow / Feather | Table | Feather version 1 files are refused |
 | gzip | Table | Compressed CSV/TSV/JSON, decompressed on the fly |
 | XLSX | Editable sheets | One sheet per worksheet, with formulas and formatting |
+| ODS | Editable sheets | Values, formulas, formats, widths, merged cells, links and notes |
 
-Two ways to get a file in:
+Three ways to get data in:
 
 - **Drag and drop.** Drop a file onto an open workbook, or anywhere on the hub page.
+- **Get data.** One dialog for files, pasted rows, a Postgres or MySQL database and SQL queries, with a
+  look at the first rows.
 - **Command line.** Pass the file when you launch:
 
 ```bash
@@ -40,8 +44,31 @@ Before an import creates anything, the file is staged and you review it in a sid
   (line, column, value, suggested type), so you can change the type and retry the same
   upload instead of starting over.
 
-An XLSX file previews the sheets it would add and lists what will not come across: charts,
-pivots, macros, links, comments and unsupported functions.
+An XLSX file previews the sheets it would add and lists what will not come across.
+
+## Connected Tables
+
+A Table from Postgres or MySQL stays connected to its source. It is read-only: you can sort, filter, add
+calculated columns and use it in formulas. Click the source's name at the right of the formula
+bar for the rest.
+
+- **Refresh** it when you ask, or on a schedule: every so many minutes, or daily. Schedules run
+  only while the server runs.
+- **Make an editable copy** to change values without the connection.
+- **Turn on write-back** to send changes to a Postgres source. An owner does this once for the Table.
+  What you type then waits in the workbook. **Review and send** writes all of it in one
+  transaction, or none. If a row changed at the source, you see both values and choose.
+
+Write-back needs a primary key, and a small table that Alephgrid uses to mark what it sent.
+Agents cannot send, and cannot change what waits. The limits are in the
+[sheet tools guide](https://github.com/alephgrid/alephgrid/blob/main/docs/SHEET_TOOLS.md#connected-tables), and
+the database setup in the
+[operations guide](https://github.com/alephgrid/alephgrid/blob/main/docs/OPERATIONS.md#linked-postgres-tables).
+
+**MySQL** is read only. The same connection is meant for MariaDB, but it has not been tried there. See the
+[MySQL guide](https://github.com/alephgrid/alephgrid/blob/main/docs/MYSQL.md). **Amazon Redshift**, also
+read only, is experimental: it has not been tried with a real cluster, and shows only when the server
+runs with `--features warehouses`.
 
 ## What you can export
 
@@ -49,16 +76,18 @@ pivots, macros, links, comments and unsupported functions.
 |---|---|
 | CSV | Any table, or the current filtered view |
 | Parquet | Any table, or the current filtered view |
+| Arrow | Any table, or the current filtered view |
 | JSON lines | Any table, or the current filtered view |
 | XLSX | Sheets, with a fidelity report |
+| ODS | Sheets |
 
 Exporting a filtered view writes the rows you see: hidden columns stay hidden and the raw
 values are kept, regardless of display formatting. Exports stream straight from a single
 snapshot of the data to the file — nothing is held in memory — so exporting a
 hundred-million-row table works the same as a small one.
 
-The XLSX export comes with a report of anything XLSX cannot hold; today charts and some
-styles are reported rather than exported.
+The XLSX export comes with a report of anything it leaves out. Charts and comments stay in the
+workbook.
 
 The SQL workspace can also export the complete result of a query — see
 [the SQL workspace](../sql-workspace/).

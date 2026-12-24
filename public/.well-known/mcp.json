@@ -1,8 +1,8 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "dev.alephgrid/alephgrid",
-  "description": "Read-only MCP access to Alephgrid workbooks: schema cards, reads, SQL, saved queries, receipts.",
-  "version": "0.1.0",
+  "description": "MCP access to Alephgrid workbooks: read, query and edit. Large changes wait for a person.",
+  "version": "0.5.0",
   "repository": {
     "url": "https://github.com/alephgrid/alephgrid",
     "source": "github"
@@ -15,8 +15,8 @@
       "headers": [
         {
           "name": "Authorization",
-          "description": "Bearer token for an agent connection, created in Alephgrid under a space or workbook (shown once, prefixed agc_)",
-          "isRequired": true,
+          "description": "Leave it out to sign in through the server (OAuth 2.1). A static agent token (prefixed agc_) works from another computer only when the server runs with --allow-static-agent-tokens-remote",
+          "isRequired": false,
           "isSecret": true,
           "value": "Bearer {agent_token}"
         }
@@ -29,8 +29,8 @@
           "placeholder": "grid.example.com"
         },
         "agent_token": {
-          "description": "Agent connection token from your Alephgrid server (Agent connections, shown once, prefixed agc_)",
-          "isRequired": true,
+          "description": "Agent token from your Alephgrid server (Connect agent, shown once, prefixed agc_)",
+          "isRequired": false,
           "isSecret": true,
           "format": "string"
         }
@@ -39,7 +39,7 @@
   ],
   "_meta": {
     "io.modelcontextprotocol.registry/publisher-provided": {
-      "notes": "Alephgrid is a self-hosted, open-source spreadsheet (Apache-2.0). Every Alephgrid server exposes its own Streamable HTTP endpoint at <server origin>/mcp, and ships a stdio bridge: `alephgrid mcp --url <server origin> --token agc_...`. Connections are read-only and scoped to one space or workbook; every result carries a content-hashed receipt. Setup guide: https://alephgrid.dev/docs/agents-mcp/ — machine-readable docs: https://alephgrid.dev/llms.txt",
+      "notes": "Alephgrid is a self-hosted, open-source spreadsheet (Apache-2.0). Every Alephgrid server exposes its own Streamable HTTP endpoint at <server origin>/mcp, and ships a stdio bridge: `alephgrid mcp --url <server origin> --token agc_...`. Connections are scoped to a space or to some of its workbooks. A small change that only adds things and can be undone may apply at once; everything else waits for a person, and the server decides which. Every result carries a content-hashed receipt. Setup guide: https://alephgrid.dev/docs/agents-mcp/ — machine-readable docs: https://alephgrid.dev/llms.txt",
       "transports": ["streamable-http", "stdio"],
       "documentation": "https://alephgrid.dev/docs/agents-mcp/",
       "llms_txt": "https://alephgrid.dev/llms.txt"

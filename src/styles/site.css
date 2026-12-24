@@ -431,7 +431,7 @@ main{grid-column:2;border-inline:1px solid var(--line);min-width:0}
   .when,.when tbody,.when thead{display:block}
   .when tr{display:grid;grid-template-columns:1fr 1fr;gap:4px 16px;padding:14px var(--inset);border-bottom:1px solid var(--line)}
   .when th,.when td,.when th:first-child{padding:0;border:0;width:auto;font-size:14px;line-height:20px}
-  .when tbody th{grid-column:1/-1}.when thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.when tbody td::before{display:block;font-size:12px;line-height:18px;color:var(--ink-3)}.when tbody td:nth-of-type(1)::before{content:"Today"}.when tbody td:nth-of-type(2)::before{content:"Planned"}
+  .when tbody th{grid-column:1/-1}.when thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.when tbody td::before{display:block;font-size:12px;line-height:18px;color:var(--ink-3)}.when tbody td:nth-of-type(1)::before{content:"On your computer"}.when tbody td:nth-of-type(2)::before{content:"On a team server"}
   .kinds.wide div{display:block}
   .wall:not(.open) i{display:none}.btn.more{display:inline-flex;margin-top:24px}
   .meta{display:grid;gap:4px}

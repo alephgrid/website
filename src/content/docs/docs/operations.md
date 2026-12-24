@@ -13,6 +13,7 @@ directory (`--data-dir`, default `./alephgrid-data`). No other service is requir
 | `<workbook id>/` | One workbook: `workbook.json` and its `data.duckdb` |
 | `.trash/` | Workbooks moved to the trash |
 | `.control/control.duckdb` | Users, organizations, spaces, roles, sessions, tokens, audit log |
+| `.control/keys/` | The master key and the server's signing keys |
 | `.backups/` | Online backups |
 | `.uploads/`, `.exports/` | Staged uploads and finished exports (temporary) |
 | `.agent-results/` | Pinned agent results and receipts (expire after 24 h) |
@@ -27,12 +28,17 @@ mid-checkpoint.
   `POST /api/admin/backups`. This copies every workbook as of one revision — a
   consistent snapshot even during writes — and the control database, with SHA-256
   checksums in a manifest. The newest few are kept under `.backups/`.
+- **Scheduled**: `--backup-every 6h` makes an online backup on that interval while the server
+  runs. `--backup-dir` puts them on another disk.
 - **Offline**: with the server stopped:
 
 ```bash
 alephgrid --data-dir DATA \
   --backup-to /other/disk/backup-YYYYMMDD
 ```
+
+Backups leave the master key out, unless you add `--include-keys`. Keep a copy of it apart from
+the data. Without it, people sign in again after a restore and tokens have to be made again.
 
 Copy backups to another device or host. A backup on the same disk does not survive the
 disk.
@@ -61,6 +67,19 @@ back, restore the backup from step 1 with the older binary (the `.bak` file is t
 per-workbook way back). Delete `.bak` files once you are satisfied with an upgrade.
 Pre-1.0, storage formats change between releases, so treat step 1 as mandatory — the
 [versioning policy](../reference/versioning/) says what to expect.
+
+### From 0.1.0 to 0.5.0
+
+- Workbooks move to a new storage format when 0.5.0 first opens them. 0.1.0 cannot open them
+  again. Each Table of an older workbook gets a sheet of its own.
+- Service tokens only read, tokens made as `editor` too. `--legacy-writing-tokens` lets those
+  write for this release only.
+- Agent keys (`agc_…`) work only from the server's own computer. Other agents sign in through the
+  server.
+- With `--auth local`, only the browser window the server opened can change data.
+
+The [changelog](https://github.com/alephgrid/alephgrid/blob/main/CHANGELOG.md) has the full list.
+Read it before you upgrade a server that others use.
 
 ## What survives what
 
@@ -130,7 +149,8 @@ changes that were not acknowledged.
 
 ## Limits
 
-- One process, one machine. Clustered deployment is not part of this release.
+- Each workbook runs in one process on one machine. A cluster shares accounts and access between servers; it
+  does not spread one workbook.
 - Beyond its memory limit, DuckDB spills to temporary files on disk
   (bounded by `--temp-budget`).
 - Sheet grids hold up to Excel's size (1,048,576 × 16,384); tables are bounded by disk.

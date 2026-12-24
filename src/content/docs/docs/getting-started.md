@@ -46,14 +46,14 @@ alephgrid --demo-rows 10000000
 Use `npx alephgrid …` or `uvx alephgrid …` the same way, or `./target/release/alephgrid …` for
 a source build.
 
-On your own machine there is no sign-in and the server listens on `127.0.0.1` only. Data lives
-in `./alephgrid-data` (change with `--data-dir`).
+On your own machine there is no sign-in and the server listens on `127.0.0.1` only. Only the
+browser window it opens can change data; `alephgrid open` opens another one. Data lives in `./alephgrid-data` (change with `--data-dir`).
 
 ## Import a file
 
-Drag a CSV, TSV, Parquet, JSON/JSONL or gzip file onto the window, or pass it on the command
+Drag a CSV, TSV, Parquet, Arrow, JSON/JSONL or gzip file onto the window, or pass it on the command
 line. The import is streamed and reviewed in a side pane with column types and samples before it
-becomes a table. XLSX files import as editable sheets.
+becomes a table. XLSX and ODS files import as editable sheets.
 
 ## Write a formula
 

@@ -5,28 +5,28 @@ description: Reusable workbook functions as sheet formulas, SQL expressions or s
 
 A workbook can define its own functions and call them from sheet cells and table columns.
 A function is a sheet formula, a SQL scalar expression, or Python that runs in an OS sandbox.
-Definitions belong to the workbook; open one and choose **Functions** to manage them.
+Definitions belong to the workbook; open one and choose **Tools → Custom functions** to manage
+them.
 
 ## Define and call a function
 
-1. Choose **Sheet formula**, name it `MARGIN`, and declare arguments `revenue, cost`.
-2. Enter the body — `IF(revenue=0,0,(revenue-cost)/revenue)` — and describe its purpose
-   in the documentation field.
-3. Add test cases, for example:
+1. Choose **New function** and the language **Formula**. Name it `MARGIN`, with the arguments
+   `revenue, cost`.
+2. Enter the body — `IF(revenue=0,0,(revenue-cost)/revenue)` — and describe its purpose.
+   **Try it** shows a result without saving anything.
+3. On **Tests**, add test cases, for example:
 
 ```json
 [{"arguments": ["100", "60"], "expected": "0.4"}]
 ```
 
-4. Choose **Run tests**, then **Publish version**. A failed expected value prevents
-   publication.
+4. Choose **Save**. The tests run first, and a failing test stops the save.
 5. In a sheet, enter `=MARGIN(B2,C2)`.
 
 The formula bar suggests active functions: type `=MAR`, press Tab to insert `MARGIN(`, and
-see its signature and documentation. Sheet tabs suggest formula functions; table tabs suggest
-SQL functions.
+see its signature and documentation.
 
-For SQL, choose **SQL expression** and write a scalar expression:
+For SQL, choose the language **SQL** and write a scalar expression:
 
 ```sql
 -- casts declare types
@@ -34,9 +34,9 @@ For SQL, choose **SQL expression** and write a scalar expression:
   / CAST(revenue AS DOUBLE)
 ```
 
-Call it as `SELECT MARGIN(100, 60)` in the SQL workspace, or `MARGIN([revenue],[cost])` in a
-calculated table column. SQL and sheet functions use separate evaluators and cannot call
-across engines; they share one name namespace per workbook.
+Call it as `SELECT MARGIN(100, 60)` in the SQL workspace, `MARGIN([revenue],[cost])` in a
+calculated table column, or `=MARGIN(B2,C2)` in a cell. In cells it takes single values, not
+ranges. SQL and formula functions use separate engines and cannot call each other in their bodies; they share one name namespace per workbook.
 
 Formula bodies support operators, constants, declared arguments, other workbook functions and
 a built-in set: `IF`, `IFERROR`, `IFNA`, `SUM`, `AVERAGE`, `MIN`, `MAX`, `COUNT`, `COUNTA`,
@@ -58,14 +58,14 @@ about behaviour — publish meaningful examples.
 
 ## Versions, pinning and rollback
 
-The uppercase name is the function's stable identity in its workbook; names cannot be renamed
-or deleted in this release. Publishing creates an immutable, sequential version. A new function
-activates version 1; publishing a later version leaves the existing pin unchanged until you
-choose a version and **Activate selected version** — the same control upgrades and rolls back.
+The uppercase name is the function's identity in its workbook. You can rename or delete a function
+that nothing uses. Each save makes an immutable, numbered version and puts it in use. On
+**Versions**, **Use this** puts an older version back in use, after a list of what would
+recalculate.
 
 Calls to other workbook functions capture exact dependency versions at publication, and a
 dependency cannot be upgraded underneath an active dependent. For a coordinated upgrade,
-publish the new versions, then activate a version map such as `{"BASE":2,"DERIVED":2}` —
+save the new versions, then set the versions in use to `{"BASE":2,"DERIVED":2}` —
 it changes all requested pins in one transaction or changes nothing. Roll back with
 `{"BASE":1,"DERIVED":1}`.
 

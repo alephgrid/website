@@ -27,7 +27,7 @@ table — not one lookup per row.
 
 ## What's in the first release
 
-v0.1.0 is being prepared now. It ships sheets with formatting, charts, comments and XLSX
+v0.1.0 was released on 9 November 2026. It ships sheets with formatting, charts, comments and XLSX
 round-trip; big tables with sort, filters, calculated columns and the Analyze pane; reusable
 functions in sheet-formula, SQL or sandboxed Python form; an optional SQL workspace; teams with
 spaces, roles, SSO, quotas, audit and backups; and read-only
@@ -38,8 +38,9 @@ There are no seats, tiers or paywalls. Export, sign-in, teams — everything is 
 
 ## Try it today
 
-Until binaries ship, you can [build from source](../../docs/getting-started/) in a few minutes
-(plus one DuckDB compile):
+Run `npx alephgrid` or `uvx alephgrid`, or choose another way on the
+[install page](../../install/). You can also [build from source](../../docs/getting-started/) in a
+few minutes (plus one DuckDB compile):
 
 ```bash
 git clone \
@@ -50,5 +51,5 @@ cargo build --release
 ./target/release/alephgrid --demo-rows 10000000
 ```
 
-Follow the [releases page](../../releases/) for v0.1.0, and if something breaks, an issue with a
+The [releases page](../../releases/) says what is in each version. If something breaks, an issue with a
 reproducible file is the most valuable thing you can send us.

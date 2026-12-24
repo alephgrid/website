@@ -32,9 +32,23 @@ and export. Zoom (50–200%) is remembered per workbook in your browser.
 
 ## Sheet data tools
 
-Find and replace (one sheet or all), sort and filter a range, colour rules and scales,
-allowed-value lists, charts (column, bar, line, area, scatter, pie) previewed before they are
-saved, and comments with replies.
+- Find and replace (one sheet or all), and sort and filter a range.
+- **Allowed values** with dropdowns, for lists, numbers, dates and text. Refuse other values, or
+  mark them.
+- **Colour rules**, colour scales and bars.
+- **Locked cells.** A lock holds for people and agents until an owner takes it off. It prevents
+  changes; it does not hide anything.
+- **Groups** of rows and columns that fold.
+- **Remove duplicates**, and **split text to columns**, in cells and in Tables.
+- **Links, notes, pictures and sparklines** in cells, and comments with replies.
+- **Charts** on the sheet: column, stacked, bar, line, area, scatter, pie, histogram, and mixed
+  bars and lines with a second axis.
+- **Goal seek**, **show formulas**, and **trace cells**, which lists what a cell reads and what
+  reads it.
+- A **format painter**.
+
+The [sheet tools guide](https://github.com/alephgrid/alephgrid/blob/main/docs/SHEET_TOOLS.md) says
+where each one is, and its limits.
 
 ## What is and isn't shipped
 

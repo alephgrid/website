@@ -25,6 +25,9 @@ ORDER BY flights DESC;
 Parameters are bound through the prepared-statement API with an exact type — an integer, a
 decimal, a date — and never become SQL text.
 
+- **Write SQL from a question.** With an Anthropic key added for the built-in assistant, describe what
+  you want and get a query to read and change. It runs only when you press **Run**, and it never
+  changes data.
 - **Cancellable previews.** A preview reads at most 5,000 rows from one snapshot and reports
   whether it was truncated, the time taken, and the data revision it read. A running query
   can be cancelled at any time.

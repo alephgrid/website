@@ -180,7 +180,7 @@ import { LAST, record } from '../lib/orders.js';
   if (more) more.addEventListener('click', () => {
     const open = $('.wall').classList.toggle('open');
     more.setAttribute('aria-expanded', String(open));
-    more.textContent = open ? 'Show only the reviewed names' : 'Show all 486 names';
+    more.textContent = open ? 'Show only the reviewed names' : 'Show all 546 names';
   });
 
   const told = $('#told');

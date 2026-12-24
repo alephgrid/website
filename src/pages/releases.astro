@@ -14,15 +14,21 @@ const v = releases.current.version;
   </header>
 
   <section class="block" aria-labelledby="next">
-    <div class="side"><h2 id="next">In development</h2><span class="chip">Preview</span></div>
+    <div class="side"><h2 id="next">{v}</h2><p>24 December 2026</p></div>
     <div class="body">
-      <p class="txt">The next version puts big tables and ordinary cells in one grid. It adds a filter menu, charts that sit on that grid, and Postgres as a source. Agents will propose changes for a person to approve. Pictures marked Preview on the home page come from this work.</p>
-      <p class="txt">There is no release date yet, and plans can change.</p>
+      <p class="txt">Big tables and ordinary cells now live on the same sheet, with charts beside them. A table from Postgres can stay connected, refresh on a schedule and, if an owner allows it, take changes back. MySQL tables connect read only. A built-in assistant answers questions and makes changes on your own Anthropic key. New tools for cells include dropdowns, locks, groups, notes, pictures and goal seek. The formula engine calculates 546 functions.</p>
+      <p class="txt">Agents can edit. A change applies at once only when it is small, only adds things and can be undone as one step. Everything else waits for a person, and the agent cannot choose. On a team server every change waits until an owner allows small ones.</p>
+      <p class="txt">Back up before you upgrade. {v} converts each workbook when it first opens it, and 0.1.0 cannot open it again. The old file is kept beside it. The changelog lists what else to check first.</p>
+      <div class="act" style="margin-top:32px">
+        <a class="btn solid" href={url('/install/')}>Install {v}</a>
+        <a class="btn" href={`${repo}/releases/tag/v${v}`}>Release on GitHub</a>
+        <a class="btn" href={`${repo}/blob/main/CHANGELOG.md`}>Full changelog</a>
+      </div>
     </div>
   </section>
 
   <section class="block" aria-labelledby="first">
-    <div class="side"><h2 id="first">{v}</h2><p>9 November 2026. The first release.</p></div>
+    <div class="side"><h2 id="first">0.1.0</h2><p>9 November 2026. The first release.</p></div>
     <div class="body">
       <p class="txt">Binaries for Linux and macOS, npm and PyPI packages, and a Docker image, all built from the same tested commit.</p>
       <dl class="kinds wide lined" data-sel="out">
@@ -33,11 +39,6 @@ const v = releases.current.version;
         <div><dt>Agents</dt><dd>Read-only access over MCP. Every result comes with a receipt: a hash of what the agent was given.</dd></div>
         <div><dt>Security</dt><dd>Includes the fixes from the 31 October 2026 security audit. Report issues as described in the <a href={`${repo}/blob/main/SECURITY.md`}>security policy</a>.</dd></div>
       </dl>
-      <div class="act" style="margin-top:32px">
-        <a class="btn solid" href={url('/install/')}>Install {v}</a>
-        <a class="btn" href={`${repo}/releases/tag/v${v}`}>Release on GitHub</a>
-        <a class="btn" href={`${repo}/blob/main/CHANGELOG.md`}>Full changelog</a>
-      </div>
     </div>
   </section>
 

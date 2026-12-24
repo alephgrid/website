@@ -17,7 +17,7 @@ Sheet unless noted.
 
 | Command | Keys | Notes |
 |---|---|---|
-| Undo / Redo | Mod+Z / Mod+Shift+Z, Mod+Y | Sheets: your own last step. Tables: your own last table change; refused when someone changed it since |
+| Undo / Redo | Mod+Z / Mod+Shift+Z, Mod+Y | Your own last change in the workbook; refused when later work is in the way |
 | Copy | Mod+C | Tables and sheets. Copies displayed values as text; the copied range is outlined until Escape |
 | Cut | Mod+X | Sheets |
 | Paste | Mod+V | Text copied from this workbook pastes the cells (formulas translated, formats kept); other text pastes as values |
@@ -31,6 +31,11 @@ Sheet unless noted.
 | Bold / Italic / Underline | Mod+B / Mod+I / Mod+U | Sheets |
 | Find… | Mod+F | Tables search every row on the server; sheets this sheet or all sheets |
 | Find and replace… | Mod+H, Mod+Shift+H | macOS keeps ⌘H for hiding the browser; use ⌘⇧H |
+| Link… | Mod+Shift+K | Ordinary cells. Mod+click opens a cell's link |
+| Open the list of allowed values | Alt+Down | On a cell that has a list |
+| Show formulas | Ctrl+` | Ctrl on macOS too. Changes this window only |
+| Group / ungroup rows or columns | Alt+Shift+Right / Alt+Shift+Left | Columns when whole columns are selected, else rows |
+| Fold / show the group | Alt+Shift+Up / Alt+Shift+Down | |
 | Formula help | Shift+F3 | |
 | Command palette | Mod+K | |
 | Keyboard shortcuts | Mod+/ | |

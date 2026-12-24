@@ -11,7 +11,9 @@ description: What Alephgrid imports and exports, and how XLSX round-trips.
 | Parquet | Table |
 | JSON / JSONL | Table |
 | gzip of the above | Table |
+| Arrow / Feather | Table |
 | XLSX | Editable sheets |
+| ODS | Editable sheets |
 
 Imports are streamed and reviewed in a side pane with column types and samples before commit.
 Drag and drop or pass a path on the command line.
@@ -20,14 +22,19 @@ Drag and drop or pass a path on the command line.
 
 | Source | Formats |
 |---|---|
-| Any table or filtered view | CSV, Parquet, JSON lines |
-| Sheets | XLSX, with a report of anything XLSX cannot hold |
+| Any table or filtered view | CSV, Parquet, Arrow, JSON lines |
+| Sheets | XLSX, with a report of anything XLSX cannot hold; ODS |
 
 ## XLSX round-trip
 
 Formatting (bold, italic, underline, strikethrough, sizes, colours, borders, alignment, wrap,
 number formats, merged cells) and layout (frozen rows and columns, sizes, hidden rows and
-columns) are kept through XLSX import and export.
+columns) are kept through XLSX import and export. So are allowed values, colour rules, locks,
+groups, links, notes, sparklines and pictures. Charts and comments stay in the workbook. A lock
+becomes sheet protection without a password, so anyone can take it off in the file.
+
+An ODS file keeps values, formulas, formats, widths, merged cells, links and notes. It leaves out
+rules, locks, groups, charts, sparklines, pictures, borders and frozen panes.
 
 ## Storage
 

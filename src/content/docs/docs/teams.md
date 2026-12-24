@@ -32,8 +32,8 @@ original id, so a change that had already committed is not applied twice.
 
 ## History and undo
 
-**History** lists everyone's recent changes — who made each one and when. The last 50
-undoable table changes are kept, across restarts:
+**History** lists everyone's recent changes — who made each one and when. One undo history
+covers Tables and cells. It keeps the last 200 steps, across restarts:
 
 - Taking a change back is a new change, in the history, that restores what it replaced:
   rows it added are deleted, rows it deleted come back with their ids and places, and
@@ -42,11 +42,11 @@ undoable table changes are kept, across restarts:
   changes. Later work by others is never undone as a side effect.
 - Any change still kept can be undone from History by revision, not only the latest.
   An undone change records which revision took it back.
-- ⌘Z and ⌘⇧Z take back your own latest change and redo your latest undo. Sheets keep
-  their own shared undo history; undo there takes back only your own step.
+- ⌘Z and ⌘⇧Z take back your own latest change and redo your latest undo. Your
+  agent's changes count as yours.
 
-A change touching more than 1,000,000 rows is made but cannot be undone. Column, table
-and sheet-structure changes are not undoable from History.
+A change touching more than 1,000,000 rows is made but cannot be undone. Nor can making or
+deleting a table, or refreshing one from its source.
 
 ## Accounts mode
 
@@ -82,10 +82,18 @@ optionally a space role, and expires after 1–30 days). Space owners grant role
 existing organization members and to groups. Any organization member may create a space
 and becomes its owner.
 
+An **auditor** reads like a viewer and can also export evidence of changes and decisions.
+
+### Agents
+
+Every change an agent makes waits until an owner of the space allows small changes in that
+workbook. The person an agent acts for cannot approve its changes, unless an owner allows it. See
+[agents over MCP](../agents-mcp/#what-applies-at-once).
+
 ### Service tokens
 
-A **service token** gives a script or integration a `viewer` or `editor` role in exactly
-one space, for at most 366 days. It is sent as a header, never in a URL:
+A **service token** lets a script or integration read exactly one space, for at most 366
+days. It cannot change anything. It is sent as a header, never in a URL:
 
 ```sh
 curl -H "Authorization: Bearer agt_<id>_<secret>" \
@@ -120,7 +128,6 @@ with their memory, threads and jobs, live sessions, and instance-wide usage. Day
 procedures — backups, restores, upgrades — are on the [operations](../operations/) page.
 
 :::note[Not yet done]
-Per-user stars, per-workbook grants, SCIM provisioning, identity-provider back-channel
-logout, and audit-log retention limits and export are not implemented yet. Roles are an
+Per-user stars, per-workbook grants, identity-provider back-channel logout, and audit-log retention limits and export are not implemented yet. Roles are an
 authorization boundary, not a resource-isolation one: one process serves every space.
 :::

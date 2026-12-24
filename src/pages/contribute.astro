@@ -31,14 +31,14 @@ const dir = (path: string) => `${repo}/tree/main/${path}`;
     <div class="body">
       <div class="map" data-sel="out">
         <div class="node"><h3><a href={dir('web')}>Web client</a></h3><code>web/</code><p>TypeScript. Draws the grid, takes your input and fetches rows as you scroll.</p></div>
-        <div class="node out"><h3>Your agent</h3><code>not in this repository</code><p>Any MCP client. Its tools read or propose.</p></div>
+        <div class="node out"><h3>Your agent</h3><code>not in this repository</code><p>Any MCP client. Its tools read and change workbooks. The server decides what waits for a person.</p></div>
         <p class="wire">HTTP and WebSocket</p>
         <p class="wire">MCP</p>
         <div class="node wide"><h3><a href={dir('crates/alephgrid-server')}>Server</a></h3><code>crates/alephgrid-server</code><p>The program you start. It serves HTTP, WebSocket and MCP, handles <span class="nb">sign-in</span> and roles, and checks that every operation is allowed.</p></div>
         <p class="wire">Function calls</p>
         <p class="wire">Function calls</p>
         <div class="node"><h3><a href={dir('crates/alephgrid-core')}>Engine</a></h3><code>crates/alephgrid-core</code><p>Tables, sheets, formulas, history and undo. A plain library with no HTTP. One DuckDB file per workbook.</p></div>
-        <div class="node"><h3>Auth <span class="chip">Preview</span></h3><code>crates/alephgrid-auth</code><p>Derives keys and hashes stored secrets. No HTTP and no database, so it can be tested alone.</p></div>
+        <div class="node"><h3>Auth</h3><code>crates/alephgrid-auth</code><p>Derives keys and hashes stored secrets. No HTTP and no database, so it can be tested alone.</p></div>
       </div>
     </div>
   </section>

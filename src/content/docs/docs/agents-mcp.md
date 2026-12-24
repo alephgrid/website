@@ -1,21 +1,21 @@
 ---
 title: Agents over MCP
-description: Read-only agent connections per space or workbook, with schema cards, read-only SQL, content-hashed receipts and per-connection activity.
+description: Connect an AI agent that reads and edits workbooks. Small changes that can be undone apply at once; everything else waits for a person.
 ---
 
-Alephgrid lets an AI agent read workbooks through the
+Alephgrid lets an AI agent read and change workbooks through the
 [Model Context Protocol](https://modelcontextprotocol.io). Agents use the same services
-as people, under the same authorization — there is no separate execution path. In this
-release agents only read; the one change they can ask for, saving a query, waits for a
-person to approve it.
+as people, under the same authorization. A change that is small, only adds things and can be
+undone as one step applies at once. Everything else waits for a person. The server decides
+which, not the agent.
 
 ## Connect an agent
 
-1. In the hub, open a space's menu (right-click it, or **⋯**) and choose
-   **Agent connections…** (space owners). Name the connection, choose whether it may
-   read every workbook of the space or only some, and how many days it lasts (1–366).
-2. Copy the token (`agc_…`). It is shown once.
-3. Configure the client with one of the setups shown:
+1. Open a workbook and choose **Connect agent**, at the top. Choose **Read only** or
+   **Read and edit**, then pick your agent.
+2. Choose **Create key**. The key (`agc_…`) is shown once and works for 90 days. It covers
+   every workbook in the same space.
+3. Configure the client with the setup shown:
 
    **Streamable HTTP** (clients that speak it, such as Claude Code):
 
@@ -40,9 +40,17 @@ person to approve it.
    }
    ```
 
-Revoking a connection ends its access at once, results included. **Activity** lists
-every tool call: what the agent asked for, how many rows it got, the result handle, or
-the error.
+On a team server, a space owner can also open the space's settings and choose **Agent
+connections…**, to pick single workbooks and how many days the connection lasts (1–366).
+
+Keys work only from the server's own computer. An agent on another computer signs in through
+the server with OAuth 2.1. `--allow-static-agent-tokens-remote` accepts keys from anywhere.
+
+To give one local agent a folder of workbooks without a separate server, let it start
+`alephgrid mcp --serve ./my-data`.
+
+Removing a key ends its access at once, results included. The **Agent** panel shows what an
+agent did and what waits for you. There you can approve, reject, undo or stop.
 
 :::caution
 What an agent reads goes to its model provider under that provider's terms. Give a
@@ -58,17 +66,68 @@ connection only the workbooks it needs.
 | `describe_workbook` | Schema cards: columns, types, row counts and five sample values per column; sheets; saved queries; analyses |
 | `preview_table` | Up to 500 rows of a table from an offset, with chosen columns, filters and sort |
 | `read_sheet` | Shown values of a sheet range (at most 5,000 cells) and its formulas |
+| `read_range` | The cells of a sheet range as people see them, a Table's cells included |
 | `run_query` | Read-only DuckDB SQL (up to 10,000 rows kept behind the handle) |
 | `explain_query` | The engine's plan for a read-only query, without running it |
 | `run_saved_query`, `run_analysis` | A saved query or analysis, by name or id |
 | `fetch_result` | More rows of a result, by handle |
 | `verify_result` | Recompute a result and compare it with its receipt |
 | `job_status`, `cancel_job` | Requests still running after `wait_seconds` (default 20) |
-| `propose_saved_query`, `proposal_status` | Ask to save a query; saved only when a person approves it |
+| `write_cells` | Type values and formulas into cells, up to 100,000 at a time |
+| `format_range` | Set the format of ordinary cells |
+| `add_sheet`, `add_column` | Add a sheet, or a column to a Table |
+| `set_view` | Set the sort and filters everyone sees a Table with |
+| `create_chart`, `update_chart` | Place a chart, or change one |
+| `create_summary` | Group a Table and write the result |
+| `delete_rows`, `delete_columns`, `delete_sheet` | Delete. These always wait for a person |
+| `undo_step` | Take back a step this connection made |
+| `changeset_status`, `list_changesets`, `withdraw_changeset` | Follow a change that waits, or take it back |
+
+These are the main tools. The
+[MCP guide](https://github.com/alephgrid/alephgrid/blob/main/docs/MCP.md) has the full list, with the
+tools for proposals that show only with `--features governance`.
 
 Replies show the first 100 rows with the row count, a truncation flag and a **handle**
 for fetching more. The server also serves two resources: `alephgrid://guide` and
 `alephgrid://workbooks/{id}` (the schema cards).
+
+## What applies at once
+
+The server runs each change, measures it, and then decides. What the agent says about its
+change does not count. A change applies at once only when:
+
+- it can be undone as one step;
+- it deletes nothing;
+- it overwrites at most 1,000 filled cells and fills at most 1,000,000 empty ones, counted for
+  each person and workbook over ten minutes;
+- no approval rule or check of the workbook stands in the way.
+
+Everything else waits, and shows what it would change. On approval the server runs it again. It
+is refused if what it touches has moved since.
+
+**After an agent read text**, such as notes or names, small changes still apply on your own
+computer, and the step says what was read. On a team server they wait. A change that could carry
+data out of the workbook, such as a formula with `HYPERLINK` or a new web address, waits in both.
+
+**On a team server** every change waits until an owner of the space allows direct changes in that
+workbook. An owner can also lower the limit of 1,000 cells, or make every change wait. Nobody can
+raise it.
+
+## The built-in assistant
+
+**Ask** opens a chat beside the sheet. The assistant uses the same tools as an agent you connect,
+and the same rules decide what applies at once. It runs on your own Anthropic API key. Other
+providers are not supported yet.
+
+- **What is sent.** Nothing, until you add a key and send a message. Then Anthropic gets your
+  messages, the names, types and sample values of the workbook's Tables, and the cells and rows the
+  assistant reads. The
+  [security guide](https://github.com/alephgrid/alephgrid/blob/main/docs/SECURITY.md#the-built-in-assistant)
+  has the full list.
+- **Turning it off.** An owner can do it for a workbook, and `--no-assistant` does it for the whole
+  server. On a server with accounts it is off in each workbook until an owner turns it on.
+- **Chats** are kept in memory, at most ten for each person. They end when the server stops. The
+  changes stay, with their undo.
 
 ## Receipts
 
@@ -87,9 +146,8 @@ when the workbook has changed since the result was issued.
 
 ## Limits and safety
 
-- Connections read as a viewer. The only change an agent can ask for is a saved query,
-  written when a person with edit rights approves it (Agent connections → Proposals), as
-  that person's change noted as proposed by the agent.
+- Connections read as a viewer. They change a workbook only through the tools above. The agent
+  of someone who can only view never changes anything.
 - Changing statements, file access and network access in SQL are refused by the server's
   SQL policy. `--disable-sql` turns `run_query` off.
 - Agent tokens work only at `/mcp`; session cookies and service tokens are refused
@@ -97,7 +155,8 @@ when the workbook has changed since the result was issued.
   connection may do.
 - At most 4 requests run at once per connection. Jobs live in the server process and are
   forgotten after an hour or on restart; stored results and their handles survive.
-- Tested with MCP Inspector and Claude Code over both transports (7 November 2026); Claude
+- The tools that read were tested with MCP Inspector and Claude Code over both transports
+  (7 November 2026); Claude
   Desktop and ChatGPT are not tested yet.
 - Time-zone functions (`AT TIME ZONE` and other ICU functions) are not available, since
   DuckDB extensions cannot be loaded; work in UTC with `epoch_us`. Catalog search

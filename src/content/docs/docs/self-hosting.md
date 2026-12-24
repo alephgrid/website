@@ -9,7 +9,7 @@ owner, editor or viewer roles.
 
 :::note[Container image]
 `ghcr.io/alephgrid/alephgrid` (linux/amd64 and linux/arm64) starts with accounts sign-in:
-`docker run -d --name alephgrid -p 7878:7878 -v alephgrid-data:/data ghcr.io/alephgrid/alephgrid:0.1.0`,
+`docker run -d --name alephgrid -p 7878:7878 -v alephgrid-data:/data ghcr.io/alephgrid/alephgrid:0.5.0`,
 then `docker logs alephgrid | grep setup` for the one-time setup code. A Helm chart comes later.
 :::
 
@@ -36,7 +36,7 @@ Teams, roles and identity-provider groups:
 
 ## Agents (MCP)
 
-Read-only agent connections per space or workbook over Streamable HTTP (`/mcp`) or stdio
-(`alephgrid mcp`): schema cards, catalog search, reads, read-only SQL, saved queries and
-analyses, content-hashed receipts, and per-connection activity. See the
-[MCP guide](https://github.com/alephgrid/alephgrid/blob/main/docs/MCP.md).
+Agents connect over Streamable HTTP (`/mcp`) or stdio (`alephgrid mcp`), per space or workbook.
+They read, query and edit. On a team server every change an agent makes waits for a person, until
+an owner of the space allows small changes in that workbook. An agent on another computer signs in
+through the server. See [agents over MCP](../agents-mcp/).

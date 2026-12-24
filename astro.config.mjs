@@ -94,9 +94,9 @@ export default defineConfig({
         starlightLlmsTxt({
           projectName: 'Alephgrid',
           description:
-            'An open-source, self-hosted spreadsheet for data that does not fit in a spreadsheet: big tables stored in DuckDB and streamed to the grid a screen at a time (measured on a 20-million-row table), Excel-compatible formulas, optional SQL, teams, and read-only agent access over MCP. Version 0.1.0; install with npx, uvx or Docker, download a binary, or build from source.',
+            'An open-source, self-hosted spreadsheet for data that does not fit in a spreadsheet: big tables stored in DuckDB and streamed to the grid a screen at a time (measured on a 20-million-row table), Excel-compatible formulas, optional SQL, teams, and agents that read and edit over MCP. Small agent changes that can be undone may apply at once; everything else waits for a person. Version 0.5.0; install with npx, uvx or Docker, download a binary, or build from source.',
           details:
-            'The documentation below describes shipped behavior of the current release, 0.1.0. Canonical site: https://alephgrid.dev — source: https://github.com/alephgrid/alephgrid',
+            'The documentation below describes shipped behavior of the current release, 0.5.0. Canonical site: https://alephgrid.dev — source: https://github.com/alephgrid/alephgrid',
           optionalLinks: [
             {
               label: 'GitHub repository',
@@ -107,7 +107,7 @@ export default defineConfig({
               label: 'MCP server manifest',
               url: 'https://alephgrid.dev/.well-known/mcp/server.json',
               description:
-                'MCP Registry server.json describing read-only agent access to self-hosted Alephgrid workbooks',
+                'MCP Registry server.json describing agent access to self-hosted Alephgrid workbooks',
             },
           ],
         }),

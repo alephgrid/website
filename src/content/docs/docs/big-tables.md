@@ -30,10 +30,11 @@ On a 20-million-row, 9-column table, with a debug build on an 8-core laptop with
 
 Reproduce with `alephgrid --demo-rows 20000000` and
 [`docs/bench.mjs`](https://github.com/alephgrid/alephgrid/blob/main/docs/bench.mjs). Release-build
-benchmarks over varied data shapes will be published with v0.1.0.
+benchmarks over varied data shapes are not published yet.
 
 ## Working with tables
 
+- A Table is a block on a sheet, with ordinary cells and formulas beside it.
 - Typed edits, insert and delete rows; add, rename and delete columns.
 - Multi-column sort and filters over the whole table; header value filters with counts; saved
   views.
