@@ -1,0 +1,114 @@
+---
+title: Install and first workbook
+description: Install and start Alephgrid, import a file, write a formula and export.
+---
+
+import Clip from '../../../components/docs/Clip.astro';
+import Figure from '../../../components/docs/Figure.astro';
+
+## Install and start
+
+Pick the tool you already have. One command downloads Alephgrid and starts it.
+
+With Node 18 or newer, on macOS or Linux:
+
+```bash
+npx alephgrid
+```
+
+With uv:
+
+```bash
+uvx alephgrid
+```
+
+With neither, use a download from the [install page](../../install/#downloads). On Windows, use WSL or
+Docker; the Docker image asks you to sign in, and the install page shows how.
+
+Your browser opens on the home screen.
+
+<Figure name="getting-started/launch" phone alt="The home screen of Alephgrid, with four tiles: Blank workbook, Open a file, Get data, and Sample: US flights with 10,000,000 rows to try." />
+
+- **To start it next time**, run the same command in the same folder. On this page, `alephgrid` stands
+  for the command you used.
+- **Your workbooks** are kept in a folder named `alephgrid-data`, inside the folder you started from. If
+  you start from another folder, the list of workbooks is empty. Your work is still in the first one.
+- **Keep the terminal open** while you work. To stop, press Ctrl+C there.
+- **To open a file as you start**, name it: `alephgrid orders.csv`. It is imported at once.
+
+Alephgrid runs only on your computer, at `127.0.0.1`, and there is no sign-in. Use the browser window it
+opens. If you type the address into another window, you can look but not make changes. To get another
+window that can, run `alephgrid open` in a second terminal, in the same folder.
+
+## Import a file
+
+To follow along, download <a href="../../samples/orders.csv" download>orders.csv</a>: 24,000 made-up
+orders. In the rest of this page, `orders` is the name of its table, and `amount` and `region` are two of
+its columns. You can use a CSV file of your own instead.
+
+Drag the file onto the home screen, or choose **Open a file** there. The **Get data** window opens.
+
+<Figure name="getting-started/review" phone alt="The Get data window with orders.csv, a CSV file of 4 columns. The table name is orders. Under the name of each column is its type: date is a date, region and product are text, and amount is a number. The first rows follow. At the bottom are the buttons Cancel and Add to workbook.">The type of each column is under its name.</Figure>
+
+Nothing is imported yet. Scroll down in the window to see the first 20 rows. If a type is wrong, choose
+another one under the column name. Then choose **Add to workbook**.
+
+<Figure name="getting-started/table" phone alt="The orders table, with 24,000 rows, in the grid of a workbook that is also named orders. Row 1 holds the column names date, region, product and amount. The first order is on 2026-01-30, in the region East, for a Blanket, with the amount 252.00.">The name in the top left corner of the grid, `orders`, is the one to use in formulas.</Figure>
+
+The workbook takes the name of the file. You can edit the table; `orders.csv` itself does not change.
+
+TSV, Parquet, Arrow, JSON, JSON lines and gzip files work the same way. Excel (.xlsx) and OpenDocument
+(.ods) files open as sheets, with their formulas. To add a file to a workbook that is already open, drop
+it on the grid.
+
+## Write a formula
+
+This adds up the orders of each region, on a sheet beside the table. On a narrow screen, the menus are
+under **Menu**, and toolbar buttons that do not fit are under **More tools** (⋯).
+
+1. Choose **+** at the bottom left, then **New sheet**.
+2. Type `Region` in A1 and `Total` in B1. To line up the heading with the numbers, select B1 and choose
+   **Align right** under the alignment button in the toolbar.
+3. Select B2 to B5. In the **Format** menu, choose **Number: 1,234.56**.
+4. Type `North` in A2, and this formula in B2. Then press Enter.
+
+   ```
+   =SUMIFS(orders[amount], orders[region], A2)
+   ```
+
+5. Type `South`, `East` and `West` in A3, A4 and A5.
+6. Select B2 to B5 and press Ctrl+D (⌘D on a Mac). This copies the formula down.
+
+<Clip name="getting-started/formula" alt="Sheet 2, beside the orders table. Column A lists the regions and column B their totals: North 723,968.70, South 702,756.85, East 710,549.45 and West 712,444.15." shows="Steps 4 to 6 on Sheet 2. North is typed in A2 and the SUMIFS formula in B2, and the total of North appears. South, East and West are typed below it. Then the formula is copied down, and all four regions have a total.">Steps 4 to 6. With the sample file, you get these four totals.</Clip>
+
+`orders[amount]` is the whole `amount` column, so the formula reads all 24,000 rows. This stays fast on
+[big tables](../big-tables/).
+
+Formulas can also read cells, as usual. Try these in an empty cell:
+
+- `=SUM(B2:B5)` adds up the four totals.
+- `=XLOOKUP("East", A2:A5, B2:B5)` finds the total of East.
+
+## Save and export
+
+There is no save button. Each change is saved as you make it.
+
+To export, open the table, then the **File** menu. On a narrow screen, choose **Menu**, then **File**.
+
+<Figure name="getting-started/export" alt="The File menu. It lists New sheet, Get data, Export CSV, Export CSV for Excel or Sheets, Export Parquet, Export Arrow, Export JSON lines, Export Excel workbook (.xlsx), all sheets, Export OpenDocument (.ods), all sheets, Rename workbook, and All workbooks." />
+
+- **CSV, Parquet, Arrow and JSON lines** hold this table. If it is filtered, you get only the rows you see.
+- **CSV for Excel or Sheets** is for opening the file in a spreadsheet. Text that starts like a formula
+  gets a `'` in front, so it stays text.
+- **Excel and OpenDocument** hold every sheet. Before the download, a window lists what the file leaves out.
+
+Your browser downloads the file, like any other download.
+
+## Next
+
+- [Importing and exporting data](../importing-data/)
+- [Spreadsheets and formulas](../spreadsheets/)
+- [Table formulas](../table-formulas/)
+- [Big tables](../big-tables/)
+- [Self-hosting](../self-hosting/)
+- [Build from source](../../install/): the **Source** tab on the install page

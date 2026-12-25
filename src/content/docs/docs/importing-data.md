@@ -31,7 +31,7 @@ alephgrid flights.parquet   # opens with the file loaded
 
 ## The import review pane
 
-Before an import creates anything, the file is staged and you review it in a side pane:
+Before an import creates anything, the file is staged and you review it in the **Get data** window:
 
 - **Column types and samples.** The detected columns with their types and the first rows,
   so you can see what the reader made of the file.

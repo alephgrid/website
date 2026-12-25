@@ -15,7 +15,7 @@ description: What Alephgrid imports and exports, and how XLSX round-trips.
 | XLSX | Editable sheets |
 | ODS | Editable sheets |
 
-Imports are streamed and reviewed in a side pane with column types and samples before commit.
+Imports are streamed and reviewed in the **Get data** window, with column types and samples, before anything is added.
 Drag and drop or pass a path on the command line.
 
 ## Export
