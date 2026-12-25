@@ -1,10 +1,11 @@
 ---
 import SiteLayout from '../components/SiteLayout.astro';
+import { pages } from '../data/pages.mjs';
 import Close from '../components/Close.astro';
 import { url, repo } from '../data/nav';
 ---
 
-<SiteLayout page title="Support Alephgrid" description="How to help keep Alephgrid maintained.">
+<SiteLayout page {...pages.support}>
   <header class="head">
     <h1 class="h1">Help keep Alephgrid maintained</h1>
     <p class="lead">Alephgrid is open source. Money never unlocks features: export, sign-in, teams and everything else stay free for everyone.</p>

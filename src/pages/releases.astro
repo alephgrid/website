@@ -1,5 +1,6 @@
 ---
 import SiteLayout from '../components/SiteLayout.astro';
+import { pages } from '../data/pages.mjs';
 import Close from '../components/Close.astro';
 import releases from '../data/releases.json';
 import { url, repo } from '../data/nav';
@@ -7,7 +8,7 @@ import { url, repo } from '../data/nav';
 const v = releases.current.version;
 ---
 
-<SiteLayout page title="Alephgrid releases" description="Release notes, versioning policy and channel readiness for Alephgrid.">
+<SiteLayout page {...pages.releases}>
   <header class="head">
     <h1 class="h1">Releases</h1>
     <p class="lead">Versions follow <a href="https://semver.org">Semantic Versioning</a>. Before 1.0, a minor version may change the storage format. When it does, Alephgrid converts each workbook as you open it and keeps the old file. Only the latest release receives fixes.</p>
