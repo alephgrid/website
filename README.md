@@ -36,7 +36,7 @@ Hosting is **Cloudflare Workers static assets** (`wrangler.jsonc`).
   as ready **only** when `published: true` with real artifacts; never make a channel look ready by
   editing page copy.
 - No fabricated stats, logos, sponsor lists or benchmark counters. Pictures are captures of
-  the real app in `src/assets/home/`. A picture of unreleased work carries the `Preview` mark,
+  the real app in `src/assets/home/` and `src/assets/docs/`. A picture of unreleased work carries the `Preview` mark,
   which is explained once under the hero buttons. Drop the mark when the version ships.
 - The support page carries no payment link until a verified funding recipient exists.
 
@@ -47,6 +47,8 @@ Hosting is **Cloudflare Workers static assets** (`wrangler.jsonc`).
 - `src/content/docs/blog/**` — blog posts (starlight-blog; add `title`, `date`, `authors`, `excerpt`).
 - `src/components/` — header, footer and code boxes used by every page; `docs/` holds the Starlight
   overrides (header, theme, page frame, phone menu).
+- Pictures in the docs: `Figure.astro` and `Clip.astro` in `src/components/docs/`, used from an `.mdx`
+  page by the name of the capture. Both need alt text. They show the app at its own size, never larger.
 - `src/data/sidebar.mjs` — the docs sidebar. A new docs page must be listed here, or the build stops.
 - `src/data/pages.mjs` — titles and descriptions of the marketing pages.
 - Styles: `src/styles/tokens.css` (colours, fonts, spacing), `chrome.css` (header and footer),
@@ -56,6 +58,21 @@ Hosting is **Cloudflare Workers static assets** (`wrangler.jsonc`).
 - Share picture: edit `scripts/og.html`, then `PLAYWRIGHT_FROM=../alephgrid/web/package.json npm run og`.
   Playwright comes from a checkout of the product repository beside this one.
 - Icons: `npm run icons`, from `public/favicon.svg`.
+
+## Pictures in the docs
+
+Scripts in `scripts/docs-captures/` make them: each starts the released program on a throwaway folder,
+goes through the steps of one page with made-up data, and writes the files to `src/assets/docs/<page>/`.
+`src/assets/docs/manifest.json` records the version, the date and the script of each file. The sample file that
+a page links, `public/samples/orders.csv`, comes from the same script, so it is the file in the pictures.
+To make them again:
+
+```bash
+ALEPHGRID_BIN=/path/to/alephgrid node scripts/docs-captures/getting-started.mjs
+```
+
+This needs `ffmpeg`, and Playwright from a checkout of the product repository (`PLAYWRIGHT_FROM`, as for
+the share picture). Every picture is made again in each run. Look at each one before you commit it.
 
 ## For AI assistants and search crawlers
 
@@ -81,7 +98,7 @@ These are copies. When the product changes, change them here too.
 | `src/data/releases.json` | Each release's version, files and SHA-256 sums |
 | `public/.well-known/mcp/server.json` | The entry in the MCP registry |
 | `src/assets/alephgrid-*.svg`, `public/favicon.svg` | `assets/brand/` |
-| `src/assets/home/` | Pictures of the running app |
+| `src/assets/home/`, `src/assets/docs/` | Pictures of the running app |
 
 ## Licence
 

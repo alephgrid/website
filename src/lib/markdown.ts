@@ -119,6 +119,15 @@ function simplify(tree: Root, page: string) {
       return caption ? [el('p', [text(`${toString(caption).split('. ')[0]!.replace(/\.$/, '')}:`)]), child] : [child];
     });
   }
+  // A clip becomes a link to its file, named by its description, after the picture of its final state.
+  // The caption follows as its own paragraph.
+  for (const video of all('video')) {
+    const file = select('source[type="video/mp4"]:not([media])', video)?.properties.src;
+    video.tagName = 'p';
+    video.children = file ? [el('a', [text(`Video: ${video.properties.ariaLabel}`)], { href: file })] : [];
+    video.properties = {};
+  }
+  for (const caption of all('.capture > figcaption')) caption.tagName = 'div';
   for (const node of all('[href]')) node.properties.href = new URL(String(node.properties.href), page).href;
   for (const node of all('[src]')) node.properties.src = new URL(String(node.properties.src), page).href;
   // An empty alt text marks a picture as decoration.

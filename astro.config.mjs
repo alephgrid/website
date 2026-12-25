@@ -100,6 +100,7 @@ export default defineConfig({
           // Both come from releases.json, the pages and the sidebar, so they cannot go stale.
           description: llmsDescription,
           details: llmsDetails({ site, base }),
+          customSelectors: { all: ['.only-light'] }, // one picture of each pair is enough
           optionalLinks: [
             {
               label: 'GitHub repository',

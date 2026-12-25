@@ -1,0 +1,17 @@
+---
+// A picture of the running app in a docs page, in the theme of the page. It is shown at the size the app
+// has on screen, or smaller where the column is narrower. The caption, if there is one, is the content:
+//   <Figure name="getting-started/table" alt="…">What to look at.</Figure>
+// `phone` says that there is also a capture of the app at phone width, "<name>-phone".
+import AppPicture from '../AppPicture.astro';
+import { picture, widths } from '../../lib/docs-captures';
+interface Props { name: string; alt: string; phone?: boolean }
+const { name, alt, phone = false } = Astro.props;
+if (!alt?.trim()) throw new Error(`The picture ${name} needs alt text.`);
+const sizes = phone ? [{ media: '(max-width: 40rem)', ...picture(`${name}-phone`) }] : [];
+const caption = Astro.slots.has('default') && (await Astro.slots.render('default')).trim();
+---
+<figure class="capture not-content" style={widths(name, phone)}>
+  <div class="shot"><AppPicture {...picture(name)} sizes={sizes} alt={alt} /></div>
+  {caption && <figcaption><p set:html={caption} /></figcaption>}
+</figure>

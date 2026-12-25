@@ -1,0 +1,210 @@
+[
+  {
+    "file": "getting-started/export-dark.webp",
+    "page": "docs/getting-started",
+    "shows": "The export formats in the File menu",
+    "app": "0.5.1",
+    "date": "2026-12-25",
+    "script": "scripts/docs-captures/getting-started.mjs"
+  },
+  {
+    "file": "getting-started/export-light.webp",
+    "page": "docs/getting-started",
+    "shows": "The export formats in the File menu",
+    "app": "0.5.1",
+    "date": "2026-12-25",
+    "script": "scripts/docs-captures/getting-started.mjs"
+  },
+  {
+    "file": "getting-started/formula-dark.mp4",
+    "page": "docs/getting-started",
+    "shows": "North and a SUMIFS formula typed in a sheet, then filled down for four regions",
+    "app": "0.5.1",
+    "date": "2026-12-25",
+    "script": "scripts/docs-captures/getting-started.mjs"
+  },
+  {
+    "file": "getting-started/formula-dark.webm",
+    "page": "docs/getting-started",
+    "shows": "North and a SUMIFS formula typed in a sheet, then filled down for four regions",
+    "app": "0.5.1",
+    "date": "2026-12-25",
+    "script": "scripts/docs-captures/getting-started.mjs"
+  },
+  {
+    "file": "getting-started/formula-dark.webp",
+    "page": "docs/getting-started",
+    "shows": "North and a SUMIFS formula typed in a sheet, then filled down for four regions: the final state",
+    "app": "0.5.1",
+    "date": "2026-12-25",
+    "script": "scripts/docs-captures/getting-started.mjs"
+  },
+  {
+    "file": "getting-started/formula-light.mp4",
+    "page": "docs/getting-started",
+    "shows": "North and a SUMIFS formula typed in a sheet, then filled down for four regions",
+    "app": "0.5.1",
+    "date": "2026-12-25",
+    "script": "scripts/docs-captures/getting-started.mjs"
+  },
+  {
+    "file": "getting-started/formula-light.webm",
+    "page": "docs/getting-started",
+    "shows": "North and a SUMIFS formula typed in a sheet, then filled down for four regions",
+    "app": "0.5.1",
+    "date": "2026-12-25",
+    "script": "scripts/docs-captures/getting-started.mjs"
+  },
+  {
+    "file": "getting-started/formula-light.webp",
+    "page": "docs/getting-started",
+    "shows": "North and a SUMIFS formula typed in a sheet, then filled down for four regions: the final state",
+    "app": "0.5.1",
+    "date": "2026-12-25",
+    "script": "scripts/docs-captures/getting-started.mjs"
+  },
+  {
+    "file": "getting-started/formula-phone-dark.mp4",
+    "page": "docs/getting-started",
+    "shows": "North and a SUMIFS formula typed in a sheet, then filled down for four regions",
+    "app": "0.5.1",
+    "date": "2026-12-25",
+    "script": "scripts/docs-captures/getting-started.mjs"
+  },
+  {
+    "file": "getting-started/formula-phone-dark.webm",
+    "page": "docs/getting-started",
+    "shows": "North and a SUMIFS formula typed in a sheet, then filled down for four regions",
+    "app": "0.5.1",
+    "date": "2026-12-25",
+    "script": "scripts/docs-captures/getting-started.mjs"
+  },
+  {
+    "file": "getting-started/formula-phone-dark.webp",
+    "page": "docs/getting-started",
+    "shows": "North and a SUMIFS formula typed in a sheet, then filled down for four regions: the final state",
+    "app": "0.5.1",
+    "date": "2026-12-25",
+    "script": "scripts/docs-captures/getting-started.mjs"
+  },
+  {
+    "file": "getting-started/formula-phone-light.mp4",
+    "page": "docs/getting-started",
+    "shows": "North and a SUMIFS formula typed in a sheet, then filled down for four regions",
+    "app": "0.5.1",
+    "date": "2026-12-25",
+    "script": "scripts/docs-captures/getting-started.mjs"
+  },
+  {
+    "file": "getting-started/formula-phone-light.webm",
+    "page": "docs/getting-started",
+    "shows": "North and a SUMIFS formula typed in a sheet, then filled down for four regions",
+    "app": "0.5.1",
+    "date": "2026-12-25",
+    "script": "scripts/docs-captures/getting-started.mjs"
+  },
+  {
+    "file": "getting-started/formula-phone-light.webp",
+    "page": "docs/getting-started",
+    "shows": "North and a SUMIFS formula typed in a sheet, then filled down for four regions: the final state",
+    "app": "0.5.1",
+    "date": "2026-12-25",
+    "script": "scripts/docs-captures/getting-started.mjs"
+  },
+  {
+    "file": "getting-started/launch-dark.webp",
+    "page": "docs/getting-started",
+    "shows": "The home screen after the first start",
+    "app": "0.5.1",
+    "date": "2026-12-25",
+    "script": "scripts/docs-captures/getting-started.mjs"
+  },
+  {
+    "file": "getting-started/launch-light.webp",
+    "page": "docs/getting-started",
+    "shows": "The home screen after the first start",
+    "app": "0.5.1",
+    "date": "2026-12-25",
+    "script": "scripts/docs-captures/getting-started.mjs"
+  },
+  {
+    "file": "getting-started/launch-phone-dark.webp",
+    "page": "docs/getting-started",
+    "shows": "The home screen after the first start",
+    "app": "0.5.1",
+    "date": "2026-12-25",
+    "script": "scripts/docs-captures/getting-started.mjs"
+  },
+  {
+    "file": "getting-started/launch-phone-light.webp",
+    "page": "docs/getting-started",
+    "shows": "The home screen after the first start",
+    "app": "0.5.1",
+    "date": "2026-12-25",
+    "script": "scripts/docs-captures/getting-started.mjs"
+  },
+  {
+    "file": "getting-started/review-dark.webp",
+    "page": "docs/getting-started",
+    "shows": "The Get data window with orders.csv: table name, column types and first rows",
+    "app": "0.5.1",
+    "date": "2026-12-25",
+    "script": "scripts/docs-captures/getting-started.mjs"
+  },
+  {
+    "file": "getting-started/review-light.webp",
+    "page": "docs/getting-started",
+    "shows": "The Get data window with orders.csv: table name, column types and first rows",
+    "app": "0.5.1",
+    "date": "2026-12-25",
+    "script": "scripts/docs-captures/getting-started.mjs"
+  },
+  {
+    "file": "getting-started/review-phone-dark.webp",
+    "page": "docs/getting-started",
+    "shows": "The Get data window with orders.csv: table name, column types and first rows",
+    "app": "0.5.1",
+    "date": "2026-12-25",
+    "script": "scripts/docs-captures/getting-started.mjs"
+  },
+  {
+    "file": "getting-started/review-phone-light.webp",
+    "page": "docs/getting-started",
+    "shows": "The Get data window with orders.csv: table name, column types and first rows",
+    "app": "0.5.1",
+    "date": "2026-12-25",
+    "script": "scripts/docs-captures/getting-started.mjs"
+  },
+  {
+    "file": "getting-started/table-dark.webp",
+    "page": "docs/getting-started",
+    "shows": "The orders table open in the grid",
+    "app": "0.5.1",
+    "date": "2026-12-25",
+    "script": "scripts/docs-captures/getting-started.mjs"
+  },
+  {
+    "file": "getting-started/table-light.webp",
+    "page": "docs/getting-started",
+    "shows": "The orders table open in the grid",
+    "app": "0.5.1",
+    "date": "2026-12-25",
+    "script": "scripts/docs-captures/getting-started.mjs"
+  },
+  {
+    "file": "getting-started/table-phone-dark.webp",
+    "page": "docs/getting-started",
+    "shows": "The orders table open in the grid",
+    "app": "0.5.1",
+    "date": "2026-12-25",
+    "script": "scripts/docs-captures/getting-started.mjs"
+  },
+  {
+    "file": "getting-started/table-phone-light.webp",
+    "page": "docs/getting-started",
+    "shows": "The orders table open in the grid",
+    "app": "0.5.1",
+    "date": "2026-12-25",
+    "script": "scripts/docs-captures/getting-started.mjs"
+  }
+]
