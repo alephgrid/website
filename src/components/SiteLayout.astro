@@ -7,6 +7,9 @@ import ThemeButton from './docs/ThemeButton.astro';
 import SiteHeader from './SiteHeader.astro';
 import SiteFooter from './SiteFooter.astro';
 import { url } from '../data/nav';
+import { pages } from '../data/pages.mjs';
+import { markdownPath } from '../lib/markdown-path.mjs';
+import { toJsonLd } from '../lib/json-ld';
 import sans from '../fonts/Geist-Variable.woff2?url';
 
 interface Props {
@@ -14,16 +17,21 @@ interface Props {
   description?: string;
   /** Inner pages share a page head and rows of label and content. */
   page?: boolean;
+  /** Structured data for search engines. */
+  jsonLd?: object;
 }
 
 const {
   title,
   description = 'Alephgrid is an open-source spreadsheet that runs on your own computer and opens tables of tens of millions of rows.',
   page = false,
+  jsonLd,
 } = Astro.props;
 
 const ogImage = new URL(url('/opengraph.png'), Astro.site);
 const canonical = new URL(Astro.url.pathname, Astro.site);
+// The 404 page has no Markdown twin.
+const markdown = Object.values(pages).some((p) => url(p.path) === Astro.url.pathname) && new URL(markdownPath(Astro.url.pathname, url('/')), Astro.site);
 ---
 
 <!doctype html>
@@ -42,6 +50,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <link rel="apple-touch-icon" href={url('/apple-touch-icon.png')} />
     <link rel="sitemap" href={url('/sitemap-index.xml')} />
     <link rel="alternate" type="application/rss+xml" title="Alephgrid blog" href={url('/blog/rss.xml')} />
+    {markdown && <link rel="alternate" type="text/markdown" href={markdown} />}
     <meta property="og:site_name" content="Alephgrid" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -52,6 +61,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:url" content={canonical} />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
+    {jsonLd && <script is:inline type="application/ld+json" set:html={toJsonLd(jsonLd)} />}
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>

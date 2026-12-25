@@ -1,5 +1,7 @@
 ---
 import SiteLayout from '../components/SiteLayout.astro';
+import { pages } from '../data/pages.mjs';
+import { homeJsonLd } from '../lib/json-ld';
 import InstallTabs from '../components/InstallTabs.astro';
 import Copy from '../components/Copy.astro';
 import Code from '../components/Code.astro';
@@ -98,10 +100,7 @@ const seasons = [['Garden', '165.54', '77.92', '112.4'], ['Storage', '69.59', '6
 const reviewed = new Set(functions.reviewed);
 ---
 
-<SiteLayout
-  title="Alephgrid: the spreadsheet that opens 20 million rows"
-  description="Alephgrid is an open-source spreadsheet that runs on your own computer. It has cells, formulas and charts, and opens tables of tens of millions of rows. Install it with npx, uvx or Docker. Apache-2.0."
->
+<SiteLayout {...pages.index} jsonLd={homeJsonLd(Astro.site)}>
   <section class="hero" aria-labelledby="t1">
     <div class="head">
       <h1 class="h1" id="t1">The spreadsheet that opens 20&nbsp;million rows</h1>

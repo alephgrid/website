@@ -1,5 +1,6 @@
 ---
 import SiteLayout from '../components/SiteLayout.astro';
+import { pages } from '../data/pages.mjs';
 import Code from '../components/Code.astro';
 import Close from '../components/Close.astro';
 import { url, repo } from '../data/nav';
@@ -8,7 +9,7 @@ const file = (path: string) => `${repo}/blob/main/${path}`;
 const dir = (path: string) => `${repo}/tree/main/${path}`;
 ---
 
-<SiteLayout page title="Contribute to Alephgrid" description="Code, docs, tests and design contributions to the open-source Alephgrid spreadsheet.">
+<SiteLayout page {...pages.contribute}>
   <header class="head">
     <h1 class="h1">Contribute to Alephgrid</h1>
     <p class="lead">Alephgrid is Apache-2.0 and developed in the open: a Rust server embedding DuckDB, an Excel-compatible formula engine and a TypeScript canvas client. Code, documentation, tests, bug reports and design review all count.</p>

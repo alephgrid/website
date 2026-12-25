@@ -3,6 +3,9 @@ import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 import starlightBlog from 'starlight-blog';
 import starlightLlmsTxt from 'starlight-llms-txt';
+import { sidebar } from './src/data/sidebar.mjs';
+import { llmsDescription, llmsDetails } from './src/lib/llms.mjs';
+import markdownTwins from './src/integrations/markdown-twins.mjs';
 
 // Cloudflare Workers static hosting: the site serves at the root of
 // https://alephgrid.dev (SITE_URL overrides for previews; SITE_BASE exists
@@ -34,6 +37,7 @@ export default defineConfig({
   // "thereleases page"). Keep the pre-7 HTML compression.
   compressHTML: true,
   integrations: [
+    markdownTwins({ site, base }),
     starlight({
       title: 'Alephgrid',
       description:
@@ -93,10 +97,9 @@ export default defineConfig({
       plugins: [
         starlightLlmsTxt({
           projectName: 'Alephgrid',
-          description:
-            'An open-source, self-hosted spreadsheet for data that does not fit in a spreadsheet: big tables stored in DuckDB and streamed to the grid a screen at a time (measured on a 20-million-row table), Excel-compatible formulas, optional SQL, teams, and agents that read and edit over MCP. Small agent changes that can be undone may apply at once; everything else waits for a person. Version 0.5.0; install with npx, uvx or Docker, download a binary, or build from source.',
-          details:
-            'The documentation below describes shipped behavior of the current release, 0.5.0. Canonical site: https://alephgrid.dev — source: https://github.com/alephgrid/alephgrid',
+          // Both come from releases.json, the pages and the sidebar, so they cannot go stale.
+          description: llmsDescription,
+          details: llmsDetails({ site, base }),
           optionalLinks: [
             {
               label: 'GitHub repository',
@@ -122,50 +125,8 @@ export default defineConfig({
           },
         }),
       ],
-      sidebar: [
-        {
-          label: 'Getting started',
-          items: [
-            { label: 'Install and first workbook', slug: 'docs/getting-started' },
-            { label: 'Importing and exporting', slug: 'docs/importing-data' },
-          ],
-        },
-        {
-          label: 'Spreadsheets',
-          items: [
-            { label: 'Spreadsheets and formulas', slug: 'docs/spreadsheets' },
-            { label: 'Table formulas', slug: 'docs/table-formulas' },
-            { label: 'Your own functions', slug: 'docs/functions' },
-          ],
-        },
-        {
-          label: 'Data',
-          items: [
-            { label: 'Big tables', slug: 'docs/big-tables' },
-            { label: 'Analyze without SQL', slug: 'docs/analyze' },
-            { label: 'The SQL workspace', slug: 'docs/sql-workspace' },
-          ],
-        },
-        {
-          label: 'Running Alephgrid',
-          items: [
-            { label: 'Self-hosting', slug: 'docs/self-hosting' },
-            { label: 'Collaboration and teams', slug: 'docs/teams' },
-            { label: 'Operations', slug: 'docs/operations' },
-            { label: 'Agents over MCP', slug: 'docs/agents-mcp' },
-          ],
-        },
-        {
-          label: 'Reference',
-          items: [
-            { label: 'CLI and configuration', slug: 'docs/reference/cli' },
-            { label: 'Formula compatibility', slug: 'docs/reference/formulas' },
-            { label: 'Keyboard shortcuts', slug: 'docs/reference/keyboard' },
-            { label: 'File compatibility', slug: 'docs/reference/files' },
-            { label: 'Versioning policy', slug: 'docs/reference/versioning' },
-          ],
-        },
-      ],
+      sidebar,
+      routeMiddleware: './src/lib/docs-head.ts',
       head: [
         { tag: 'meta', attrs: { property: 'og:image', content: `${site}${base === '/' ? '' : base}/opengraph.png` } },
         { tag: 'meta', attrs: { property: 'og:image:width', content: '1200' } },

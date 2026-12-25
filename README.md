@@ -47,6 +47,8 @@ Hosting is **Cloudflare Workers static assets** (`wrangler.jsonc`).
 - `src/content/docs/blog/**` — blog posts (starlight-blog; add `title`, `date`, `authors`, `excerpt`).
 - `src/components/` — header, footer and code boxes used by every page; `docs/` holds the Starlight
   overrides (header, theme, page frame, phone menu).
+- `src/data/sidebar.mjs` — the docs sidebar. A new docs page must be listed here, or the build stops.
+- `src/data/pages.mjs` — titles and descriptions of the marketing pages.
 - Styles: `src/styles/tokens.css` (colours, fonts, spacing), `chrome.css` (header and footer),
   `site.css` (marketing pages), `custom.css` (docs and blog). Black and white with one emerald
   accent. Dark by default; the docs also offer light.
@@ -54,6 +56,19 @@ Hosting is **Cloudflare Workers static assets** (`wrangler.jsonc`).
 - Share picture: edit `scripts/og.html`, then `PLAYWRIGHT_FROM=../alephgrid/web/package.json npm run og`.
   Playwright comes from a checkout of the product repository beside this one.
 - Icons: `npm run icons`, from `public/favicon.svg`.
+
+## For AI assistants and search crawlers
+
+- Every page has a Markdown twin: `/docs/teams/` has `/docs/teams.md`, and the home page has
+  `/index.md`. `src/pages/[...entry].md.ts` makes those of the docs and the blog, and
+  `src/integrations/markdown-twins.mjs` those of the marketing pages, from the built HTML. Both use
+  `src/lib/markdown.ts`. The marketing twins exist only after a build, not in `npm run dev`. After changing the markup of a marketing page, read its twin in `dist/`.
+- `llms.txt` lists every twin. Its text comes from `src/lib/llms.mjs`; the version is read from
+  `releases.json`. `starlight-llms-txt` writes the file, and `llms-full.txt` and `llms-small.txt`.
+- `markdown-twins.mjs` also writes `dist/_headers`, so Cloudflare serves the twins as
+  Markdown and names the HTML page as canonical. Cloudflare reads at most 100 rules.
+- `src/lib/json-ld.ts` holds the structured data of the home page. Facts only. `starlight-blog` writes
+  that of the posts.
 
 ## What comes from the product repository
 

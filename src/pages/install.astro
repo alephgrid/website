@@ -1,5 +1,6 @@
 ---
 import SiteLayout from '../components/SiteLayout.astro';
+import { pages } from '../data/pages.mjs';
 import InstallTabs from '../components/InstallTabs.astro';
 import Code from '../components/Code.astro';
 import Close from '../components/Close.astro';
@@ -11,7 +12,7 @@ const binaries = releases.channels.find((c) => c.id === 'github-binaries');
 const image = releases.channels.find((c) => c.id === 'docker')?.image;
 ---
 
-<SiteLayout page title="Install Alephgrid" description={`Install Alephgrid ${v} with npx, uvx, pipx, pip or Docker, download a checksummed binary for macOS or Linux, or build from source.`}>
+<SiteLayout page {...pages.install}>
   <header class="head">
     <h1 class="h1">Install Alephgrid</h1>
     <p class="lead">Alephgrid is one program for macOS and Linux, with its screens built in. npm, PyPI and Docker all give you the same program, so use the tool you already have. On Windows, use Docker or&nbsp;WSL.</p>
