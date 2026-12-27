@@ -86,32 +86,11 @@ def clean_code(code):
     return str(code).strip().replace("-", "").upper()
 ```
 
-`=CLEAN_CODE(A2)` in a cell turns ` ab-12 ` into `AB12`. In a Table, make the call the whole formula of a calculated
-column of the kind SQL expression: `CLEAN_CODE([code])`.
+`=CLEAN_CODE(A2)` in a cell turns ` ab-12 ` into `AB12`.
 
-**Set it up first.** Python does not run until the server has a Python runtime. Without one, the editor says so.
-
-```sh
-alephgrid python-runtime create --python /usr/bin/python3 ./python-runtime
-alephgrid --python-runtime ./python-runtime
-```
-
-The first command needs Python 3.9 or later. To use packages, give it a folder of wheels with `--wheels` and a list
-with their hashes with `--requirements`. Nothing is downloaded.
-
-**What your code gets and gives back.** Numbers arrive as `float` or `int`, text as `str`, dates from a date column as
-`date`, empty cells as `None`, and a range as a list of rows. Return one number, text or boolean. An error in your
-code shows as `#VALUE!`, with the message and the line in the cell's note.
-
-**How it runs.** The code runs in a separate process that has no network, writes no files and starts no programs. On
-macOS the system's own sandbox is used, and on Linux `bwrap`, which must be installed. Without a sandbox the server
-refuses to run Python.
-
-Results are kept, so the same call is calculated once. While a result is on its way, the cell shows `#CALC!`. By
-default a run may take 30 seconds and 512 MiB of memory. [CLI and configuration](../reference/cli/) has the settings.
-
-On a team server, saving and testing a function needs the right to publish in the space. An administrator can turn
-Python off for a space.
+Python does not run until the server has a Python runtime. The code runs in a separate process that has no network,
+writes no files and starts no programs. [Python functions](../python-functions/) has the setup, more examples, packages,
+limits and errors.
 
 ## Test a function
 
@@ -160,5 +139,8 @@ An Excel file gets your formula functions as named `LAMBDA` functions, which onl
 calculate. Tests, versions, SQL functions and Python functions are not in the file. A cell that calls a Python function
 shows `#NAME?` in Excel unless you export values.
 
-[The functions guide](https://github.com/alephgrid/alephgrid/blob/main/docs/FUNCTIONS.md) and
-[the Python guide](https://github.com/alephgrid/alephgrid/blob/main/docs/PYTHON_FUNCTIONS.md) have every rule.
+## Next
+
+- [Python functions](../python-functions/), step by step
+- [Function reference](../reference/functions/): the functions that Alephgrid already has
+- [The functions guide](https://github.com/alephgrid/alephgrid/blob/main/docs/FUNCTIONS.md), with every rule

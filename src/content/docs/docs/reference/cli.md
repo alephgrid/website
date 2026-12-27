@@ -100,7 +100,7 @@ Backups can also be copied to an S3-compatible store. See [Operations](../../ope
 | `--python-memory SIZE` | `512MiB` | Most memory for a run |
 | `--python-workers N` | `2` | How many run at once |
 
-See [Your own functions](../../functions/#python-functions).
+See [Python functions](../../python-functions/).
 
 ## Agents
 

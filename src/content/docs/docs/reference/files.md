@@ -3,7 +3,7 @@ title: File compatibility
 description: The files Alephgrid imports and exports, what an Excel or OpenDocument file keeps and leaves out, and where workbooks are stored.
 ---
 
-[Importing and exporting data](../../importing-data/) shows the steps. This page lists what each format holds.
+[Importing and exporting data](../../importing-data/) shows the steps, and [Files](../../connect/files/) the types and errors. This page lists what each format holds.
 
 ## Import
 
