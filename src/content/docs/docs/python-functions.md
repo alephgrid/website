@@ -289,7 +289,8 @@ more argument and point it to a cell, as in `=PICK_ONE(A2, $H$1)`. Change that c
 ## Export
 
 Other spreadsheet programs do not know your Python functions. In an XLSX export, cells that call one show `#NAME?` there.
-The export lists them, and offers to write **cached values** instead of the formulas. Choose that when you share the file.
+The export window lists what will not come across before you download. To share the results, copy the cells and use
+**Edit → Paste values** in a copy of the sheet, then export that.
 
 ## Errors you may see
 

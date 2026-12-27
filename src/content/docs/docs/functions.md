@@ -75,6 +75,8 @@ version.
 
 ## Python functions
 
+The full guide, with setup, examples and errors, is on its own page: [Python functions](../python-functions/).
+
 A function can be Python instead: `source` defines a function with the lowercase name
 (`NORMALIZE_SKU` → `def normalize_sku(sku):`), importing the standard library and the
 packages of the server's runtime, and declares its return type (`number`, `text` or

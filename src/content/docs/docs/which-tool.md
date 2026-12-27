@@ -13,7 +13,7 @@ change to another.
 | Open a big file | [**Get data → File**](../connect/files/) | The rows change every day: [connect the database](../connect/overview/) |
 | Look something up, find rows | Sort and filter on the table | You need a condition over two tables: SQL |
 | Add one column to a table | A [table formula](../table-formulas/) | The logic needs loops or patterns: [Python](../python-functions/) |
-| Clean a column | **Data → Table → Data tools…** | The rule is special: a table formula or Python |
+| Clean a column | The clean-up tools in the **Data** menu | The rule is special: a table formula or Python |
 | Join two tables | `XLOOKUP` in a table column | There is more than one match, or more than one key: Analyze or SQL |
 | Summarise | A pivot table | You need the result in a query, or steps after it: SQL |
 | Build a model or a budget | Sheet formulas | The inputs come from a big table: read them with `SUMIFS` |
@@ -53,7 +53,9 @@ better than CSV if you can choose. XLSX files become ordinary cells and may have
 
 | Problem | Tool |
 |---|---|
-| Spaces around the text, double rows, one column that should be two, a wrong type | **Data → Table → Data tools…**. It shows a preview and makes a **new** table, so the source is safe |
+| Double rows | **Data → Remove duplicates…**. The first of each stays. You can undo it |
+| One column that should be two | **Data → Split text to columns…**. In a table, the column stays and new ones hold the parts |
+| Spaces around the text, a wrong type | **Data → Table → Data tools…**. It shows a preview and makes a **new** table, so the source is safe |
 | A few wrong words | **Edit → Find and replace…** |
 | A fixed rule, such as capitals without dashes | A calculated column: `=UPPER(SUBSTITUTE([@sku], "-", ""))` |
 | A pattern, such as "1h 25m" | A [Python function](../python-functions/#read-a-duration) |
@@ -128,7 +130,7 @@ A schedule runs only while Alephgrid runs. For numbers at seven each morning, ru
 
 ### Work with a team
 
-Run Alephgrid on a server with accounts. Put the workbook into a space, and give people a role there: viewer, editor or owner.
+Run Alephgrid on a server with accounts. Put the workbook into a space, and give people a role there, such as viewer, editor or owner.
 Several people can edit one workbook at the same time. See [Collaboration and teams](../teams/).
 
 For somebody outside, export the sheet as XLSX, or the table as CSV or Parquet.
@@ -136,7 +138,7 @@ For somebody outside, export the sheet as XLSX, or the table as CSV or Parquet.
 ### Let an agent work
 
 Use an agent for a task that you can describe but that takes many steps: "Find customers that appear twice, and list them on a new
-sheet." Choose **Connect agent**, or use **Ask** with your own key.
+sheet." Choose **Connect agent**, or use **Ask** with your own Anthropic key.
 
 - Small changes that only add things apply at once, and you can undo them. Deletions and large overwrites wait for you.
 - What the agent reads goes to its model provider. Give it only the workbooks that it needs.

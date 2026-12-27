@@ -114,7 +114,7 @@ In the app, besides [the common ones](../overview/#errors-you-may-see):
 | "The driver could not be loaded …" | The library is for another system or processor, or a library that it needs is missing |
 | "The source could not be reached …" | Check the host, the port and the encryption |
 | "The source has several catalogs (…). Give one as the connection's database." | Fill in **Database or catalog** |
-| "Add ADBC connections: only an administrator of this server can" | Ask an administrator |
+| "… add ADBC connections: only an administrator of this server can" | Ask an administrator |
 | "… has more rows than a linked table holds (10000000); read less of it" | Read a view with fewer rows |
 
 ## Next

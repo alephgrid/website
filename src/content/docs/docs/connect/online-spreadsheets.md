@@ -69,8 +69,8 @@ One connection is for one spreadsheet. An owner of the space adds it:
 ## What you get
 
 A connected table or a copy: see the [overview](../overview/#live-table-or-copy). A column where every value is a
-number becomes a number column. One where every value is true or false becomes true/false. All others are text, dates
-included. Every refresh reads the whole range.
+number becomes a number column. One where every value is true or false becomes true/false. All others are text. There is
+no date type, so look at your date columns first. Every refresh reads the whole range.
 
 ## Security
 
@@ -83,7 +83,7 @@ included. Every refresh reads the whole range.
 ## Limits and known issues
 
 - Not tried with real accounts.
-- Dates arrive as text.
+- Dates do not arrive as dates. Depending on the service and the cell, you get text or the number of the day.
 - The program has code to send approved changes back. Neither service can promise that nobody edits a cell at the
   last moment, and such an edit is overwritten. Leave write-back off for lists that people edit all day. The
   [guide in the repository](https://github.com/alephgrid/alephgrid/blob/main/docs/CHANGE_TARGETS.md) has the details.

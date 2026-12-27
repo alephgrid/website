@@ -60,3 +60,9 @@ off entirely with `--disable-sql`.
 Each open workbook gets its own share of memory and threads, sleeps when idle and wakes when
 opened. Admins can grant larger sizes with `--profile`. Details:
 [compute guide](https://github.com/alephgrid/alephgrid/blob/main/docs/COMPUTE.md).
+
+## Next
+
+- [Which tool for which job](../which-tool/)
+- [Files](../connect/files/): formats, types and limits
+- [Connect your data](../connect/overview/): tables from a database

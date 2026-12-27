@@ -110,13 +110,13 @@ Encryption can be off only for a plain `alephgrid` on your own computer, or when
 
 | Message | What to do |
 |---|---|
-| "This user signs in with "…", which is not supported; use a user with caching_sha2_password, mysql_native_password or ed25519" | Make a user with one of these three |
-| "The server asked for the password in the clear, which is never sent; use a database user with its own password" | The user signs in through a directory service. Make a user with a password in MySQL |
+| "… this user signs in with "…", which is not supported; use a user with caching_sha2_password, mysql_native_password or ed25519" | Make a user with one of these three |
+| "… the server asked for the password in the clear, which is never sent; use a database user with its own password" | The user signs in through a directory service. Make a user with a password in MySQL |
 | "Connected, but this sign-in cannot read any table. Ask the database's owner for read access." | Run the `GRANT` above. Check that it names the right database |
 | "The table shop.events has more than 10000000 rows, the most a linked table holds" | Make a view with fewer rows |
 | "The source holds more than 16 GB of data, the most one read takes; link a query with fewer rows or columns" | Read a view that leaves out wide columns |
 | "The source took longer than 30 minutes to send its rows" | Read fewer rows, or run Alephgrid closer to the database |
-| "A value is larger than 64 MB" | Read a view without that column |
+| "… a value is larger than 64 MB" | Read a view without that column |
 | "Some rows of shop.orders share a key or have none (id); add the table again with columns that tell its rows apart" | Choose another key. Several columns are allowed, with commas between them |
 
 ## Next
