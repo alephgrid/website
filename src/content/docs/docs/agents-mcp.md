@@ -179,4 +179,5 @@ Machine-readable descriptions of this MCP interface, for agent tooling and regis
 
 The manifest's remote URL is a template — Alephgrid is self-hosted, so the endpoint is
 `<your server origin>/mcp` with your own `agc_…` token; there is no hosted endpoint at
-`alephgrid.dev`.
+`alephgrid.dev`. The site's own server at `https://alephgrid.dev/mcp` is another thing: it only
+[reads this documentation](../docs-mcp/) and cannot reach your workbooks.
