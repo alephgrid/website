@@ -352,6 +352,262 @@
     "script": "scripts/docs-captures/check-formulas.mjs"
   },
   {
+    "file": "clean-a-big-file/check-dark.webp",
+    "page": "docs/guides/clean-a-big-file",
+    "shows": "The profile of the columns after the cleaning",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/clean-a-big-file.mjs"
+  },
+  {
+    "file": "clean-a-big-file/check-light.webp",
+    "page": "docs/guides/clean-a-big-file",
+    "shows": "The profile of the columns after the cleaning",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/clean-a-big-file.mjs"
+  },
+  {
+    "file": "clean-a-big-file/check-phone-dark.webp",
+    "page": "docs/guides/clean-a-big-file",
+    "shows": "The profile of the columns after the cleaning",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/clean-a-big-file.mjs"
+  },
+  {
+    "file": "clean-a-big-file/check-phone-light.webp",
+    "page": "docs/guides/clean-a-big-file",
+    "shows": "The profile of the columns after the cleaning",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/clean-a-big-file.mjs"
+  },
+  {
+    "file": "clean-a-big-file/clean-dark.webp",
+    "page": "docs/guides/clean-a-big-file",
+    "shows": "The clean table: 2,000,000 rows, regions in one spelling, amounts as numbers",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/clean-a-big-file.mjs"
+  },
+  {
+    "file": "clean-a-big-file/clean-light.webp",
+    "page": "docs/guides/clean-a-big-file",
+    "shows": "The clean table: 2,000,000 rows, regions in one spelling, amounts as numbers",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/clean-a-big-file.mjs"
+  },
+  {
+    "file": "clean-a-big-file/clean-phone-dark.webp",
+    "page": "docs/guides/clean-a-big-file",
+    "shows": "The clean table: 2,000,000 rows, regions in one spelling, amounts as numbers",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/clean-a-big-file.mjs"
+  },
+  {
+    "file": "clean-a-big-file/clean-phone-light.webp",
+    "page": "docs/guides/clean-a-big-file",
+    "shows": "The clean table: 2,000,000 rows, regions in one spelling, amounts as numbers",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/clean-a-big-file.mjs"
+  },
+  {
+    "file": "clean-a-big-file/duplicates-dark.webp",
+    "page": "docs/guides/clean-a-big-file",
+    "shows": "The Remove duplicates window: 500 records will be removed",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/clean-a-big-file.mjs"
+  },
+  {
+    "file": "clean-a-big-file/duplicates-light.webp",
+    "page": "docs/guides/clean-a-big-file",
+    "shows": "The Remove duplicates window: 500 records will be removed",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/clean-a-big-file.mjs"
+  },
+  {
+    "file": "clean-a-big-file/duplicates-phone-dark.webp",
+    "page": "docs/guides/clean-a-big-file",
+    "shows": "The Remove duplicates window: 500 records will be removed",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/clean-a-big-file.mjs"
+  },
+  {
+    "file": "clean-a-big-file/duplicates-phone-light.webp",
+    "page": "docs/guides/clean-a-big-file",
+    "shows": "The Remove duplicates window: 500 records will be removed",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/clean-a-big-file.mjs"
+  },
+  {
+    "file": "clean-a-big-file/open-dark.webp",
+    "page": "docs/guides/clean-a-big-file",
+    "shows": "The Get data window with big_orders.csv: amount was read as Text",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/clean-a-big-file.mjs"
+  },
+  {
+    "file": "clean-a-big-file/open-light.webp",
+    "page": "docs/guides/clean-a-big-file",
+    "shows": "The Get data window with big_orders.csv: amount was read as Text",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/clean-a-big-file.mjs"
+  },
+  {
+    "file": "clean-a-big-file/open-phone-dark.webp",
+    "page": "docs/guides/clean-a-big-file",
+    "shows": "The Get data window with big_orders.csv: amount was read as Text",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/clean-a-big-file.mjs"
+  },
+  {
+    "file": "clean-a-big-file/open-phone-light.webp",
+    "page": "docs/guides/clean-a-big-file",
+    "shows": "The Get data window with big_orders.csv: amount was read as Text",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/clean-a-big-file.mjs"
+  },
+  {
+    "file": "clean-a-big-file/outliers-dark.webp",
+    "page": "docs/guides/clean-a-big-file",
+    "shows": "The eight rows with an amount above 5,000",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/clean-a-big-file.mjs"
+  },
+  {
+    "file": "clean-a-big-file/outliers-light.webp",
+    "page": "docs/guides/clean-a-big-file",
+    "shows": "The eight rows with an amount above 5,000",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/clean-a-big-file.mjs"
+  },
+  {
+    "file": "clean-a-big-file/outliers-phone-dark.webp",
+    "page": "docs/guides/clean-a-big-file",
+    "shows": "The eight rows with an amount above 5,000",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/clean-a-big-file.mjs"
+  },
+  {
+    "file": "clean-a-big-file/outliers-phone-light.webp",
+    "page": "docs/guides/clean-a-big-file",
+    "shows": "The eight rows with an amount above 5,000",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/clean-a-big-file.mjs"
+  },
+  {
+    "file": "clean-a-big-file/profile-dark.webp",
+    "page": "docs/guides/clean-a-big-file",
+    "shows": "The profile of the columns before the cleaning",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/clean-a-big-file.mjs"
+  },
+  {
+    "file": "clean-a-big-file/profile-light.webp",
+    "page": "docs/guides/clean-a-big-file",
+    "shows": "The profile of the columns before the cleaning",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/clean-a-big-file.mjs"
+  },
+  {
+    "file": "clean-a-big-file/profile-phone-dark.webp",
+    "page": "docs/guides/clean-a-big-file",
+    "shows": "The profile of the columns before the cleaning",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/clean-a-big-file.mjs"
+  },
+  {
+    "file": "clean-a-big-file/profile-phone-light.webp",
+    "page": "docs/guides/clean-a-big-file",
+    "shows": "The profile of the columns before the cleaning",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/clean-a-big-file.mjs"
+  },
+  {
+    "file": "clean-a-big-file/region-dark.webp",
+    "page": "docs/guides/clean-a-big-file",
+    "shows": "The calculated column clean_region beside region",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/clean-a-big-file.mjs"
+  },
+  {
+    "file": "clean-a-big-file/region-light.webp",
+    "page": "docs/guides/clean-a-big-file",
+    "shows": "The calculated column clean_region beside region",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/clean-a-big-file.mjs"
+  },
+  {
+    "file": "clean-a-big-file/region-phone-dark.webp",
+    "page": "docs/guides/clean-a-big-file",
+    "shows": "The calculated column clean_region beside region",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/clean-a-big-file.mjs"
+  },
+  {
+    "file": "clean-a-big-file/region-phone-light.webp",
+    "page": "docs/guides/clean-a-big-file",
+    "shows": "The calculated column clean_region beside region",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/clean-a-big-file.mjs"
+  },
+  {
+    "file": "clean-a-big-file/values-dark.webp",
+    "page": "docs/guides/clean-a-big-file",
+    "shows": "The filter of the region column, with the wrong spellings and their counts",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/clean-a-big-file.mjs"
+  },
+  {
+    "file": "clean-a-big-file/values-light.webp",
+    "page": "docs/guides/clean-a-big-file",
+    "shows": "The filter of the region column, with the wrong spellings and their counts",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/clean-a-big-file.mjs"
+  },
+  {
+    "file": "clean-a-big-file/values-phone-dark.webp",
+    "page": "docs/guides/clean-a-big-file",
+    "shows": "The filter of the region column, with the wrong spellings and their counts",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/clean-a-big-file.mjs"
+  },
+  {
+    "file": "clean-a-big-file/values-phone-light.webp",
+    "page": "docs/guides/clean-a-big-file",
+    "shows": "The filter of the region column, with the wrong spellings and their counts",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/clean-a-big-file.mjs"
+  },
+  {
     "file": "clean-data/duplicates-dark.webp",
     "page": "docs/tools/clean-data",
     "shows": "The Remove duplicates dialog: one row will go",

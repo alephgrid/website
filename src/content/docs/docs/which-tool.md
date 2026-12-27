@@ -158,6 +158,7 @@ See [Agents over MCP](../agents-mcp/).
 
 ## Next
 
+- [Guide: clean a big file](../guides/clean-a-big-file/)
 - [Connect your data](../connect/overview/)
 - [Python functions](../python-functions/)
 - [Performance](/performance/): what was measured, and the limits

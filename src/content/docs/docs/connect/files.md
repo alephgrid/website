@@ -146,6 +146,7 @@ There is no limit on the number of rows. See [Performance](/performance/) for me
 
 ## Next
 
+- [Guide: clean a big file](../../guides/clean-a-big-file/): bad values, double rows, export
 - [Importing and exporting](../../importing-data/): exports, and where your data lives on disk
 - [File compatibility](../../reference/files/): what XLSX and ODS keep
 - [Which tool for which job](../../which-tool/)

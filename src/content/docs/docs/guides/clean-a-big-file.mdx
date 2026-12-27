@@ -1,0 +1,213 @@
+---
+title: Clean a big file
+description: Open a CSV file with 2,000,000 rows, find the bad values, remove double rows, repair two columns, check the result and export it. Every step, with the time it takes.
+---
+
+import Figure from '../../../../components/docs/Figure.astro';
+
+A file with two million orders has double rows, a region written in nine ways, words where numbers should be, and a
+few amounts that are a thousand times too large. In this guide you find all of that, repair it and write a clean file.
+You need no SQL.
+
+## What you will have
+
+A Table with 2,000,000 orders and no double order, five regions, and an amount column that holds numbers. And the same
+rows in a new file, `big_orders.parquet` or `big_orders.csv`.
+
+<Figure name="clean-a-big-file/clean" phone alt="The Table big_orders after cleaning, with the columns order_id, day, product, quantity, region and amount. region says East, West, North, South or unknown. amount is a number column. The bar below says 2,000,000 rows.">The Table at the end of this guide.</Figure>
+
+## What you need
+
+- Alephgrid on your computer: see [Install and first workbook](../../getting-started/).
+- The sample file. A small script writes it, so there is no large download. Save
+  <a href="../../../samples/make-big-orders.awk" download>make-big-orders.awk</a>, open a terminal in the same folder and
+  run this:
+
+  ```sh
+  awk -f make-big-orders.awk > big_orders.csv
+  ```
+
+  It takes about 7 seconds and makes a file of 79 MB with 2,000,500 rows. All of it is invented. On Windows, run it in a
+  Linux terminal (WSL).
+
+The times on this page were measured on a laptop with an Apple M2 and 8 GB of memory.
+
+## 1. Open the file
+
+1. Make a new workbook with **Blank workbook**.
+2. Choose **Data → Get data…**. **File** is selected. Choose `big_orders.csv`.
+3. Look at the types under the column names before you add anything.
+
+<Figure name="clean-a-big-file/open" phone alt="The Get data window with big_orders.csv, 74.9 MB, 6 columns. order_id and quantity are Whole number, day is Date, region and product are Text, and amount is Text as well.">`amount` was read as **Text**. That is the first sign of a problem.</Figure>
+
+`amount` should be a number. Alephgrid chose **Text** because at least one value is not a number. If you choose **Number**
+and press **Add to workbook**, it stops and names the first bad line:
+
+> Line 69,018: “n/a” in amount cannot be read as “Number”. Choose another type, or fix the file.
+
+Press **Read “amount” as Text**. This adds the file at once, and nothing is lost. You repair the column in step 6.
+
+Upload and preview took 0.8 seconds, and adding the rows 1.3 seconds. The file on your disk is never changed.
+
+## 2. Look at every column
+
+1. Select a cell of the Table and choose **Data → Analyze…**.
+2. Under **Kind**, choose **Profile columns**.
+3. Press **Run**. It took 0.2 seconds.
+
+<Figure name="clean-a-big-file/profile" phone alt="The profile of the six columns: 2000500 rows each. order_id has 2000000 different values and 500 duplicates. region has 2000 nulls and 9 different values. amount is VARCHAR with 60 different values.">One line for each column. `nulls` are empty cells, `duplicate_non_null` counts repeated values.</Figure>
+
+Read it line by line:
+
+| Column | Profile | Meaning |
+|---|---|---|
+| `order_id` | 500 duplicates | An order number must be there once. 500 rows are double |
+| `region` | 2,000 nulls, 9 different values | A shop with four regions should have four |
+| `amount` | `VARCHAR`, which is text | Some amounts are not numbers |
+
+Repeated values in `day` or `product` are normal.
+
+Now see the values of one column. Close the Analyze pane, then click the arrow in the header of `region`.
+
+<Figure name="clean-a-big-file/values" phone alt="The filter of region lists its values with counts: Empty 2,000, East 493,495, North 494,760, Nroth 400, South 494,096, West 495,749, east 4,947, north 5,078. Below: 10 values in 2,000,500 rows.">The filter panel counts every value. “Nroth” is a typing error, and “east” is not “East”.</Figure>
+
+Press **Cancel**. You only wanted to look.
+
+## 3. Remove the double rows
+
+1. Select a cell of the Table and choose **Data → Remove duplicates…**.
+2. Leave all columns selected. A row is then double only when every value is the same.
+3. Wait for the count, about a second. It says "500 of 2,000,500 records will be removed."
+4. Press **Remove 500 records**.
+
+<Figure name="clean-a-big-file/duplicates" phone alt="The Remove duplicates window. 500 of 2,000,500 records will be removed. The button says Remove 500 records.">The window counts first. Nothing changes until you press the button.</Figure>
+
+After about a second you see "500 records removed, 2,000,000 left." The first of each pair stays. **Undo** brings the others
+back.
+
+## 4. Repair a typing error
+
+1. Select a cell in `region` and choose **Edit → Find and replace…**.
+2. Find `Nroth`, replace with `North`. It says "400 matches".
+3. Press **Preview** to see the first 50 changes, then **Replace all**.
+
+It took less than a second: "Replaced 400 cells. Undo (⌘Z) takes it back in one step." On Windows and Linux the key is
+Ctrl+Z.
+
+:::note
+Replace works in text columns, and one replacement can change at most 1,000,000 rows. For more, use a formula, as in the
+next step.
+:::
+
+## 5. Repair the region with a formula
+
+"east", "south" and empty cells follow a rule, so one formula can repair them all.
+
+1. Select **G2**, the first cell to the right of the Table.
+2. Type this formula and press Enter:
+
+   ```text
+   =IF(TRIM([@region])="","unknown",UPPER(LEFT(TRIM([@region]),1))&LOWER(MID(TRIM([@region]),2,20)))
+   ```
+
+3. A message says that a column was added to 2,000,000 rows. Press **Rename** in it, type `clean_region` and press Enter.
+
+<Figure name="clean-a-big-file/region" phone alt="The Table with a new column clean_region beside the others. The row with region north shows North, and the row with an empty region shows unknown.">The formula also removes spaces around the word, with `TRIM`.</Figure>
+
+You typed one cell and got a whole column. This took 0.2 seconds, because the values are calculated when they are
+needed. The old column is still there, so you can compare.
+
+## 6. Repair the amount
+
+First turn the text into numbers. In **H2**, the next free column, type:
+
+```text
+=IFERROR([@amount]*1,"")
+```
+
+Rename the column to `clean_amount`. A value such as "n/a" becomes empty.
+
+Now look for amounts that cannot be right. The most expensive order in this shop is below 5,000.
+
+1. Click the arrow in the header of `clean_amount`.
+2. Under **Or by condition**, choose **is greater than** and type `5000`.
+3. Press **Apply**. This took 3 seconds, because every value has to be calculated.
+
+<Figure name="clean-a-big-file/outliers" phone alt="Eight rows are left: 8 of 2,000,000 rows. Their clean_amount is between 8,500 and 384,000, for example 64,000.00 for one backpack.">Eight orders are left. One backpack for 64,000 has lost its decimal point.</Figure>
+
+These eight have lost their decimal point: 64000.00 should be 64.00. Put that into the formula:
+
+1. Press **Clear filter** at the bottom of the window. Do this first: with the filter on, the message counts only the rows
+   you see.
+2. Select **H2**, replace the formula with this one and press Enter:
+
+   ```text
+   =IFERROR(IF([@amount]*1>5000,[@amount]/1000,[@amount]*1),"")
+   ```
+
+The message says "clean_amount updated in all 2,000,000 rows."
+
+:::caution
+Only you can know that 5,000 is the limit and 1,000 the mistake. Look at the rows before you write such a rule.
+:::
+
+## 7. Keep the clean columns only
+
+The new columns still read the old ones. Turn them into values, then delete the old ones.
+
+1. Open the menu of `clean_region` with a right click on its header. Choose **Convert to values**. It took 2 seconds.
+2. Do the same for `clean_amount`. This one took 11 seconds. Wait for "clean_amount holds values now and no longer
+   follows other columns."
+3. In the menu of the old `region`, choose **Delete column**, then **Delete**. Do the same for the old `amount`.
+4. In the menu of `clean_region`, choose **Rename…** and type `region`. Rename `clean_amount` to `amount`.
+
+The window warns that the values "will be permanently removed", but **Edit → Undo delete column** still brings the column
+back. If you delete too early, the app refuses and says why:
+
+> "region" is used by formula column "clean_region"; change or delete it first.
+
+Convert the column to values first, then delete.
+
+## 8. Check the result
+
+Run the profile of step 2 again.
+
+<Figure name="clean-a-big-file/check" phone alt="The second profile: 2000000 rows for each column. order_id has 0 duplicates. region has 0 nulls and 5 different values. amount is DOUBLE with 28 nulls and 51 different values.">Compare it with the first one.</Figure>
+
+- `order_id` has 0 duplicates.
+- `region` has 0 nulls and 5 values: the four regions and "unknown".
+- `amount` is `DOUBLE`, a number. 28 cells are empty: they said "n/a". You decide whether to ask for the real amounts.
+
+## 9. Export the clean rows
+
+Choose **File → Export**, then a format.
+
+- **Parquet** made a file of 8 MB in 1 second. It keeps the types. Use it for other data tools, and to open the rows
+  here again.
+- **CSV** made a file of 77 MB in 2 seconds. Use it for everything else.
+
+## When something goes wrong
+
+| What you see | What to do |
+|---|---|
+| "… later values do not fit the type chosen for amount, so nothing can be added yet." | Press the button that reads the column as text, and repair it in the Table |
+| **Apply** in the filter panel is out of reach, in a low window | Type a letter in **Search values**, or make the window taller ([#164](https://github.com/alephgrid/alephgrid/issues/164)) |
+| The Analyze pane covers the result | The window is too narrow. Make it wider than about 800 pixels |
+| The profile says 0 nulls for a column that looks empty in places | A formula gave an empty text, which counts as a value. The filter shows these cells as **(Empty)** |
+| "0 of 2,000,000 rows" after you changed a formula | A filter is still on. Press **Clear filter** |
+
+## Limits and known issues
+
+- One replacement can change at most 1,000,000 rows. A calculated column has no such limit.
+- **Replace** can match a number that is shown with a format, such as `$1,234.50`, and change nothing
+  ([#150](https://github.com/alephgrid/alephgrid/issues/150)). In this guide it only changes text.
+- If you convert text to dates, look at the preview: `4/1/27` can become the year 4
+  ([#146](https://github.com/alephgrid/alephgrid/issues/146)). In a filter on a date column, write dates as `2027-01-04`
+  ([#163](https://github.com/alephgrid/alephgrid/issues/163)).
+- With 100 million rows and more the same steps take longer. See [Performance](/performance/).
+
+## Next
+
+- [Big tables](../../big-tables/): sorting, filtering and editing millions of rows
+- [Table formulas](../../table-formulas/): what a calculated column can do
+- [Files](../../connect/files/): formats, types and limits

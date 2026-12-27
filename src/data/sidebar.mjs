@@ -11,6 +11,12 @@ export const sidebar = [
     ],
   },
   {
+    label: 'Guides',
+    items: [
+      { label: 'Clean a big file', slug: 'docs/guides/clean-a-big-file' },
+    ],
+  },
+  {
     label: 'Connect your data',
     items: [
       { label: 'Overview', slug: 'docs/connect/overview' },
