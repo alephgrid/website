@@ -4,9 +4,12 @@ description: The commands of the alephgrid program, the server flags with their 
 ---
 
 ```sh
-alephgrid                          # start the server and open the browser
-alephgrid sales.csv budget.xlsx    # the same, with these files in a new workbook
-alephgrid mcp --serve ./my-data    # give an agent a folder of workbooks
+# start the server and open the browser
+alephgrid
+# the same, with these files in a new workbook
+alephgrid sales.csv budget.xlsx
+# give an agent a folder of workbooks
+alephgrid mcp --serve ./my-data
 ```
 
 `alephgrid --help` prints the flags of your version, and `alephgrid --version` its number.
@@ -86,7 +89,7 @@ a space can use. There are no limits by default. An administrator can set others
 | `--backup-to DIR` | none | With the server stopped: back up into this new folder, then exit. Flag only |
 | `--restore-from DIR` | none | Restore into an empty `--data-dir`, then exit. Flag only |
 
-Backups can also be copied to an S3-compatible store. [Operations](../../operations/) has the steps.
+Backups can also be copied to an S3-compatible store. See [Operations](../../operations/#backups-and-restore).
 
 ## Python functions
 

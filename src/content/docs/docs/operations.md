@@ -37,11 +37,15 @@ alephgrid --data-dir DATA \
   --backup-to /other/disk/backup-YYYYMMDD
 ```
 
-Backups leave the master key out, unless you add `--include-keys`. Keep a copy of it apart from
-the data. Without it, people sign in again after a restore and tokens have to be made again.
+Backups leave the master key out. Keep a copy of `.control/keys/master.key` somewhere else, such as
+a password manager. Without it, people sign in again after a restore, and tokens and agent
+connections have to be made again. An offline backup can hold the keys, locked with a passphrase:
+add `--include-keys`.
 
 Copy backups to another device or host. A backup on the same disk does not survive the
-disk.
+disk. Check a copy with `alephgrid backup verify PATH`. The server can also copy each online
+backup to an S3-compatible store: see
+[the operations guide](https://github.com/alephgrid/alephgrid/blob/main/docs/OPERATIONS.md#backups).
 
 To restore, stop the server and restore into an **empty** directory:
 
@@ -51,9 +55,10 @@ alephgrid --data-dir /new/data \
 ```
 
 Checksums are verified and every workbook's revision checked before anything appears in
-the new directory. Sessions do not carry over, so people sign in again; service tokens
-and agent connections do carry over. Trash and staged uploads are not included, and
-workbooks are each consistent on their own — there is no consistency across workbooks.
+the new directory. Then put the old `master.key` back in `.control/keys/`. With it, service
+tokens, agent connections and sign-ins that have not expired work again. Trash and staged uploads
+are not in a backup. Each workbook is consistent on its own, but two workbooks can be from
+slightly different moments.
 
 ## Upgrades and rollback
 
@@ -68,12 +73,26 @@ per-workbook way back). Delete `.bak` files once you are satisfied with an upgra
 Pre-1.0, storage formats change between releases, so treat step 1 as mandatory — the
 [versioning policy](../reference/versioning/) says what to expect.
 
+### From 0.5 to 0.6.0
+
+- **Back up first.** The storage format is the same as in 0.5.1, so no copy of a workbook is made
+  when it first opens. A workbook that uses something new may not open in 0.5.1 again.
+- **Do not go back to 0.5.1 on the same control database** if you limit what people's agents may
+  change. 0.6.0 rewrites those budgets at the first start, and an older server does not see them.
+- **Service tokens stop working when the person who made them is disabled.** Have an active owner
+  make the tokens that must go on.
+- **Changing roles needs a recent sign-in,** as deciding on an agent's change does. If your
+  identity provider does not send `auth_time`, people cannot do either. `--step-up-minutes 0` turns
+  the check off.
+- **Only an owner of a space can move a workbook out of it.** Editors could before.
+- **The command palette is on Ctrl+Shift+K** (Cmd+Shift+K). Ctrl+K inserts a link.
+
 ### From 0.1.0 to 0.5.0
 
 - Workbooks move to a new storage format when 0.5.0 first opens them. 0.1.0 cannot open them
   again. Each Table of an older workbook gets a sheet of its own.
 - Service tokens only read, tokens made as `editor` too. `--legacy-writing-tokens` lets those
-  write for this release only.
+  write for a while longer. It will go away.
 - Agent keys (`agc_…`) work only from the server's own computer. Other agents sign in through the
   server.
 - With `--auth local`, only the browser window the server opened can change data.
@@ -132,8 +151,10 @@ a new one starts at the new size with the same data and revision, and collaborat
 reconnect by themselves. If the new size does not fit, the workbook keeps running as it
 was.
 
-When the host budget cannot fit another allocation, a start waits in a first-come queue
-for up to `--start-queue-timeout` (60 s); the page shows the position in line. Failures
+When the server is full and somebody opens another workbook, it closes one that nobody has open. If
+there is none, it closes one that was not used for `--make-room-after` (30 s). That one says it is
+paused, and opens again when somebody uses it. If all are in use, the new one waits in line
+for up to `--start-queue-timeout` (60 s), and the page shows its place. Failures
 say what to do: `capacity` (server full), `quota` (the space's limit), `incompatible`,
 `owned_elsewhere`, or the startup error itself.
 
@@ -151,8 +172,13 @@ changes that were not acknowledged.
 
 - Each workbook runs in one process on one machine. A cluster shares accounts and access between servers; it
   does not spread one workbook.
-- Beyond its memory limit, DuckDB spills to temporary files on disk
-  (bounded by `--temp-budget`).
+- At most `--memory-budget` divided by `--min-workbook-memory` workbooks are open at once: 12 on a
+  machine with 4 GiB and the default settings, 25 with 8 GiB. The others open when there is room.
+- Beyond its memory limit, DuckDB writes temporary files to disk, up to `--temp-budget` (64 GiB, half
+  of it for uploads). An export of 1 billion rows needed more than that half. The message then says
+  so: raise the budget, or export fewer rows.
+- `TODAY()` and `NOW()` use one time zone for the whole server: that of your computer with
+  `--auth local`, and UTC otherwise. Set another with `--time-zone Asia/Kolkata`.
 - Sheet grids hold up to Excel's size (1,048,576 × 16,384); tables are bounded by disk.
 
 Runbooks for stuck workbooks, full disks, credential rotation and incident response are

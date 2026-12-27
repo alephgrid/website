@@ -77,6 +77,9 @@ To make them again:
 ALEPHGRID_BIN=/path/to/alephgrid node scripts/docs-captures/getting-started.mjs
 ```
 
+Most scripts use `session.mjs`, which runs the steps of a page four times: light and dark, wide and phone.
+`ONLY=` with the name of a pass runs one of them and does not write the manifest.
+
 For a build that does not carry its screens, name their folder in `ALEPHGRID_WEB_DIR`. For a build made
 before its version number was raised, `ALEPHGRID_CAPTURE_AS` is what the manifest records, such as
 `0.6.0 (unreleased, 25 Dec 2026)`.
