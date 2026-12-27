@@ -7,6 +7,24 @@ export const sidebar = [
     items: [
       { label: 'Install and first workbook', slug: 'docs/getting-started' },
       { label: 'Importing and exporting', slug: 'docs/importing-data' },
+      { label: 'Which tool for which job', slug: 'docs/which-tool' },
+    ],
+  },
+  {
+    label: 'Connect your data',
+    items: [
+      { label: 'Overview', slug: 'docs/connect/overview' },
+      { label: 'Files', slug: 'docs/connect/files' },
+      { label: 'Postgres', slug: 'docs/connect/postgres' },
+      { label: 'MySQL and MariaDB', slug: 'docs/connect/mysql' },
+      { label: 'ADBC drivers', slug: 'docs/connect/adbc' },
+      { label: 'Redshift', slug: 'docs/connect/redshift' },
+      { label: 'Snowflake', slug: 'docs/connect/snowflake' },
+      { label: 'BigQuery', slug: 'docs/connect/bigquery' },
+      { label: 'Salesforce', slug: 'docs/connect/salesforce' },
+      { label: 'Online spreadsheets', slug: 'docs/connect/online-spreadsheets' },
+      { label: 'S3', slug: 'docs/connect/s3' },
+      { label: 'Lake connections', slug: 'docs/connect/lake-connections' },
     ],
   },
   {
@@ -15,6 +33,7 @@ export const sidebar = [
       { label: 'Spreadsheets and formulas', slug: 'docs/spreadsheets' },
       { label: 'Table formulas', slug: 'docs/table-formulas' },
       { label: 'Your own functions', slug: 'docs/functions' },
+      { label: 'Python functions', slug: 'docs/python-functions' },
     ],
   },
   {
