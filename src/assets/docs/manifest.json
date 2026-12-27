@@ -1664,6 +1664,54 @@
     "script": "scripts/docs-captures/tables.mjs"
   },
   {
+    "file": "versions-templates/save-version-dark.webp",
+    "page": "docs/tools/versions-templates",
+    "shows": "The dialog that saves a version, with the name Before the new prices",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/versions-templates.mjs"
+  },
+  {
+    "file": "versions-templates/save-version-light.webp",
+    "page": "docs/tools/versions-templates",
+    "shows": "The dialog that saves a version, with the name Before the new prices",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/versions-templates.mjs"
+  },
+  {
+    "file": "versions-templates/templates-dark.webp",
+    "page": "docs/tools/versions-templates",
+    "shows": "The seven built-in templates, and the place of your own",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/versions-templates.mjs"
+  },
+  {
+    "file": "versions-templates/templates-light.webp",
+    "page": "docs/tools/versions-templates",
+    "shows": "The seven built-in templates, and the place of your own",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/versions-templates.mjs"
+  },
+  {
+    "file": "versions-templates/versions-dark.webp",
+    "page": "docs/tools/versions-templates",
+    "shows": "The list of versions, with Open, Restore and Delete",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/versions-templates.mjs"
+  },
+  {
+    "file": "versions-templates/versions-light.webp",
+    "page": "docs/tools/versions-templates",
+    "shows": "The list of versions, with Open, Restore and Delete",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/versions-templates.mjs"
+  },
+  {
     "file": "what-if/data-table-dark.webp",
     "page": "docs/tools/what-if",
     "shows": "The Data table dialog: years in the top row, loans in the left column",

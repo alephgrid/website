@@ -51,6 +51,7 @@ export const sidebar = [
       { label: 'What-if tools', slug: 'docs/tools/what-if' },
       { label: 'Check formulas', slug: 'docs/tools/check-formulas' },
       { label: 'Locks and protection', slug: 'docs/tools/protect' },
+      { label: 'Versions and templates', slug: 'docs/tools/versions-templates' },
     ],
   },
   {
