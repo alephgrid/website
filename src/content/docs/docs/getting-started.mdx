@@ -69,7 +69,7 @@ under **Menu**, and toolbar buttons that do not fit are under **More tools** (â‹
 1. Choose **+** at the bottom left, then **New sheet**.
 2. Type `Region` in A1 and `Total` in B1. To line up the heading with the numbers, select B1 and choose
    **Align right** under the alignment button in the toolbar.
-3. Select B2 to B5. In the **Format** menu, choose **Number: 1,234.56**.
+3. Select B2 to B5. In the **Format** menu, choose **Number**, then **Number: 1,234.56**.
 4. Type `North` in A2, and this formula in B2. Then press Enter.
 
    ```
@@ -81,8 +81,8 @@ under **Menu**, and toolbar buttons that do not fit are under **More tools** (â‹
 
 <Clip name="getting-started/formula" alt="Sheet 2, beside the orders table. Column A lists the regions and column B their totals: North 723,968.70, South 702,756.85, East 710,549.45 and West 712,444.15." shows="Steps 4 to 6 on Sheet 2. North is typed in A2 and the SUMIFS formula in B2, and the total of North appears. South, East and West are typed below it. Then the formula is copied down, and all four regions have a total.">Steps 4 to 6. With the sample file, you get these four totals.</Clip>
 
-`orders[amount]` is the whole `amount` column, so the formula reads all 24,000 rows. This stays fast on
-[big tables](../big-tables/).
+While you type, a list offers the functions and tables that match. `orders[amount]` is the whole
+`amount` column, so the formula reads all 24,000 rows. This stays fast on [big tables](../big-tables/).
 
 Formulas can also read cells, as usual. Try these in an empty cell:
 
@@ -93,14 +93,15 @@ Formulas can also read cells, as usual. Try these in an empty cell:
 
 There is no save button. Each change is saved as you make it.
 
-To export, open the table, then the **File** menu. On a narrow screen, choose **Menu**, then **File**.
+To export, open the table. In the **File** menu, choose **Export**.
 
-<Figure name="getting-started/export" alt="The File menu. It lists New sheet, Get data, Export CSV, Export CSV for Excel or Sheets, Export Parquet, Export Arrow, Export JSON lines, Export Excel workbook (.xlsx), all sheets, Export OpenDocument (.ods), all sheets, Rename workbook, and All workbooks." />
+<Figure name="getting-started/export" phone alt="The Export list of the File menu. It offers CSV, CSV for Excel or Sheets, Parquet, Arrow and JSON lines, and below a line, Excel workbook (.xlsx), all sheets, and OpenDocument (.ods), all sheets." />
 
 - **CSV, Parquet, Arrow and JSON lines** hold this table. If it is filtered, you get only the rows you see.
 - **CSV for Excel or Sheets** is for opening the file in a spreadsheet. Text that starts like a formula
   gets a `'` in front, so it stays text.
-- **Excel and OpenDocument** hold every sheet. Before the download, a window lists what the file leaves out.
+- **Excel and OpenDocument** hold every sheet, and each table as a sheet of its own if you include the
+  tables. Before the download, a window lists what the file leaves out.
 
 Your browser downloads the file, like any other download.
 

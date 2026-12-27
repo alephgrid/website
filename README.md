@@ -77,6 +77,10 @@ To make them again:
 ALEPHGRID_BIN=/path/to/alephgrid node scripts/docs-captures/getting-started.mjs
 ```
 
+For a build that does not carry its screens, name their folder in `ALEPHGRID_WEB_DIR`. For a build made
+before its version number was raised, `ALEPHGRID_CAPTURE_AS` is what the manifest records, such as
+`0.6.0 (unreleased, 25 Dec 2026)`.
+
 This needs `ffmpeg`, and Playwright from a checkout of the product repository (`PLAYWRIGHT_FROM`, as for
 the share picture). Every picture is made again in each run. Look at each one before you commit it.
 

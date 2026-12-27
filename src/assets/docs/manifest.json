@@ -2,16 +2,32 @@
   {
     "file": "getting-started/export-dark.webp",
     "page": "docs/getting-started",
-    "shows": "The export formats in the File menu",
-    "app": "0.5.1",
+    "shows": "The Export list of the File menu, with the table open",
+    "app": "0.6.0 (unreleased, 25 Dec 2026)",
     "date": "2026-12-25",
     "script": "scripts/docs-captures/getting-started.mjs"
   },
   {
     "file": "getting-started/export-light.webp",
     "page": "docs/getting-started",
-    "shows": "The export formats in the File menu",
-    "app": "0.5.1",
+    "shows": "The Export list of the File menu, with the table open",
+    "app": "0.6.0 (unreleased, 25 Dec 2026)",
+    "date": "2026-12-25",
+    "script": "scripts/docs-captures/getting-started.mjs"
+  },
+  {
+    "file": "getting-started/export-phone-dark.webp",
+    "page": "docs/getting-started",
+    "shows": "The Export list of the File menu, with the table open",
+    "app": "0.6.0 (unreleased, 25 Dec 2026)",
+    "date": "2026-12-25",
+    "script": "scripts/docs-captures/getting-started.mjs"
+  },
+  {
+    "file": "getting-started/export-phone-light.webp",
+    "page": "docs/getting-started",
+    "shows": "The Export list of the File menu, with the table open",
+    "app": "0.6.0 (unreleased, 25 Dec 2026)",
     "date": "2026-12-25",
     "script": "scripts/docs-captures/getting-started.mjs"
   },
@@ -19,7 +35,7 @@
     "file": "getting-started/formula-dark.mp4",
     "page": "docs/getting-started",
     "shows": "North and a SUMIFS formula typed in a sheet, then filled down for four regions",
-    "app": "0.5.1",
+    "app": "0.6.0 (unreleased, 25 Dec 2026)",
     "date": "2026-12-25",
     "script": "scripts/docs-captures/getting-started.mjs"
   },
@@ -27,7 +43,7 @@
     "file": "getting-started/formula-dark.webm",
     "page": "docs/getting-started",
     "shows": "North and a SUMIFS formula typed in a sheet, then filled down for four regions",
-    "app": "0.5.1",
+    "app": "0.6.0 (unreleased, 25 Dec 2026)",
     "date": "2026-12-25",
     "script": "scripts/docs-captures/getting-started.mjs"
   },
@@ -35,7 +51,7 @@
     "file": "getting-started/formula-dark.webp",
     "page": "docs/getting-started",
     "shows": "North and a SUMIFS formula typed in a sheet, then filled down for four regions: the final state",
-    "app": "0.5.1",
+    "app": "0.6.0 (unreleased, 25 Dec 2026)",
     "date": "2026-12-25",
     "script": "scripts/docs-captures/getting-started.mjs"
   },
@@ -43,7 +59,7 @@
     "file": "getting-started/formula-light.mp4",
     "page": "docs/getting-started",
     "shows": "North and a SUMIFS formula typed in a sheet, then filled down for four regions",
-    "app": "0.5.1",
+    "app": "0.6.0 (unreleased, 25 Dec 2026)",
     "date": "2026-12-25",
     "script": "scripts/docs-captures/getting-started.mjs"
   },
@@ -51,7 +67,7 @@
     "file": "getting-started/formula-light.webm",
     "page": "docs/getting-started",
     "shows": "North and a SUMIFS formula typed in a sheet, then filled down for four regions",
-    "app": "0.5.1",
+    "app": "0.6.0 (unreleased, 25 Dec 2026)",
     "date": "2026-12-25",
     "script": "scripts/docs-captures/getting-started.mjs"
   },
@@ -59,7 +75,7 @@
     "file": "getting-started/formula-light.webp",
     "page": "docs/getting-started",
     "shows": "North and a SUMIFS formula typed in a sheet, then filled down for four regions: the final state",
-    "app": "0.5.1",
+    "app": "0.6.0 (unreleased, 25 Dec 2026)",
     "date": "2026-12-25",
     "script": "scripts/docs-captures/getting-started.mjs"
   },
@@ -67,7 +83,7 @@
     "file": "getting-started/formula-phone-dark.mp4",
     "page": "docs/getting-started",
     "shows": "North and a SUMIFS formula typed in a sheet, then filled down for four regions",
-    "app": "0.5.1",
+    "app": "0.6.0 (unreleased, 25 Dec 2026)",
     "date": "2026-12-25",
     "script": "scripts/docs-captures/getting-started.mjs"
   },
@@ -75,7 +91,7 @@
     "file": "getting-started/formula-phone-dark.webm",
     "page": "docs/getting-started",
     "shows": "North and a SUMIFS formula typed in a sheet, then filled down for four regions",
-    "app": "0.5.1",
+    "app": "0.6.0 (unreleased, 25 Dec 2026)",
     "date": "2026-12-25",
     "script": "scripts/docs-captures/getting-started.mjs"
   },
@@ -83,7 +99,7 @@
     "file": "getting-started/formula-phone-dark.webp",
     "page": "docs/getting-started",
     "shows": "North and a SUMIFS formula typed in a sheet, then filled down for four regions: the final state",
-    "app": "0.5.1",
+    "app": "0.6.0 (unreleased, 25 Dec 2026)",
     "date": "2026-12-25",
     "script": "scripts/docs-captures/getting-started.mjs"
   },
@@ -91,7 +107,7 @@
     "file": "getting-started/formula-phone-light.mp4",
     "page": "docs/getting-started",
     "shows": "North and a SUMIFS formula typed in a sheet, then filled down for four regions",
-    "app": "0.5.1",
+    "app": "0.6.0 (unreleased, 25 Dec 2026)",
     "date": "2026-12-25",
     "script": "scripts/docs-captures/getting-started.mjs"
   },
@@ -99,7 +115,7 @@
     "file": "getting-started/formula-phone-light.webm",
     "page": "docs/getting-started",
     "shows": "North and a SUMIFS formula typed in a sheet, then filled down for four regions",
-    "app": "0.5.1",
+    "app": "0.6.0 (unreleased, 25 Dec 2026)",
     "date": "2026-12-25",
     "script": "scripts/docs-captures/getting-started.mjs"
   },
@@ -107,7 +123,7 @@
     "file": "getting-started/formula-phone-light.webp",
     "page": "docs/getting-started",
     "shows": "North and a SUMIFS formula typed in a sheet, then filled down for four regions: the final state",
-    "app": "0.5.1",
+    "app": "0.6.0 (unreleased, 25 Dec 2026)",
     "date": "2026-12-25",
     "script": "scripts/docs-captures/getting-started.mjs"
   },
@@ -115,7 +131,7 @@
     "file": "getting-started/launch-dark.webp",
     "page": "docs/getting-started",
     "shows": "The home screen after the first start",
-    "app": "0.5.1",
+    "app": "0.6.0 (unreleased, 25 Dec 2026)",
     "date": "2026-12-25",
     "script": "scripts/docs-captures/getting-started.mjs"
   },
@@ -123,7 +139,7 @@
     "file": "getting-started/launch-light.webp",
     "page": "docs/getting-started",
     "shows": "The home screen after the first start",
-    "app": "0.5.1",
+    "app": "0.6.0 (unreleased, 25 Dec 2026)",
     "date": "2026-12-25",
     "script": "scripts/docs-captures/getting-started.mjs"
   },
@@ -131,7 +147,7 @@
     "file": "getting-started/launch-phone-dark.webp",
     "page": "docs/getting-started",
     "shows": "The home screen after the first start",
-    "app": "0.5.1",
+    "app": "0.6.0 (unreleased, 25 Dec 2026)",
     "date": "2026-12-25",
     "script": "scripts/docs-captures/getting-started.mjs"
   },
@@ -139,7 +155,7 @@
     "file": "getting-started/launch-phone-light.webp",
     "page": "docs/getting-started",
     "shows": "The home screen after the first start",
-    "app": "0.5.1",
+    "app": "0.6.0 (unreleased, 25 Dec 2026)",
     "date": "2026-12-25",
     "script": "scripts/docs-captures/getting-started.mjs"
   },
@@ -147,7 +163,7 @@
     "file": "getting-started/review-dark.webp",
     "page": "docs/getting-started",
     "shows": "The Get data window with orders.csv: table name, column types and first rows",
-    "app": "0.5.1",
+    "app": "0.6.0 (unreleased, 25 Dec 2026)",
     "date": "2026-12-25",
     "script": "scripts/docs-captures/getting-started.mjs"
   },
@@ -155,7 +171,7 @@
     "file": "getting-started/review-light.webp",
     "page": "docs/getting-started",
     "shows": "The Get data window with orders.csv: table name, column types and first rows",
-    "app": "0.5.1",
+    "app": "0.6.0 (unreleased, 25 Dec 2026)",
     "date": "2026-12-25",
     "script": "scripts/docs-captures/getting-started.mjs"
   },
@@ -163,7 +179,7 @@
     "file": "getting-started/review-phone-dark.webp",
     "page": "docs/getting-started",
     "shows": "The Get data window with orders.csv: table name, column types and first rows",
-    "app": "0.5.1",
+    "app": "0.6.0 (unreleased, 25 Dec 2026)",
     "date": "2026-12-25",
     "script": "scripts/docs-captures/getting-started.mjs"
   },
@@ -171,7 +187,7 @@
     "file": "getting-started/review-phone-light.webp",
     "page": "docs/getting-started",
     "shows": "The Get data window with orders.csv: table name, column types and first rows",
-    "app": "0.5.1",
+    "app": "0.6.0 (unreleased, 25 Dec 2026)",
     "date": "2026-12-25",
     "script": "scripts/docs-captures/getting-started.mjs"
   },
@@ -179,7 +195,7 @@
     "file": "getting-started/table-dark.webp",
     "page": "docs/getting-started",
     "shows": "The orders table open in the grid",
-    "app": "0.5.1",
+    "app": "0.6.0 (unreleased, 25 Dec 2026)",
     "date": "2026-12-25",
     "script": "scripts/docs-captures/getting-started.mjs"
   },
@@ -187,7 +203,7 @@
     "file": "getting-started/table-light.webp",
     "page": "docs/getting-started",
     "shows": "The orders table open in the grid",
-    "app": "0.5.1",
+    "app": "0.6.0 (unreleased, 25 Dec 2026)",
     "date": "2026-12-25",
     "script": "scripts/docs-captures/getting-started.mjs"
   },
@@ -195,7 +211,7 @@
     "file": "getting-started/table-phone-dark.webp",
     "page": "docs/getting-started",
     "shows": "The orders table open in the grid",
-    "app": "0.5.1",
+    "app": "0.6.0 (unreleased, 25 Dec 2026)",
     "date": "2026-12-25",
     "script": "scripts/docs-captures/getting-started.mjs"
   },
@@ -203,8 +219,136 @@
     "file": "getting-started/table-phone-light.webp",
     "page": "docs/getting-started",
     "shows": "The orders table open in the grid",
-    "app": "0.5.1",
+    "app": "0.6.0 (unreleased, 25 Dec 2026)",
     "date": "2026-12-25",
     "script": "scripts/docs-captures/getting-started.mjs"
+  },
+  {
+    "file": "importing-data/excel-dark.webp",
+    "page": "docs/importing-data",
+    "shows": "The Get data window with orders.xlsx: its two sheets, and that everything comes across",
+    "app": "0.6.0 (unreleased, 25 Dec 2026)",
+    "date": "2026-12-25",
+    "script": "scripts/docs-captures/importing-data.mjs"
+  },
+  {
+    "file": "importing-data/excel-light.webp",
+    "page": "docs/importing-data",
+    "shows": "The Get data window with orders.xlsx: its two sheets, and that everything comes across",
+    "app": "0.6.0 (unreleased, 25 Dec 2026)",
+    "date": "2026-12-25",
+    "script": "scripts/docs-captures/importing-data.mjs"
+  },
+  {
+    "file": "importing-data/excel-phone-dark.webp",
+    "page": "docs/importing-data",
+    "shows": "The Get data window with orders.xlsx: its two sheets, and that everything comes across",
+    "app": "0.6.0 (unreleased, 25 Dec 2026)",
+    "date": "2026-12-25",
+    "script": "scripts/docs-captures/importing-data.mjs"
+  },
+  {
+    "file": "importing-data/excel-phone-light.webp",
+    "page": "docs/importing-data",
+    "shows": "The Get data window with orders.xlsx: its two sheets, and that everything comes across",
+    "app": "0.6.0 (unreleased, 25 Dec 2026)",
+    "date": "2026-12-25",
+    "script": "scripts/docs-captures/importing-data.mjs"
+  },
+  {
+    "file": "importing-data/export-dark.webp",
+    "page": "docs/importing-data",
+    "shows": "The Export list of the File menu, with the orders table filtered to the region North",
+    "app": "0.6.0 (unreleased, 25 Dec 2026)",
+    "date": "2026-12-25",
+    "script": "scripts/docs-captures/importing-data.mjs"
+  },
+  {
+    "file": "importing-data/export-light.webp",
+    "page": "docs/importing-data",
+    "shows": "The Export list of the File menu, with the orders table filtered to the region North",
+    "app": "0.6.0 (unreleased, 25 Dec 2026)",
+    "date": "2026-12-25",
+    "script": "scripts/docs-captures/importing-data.mjs"
+  },
+  {
+    "file": "importing-data/export-phone-dark.webp",
+    "page": "docs/importing-data",
+    "shows": "The Export list of the File menu, with the orders table filtered to the region North",
+    "app": "0.6.0 (unreleased, 25 Dec 2026)",
+    "date": "2026-12-25",
+    "script": "scripts/docs-captures/importing-data.mjs"
+  },
+  {
+    "file": "importing-data/export-phone-light.webp",
+    "page": "docs/importing-data",
+    "shows": "The Export list of the File menu, with the orders table filtered to the region North",
+    "app": "0.6.0 (unreleased, 25 Dec 2026)",
+    "date": "2026-12-25",
+    "script": "scripts/docs-captures/importing-data.mjs"
+  },
+  {
+    "file": "importing-data/left-out-dark.webp",
+    "page": "docs/importing-data",
+    "shows": "The window of the Excel export: what the file leaves out, and the Include choice",
+    "app": "0.6.0 (unreleased, 25 Dec 2026)",
+    "date": "2026-12-25",
+    "script": "scripts/docs-captures/importing-data.mjs"
+  },
+  {
+    "file": "importing-data/left-out-light.webp",
+    "page": "docs/importing-data",
+    "shows": "The window of the Excel export: what the file leaves out, and the Include choice",
+    "app": "0.6.0 (unreleased, 25 Dec 2026)",
+    "date": "2026-12-25",
+    "script": "scripts/docs-captures/importing-data.mjs"
+  },
+  {
+    "file": "importing-data/left-out-phone-dark.webp",
+    "page": "docs/importing-data",
+    "shows": "The window of the Excel export: what the file leaves out, and the Include choice",
+    "app": "0.6.0 (unreleased, 25 Dec 2026)",
+    "date": "2026-12-25",
+    "script": "scripts/docs-captures/importing-data.mjs"
+  },
+  {
+    "file": "importing-data/left-out-phone-light.webp",
+    "page": "docs/importing-data",
+    "shows": "The window of the Excel export: what the file leaves out, and the Include choice",
+    "app": "0.6.0 (unreleased, 25 Dec 2026)",
+    "date": "2026-12-25",
+    "script": "scripts/docs-captures/importing-data.mjs"
+  },
+  {
+    "file": "importing-data/types-dark.webp",
+    "page": "docs/importing-data",
+    "shows": "The Get data window with orders.csv, after Decimal, 2 places was chosen for amount",
+    "app": "0.6.0 (unreleased, 25 Dec 2026)",
+    "date": "2026-12-25",
+    "script": "scripts/docs-captures/importing-data.mjs"
+  },
+  {
+    "file": "importing-data/types-light.webp",
+    "page": "docs/importing-data",
+    "shows": "The Get data window with orders.csv, after Decimal, 2 places was chosen for amount",
+    "app": "0.6.0 (unreleased, 25 Dec 2026)",
+    "date": "2026-12-25",
+    "script": "scripts/docs-captures/importing-data.mjs"
+  },
+  {
+    "file": "importing-data/types-phone-dark.webp",
+    "page": "docs/importing-data",
+    "shows": "The Get data window with orders.csv, after Decimal, 2 places was chosen for amount",
+    "app": "0.6.0 (unreleased, 25 Dec 2026)",
+    "date": "2026-12-25",
+    "script": "scripts/docs-captures/importing-data.mjs"
+  },
+  {
+    "file": "importing-data/types-phone-light.webp",
+    "page": "docs/importing-data",
+    "shows": "The Get data window with orders.csv, after Decimal, 2 places was chosen for amount",
+    "app": "0.6.0 (unreleased, 25 Dec 2026)",
+    "date": "2026-12-25",
+    "script": "scripts/docs-captures/importing-data.mjs"
   }
 ]

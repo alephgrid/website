@@ -30,15 +30,33 @@ Drag and drop or pass a path on the command line.
 Formatting (bold, italic, underline, strikethrough, sizes, colours, borders, alignment, wrap,
 number formats, merged cells) and layout (frozen rows and columns, sizes, hidden rows and
 columns) are kept through XLSX import and export. So are allowed values, colour rules, locks,
-groups, links, notes, sparklines and pictures. Charts and comments stay in the workbook. A lock
-becomes sheet protection without a password, so anyone can take it off in the file.
+groups, links, notes, sparklines, pictures and comment threads. Charts of the kinds that the export
+window lists are in the file too. A lock becomes sheet protection without a password, so anyone can
+take it off in the file.
 
-An ODS file keeps values, formulas, formats, widths, merged cells, links and notes. It leaves out
-rules, locks, groups, charts, sparklines, pictures, borders and frozen panes.
+A table is in the file as a sheet when you include tables: at most 500,000 cells per table and
+1,500,000 in all. A larger table is cut, and a note in the file says so. When the file is imported
+into Alephgrid again, that sheet becomes a table again.
+
+An ODS file keeps values, formulas, formats, widths, merged cells, links, notes, borders and frozen
+panes. It leaves out rules, locks, groups, charts, sparklines and pictures.
 
 ## Storage
 
-Every workbook is one DuckDB file, sheets included, in its own folder of a plain data directory
-(`--data-dir`, default `./alephgrid-data`). Nothing is uploaded anywhere. Back up with
+Every workbook is one DuckDB file, sheets included, in its own folder of a plain data directory:
+`./alephgrid-data` by default. Change it with `--data-dir` or `ALEPHGRID_DATA_DIR`. Nothing is uploaded
+anywhere.
+
+```
+alephgrid-data/
+  <workbook-id>/
+    workbook.json   # name and dates
+    data.duckdb     # tables, sheets, formulas
+  .trash/           # deleted workbooks
+```
+
+A deleted workbook's folder moves to `.trash/`. The on-disk format is described in the repository's
+[architecture guide](https://github.com/alephgrid/alephgrid/blob/main/docs/ARCHITECTURE.md).
+ Back up with
 `--backup-to` or from Administration rather than copying files of a running server; see the
 [operations guide](https://github.com/alephgrid/alephgrid/blob/main/docs/OPERATIONS.md).
