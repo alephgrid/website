@@ -1,0 +1,239 @@
+---
+title: Price your parcels with one named rule
+description: Make a price rule once under your own name, test it, use it in a cell and over 3,000 rows, change it in one place, then read untidy box sizes with a few lines of Python.
+---
+
+import Figure from '../../../../components/docs/Figure.astro';
+
+You send parcels, and the price follows a rule: so much up to 1 kg, so much up to 5 kg, more for each kilogram above, twice
+as much for express. In this guide you write that rule once, call it `SHIPPING`, and use it everywhere. Then you add a second
+function in Python, for something a formula cannot do well: reading sizes that people typed in many ways.
+
+## What you will have
+
+A Table of 3,000 parcels with a price for each, and a second price that also counts how large the box is.
+
+<Figure name="own-function/result" phone alt="The Table parcels with the columns size, weight, express, price, litres and final_price. The formula bar shows =SHIPPING(MAX([@weight], [@litres]/5), [@express]).">Three columns come from your own functions: `price`, `litres` and `final_price`.</Figure>
+
+## What you need
+
+- Alephgrid on your computer: see [Install and first workbook](../../getting-started/).
+- The sample file with 3,000 made-up parcels: <a href="../../../samples/parcels.csv" download>parcels.csv</a> (81 KB).
+- For steps 6 to 9, Python 3.9 or later on the same computer. Steps 1 to 5 work without it.
+
+## 1. Open the parcels
+
+1. Make a new workbook.
+2. Choose **Data → Get data…**, choose `parcels.csv` and press **Add to workbook**.
+
+You get a Table called `parcels`. The column `express` was yes or no in the file, and shows as checkboxes.
+
+## 2. Write the function
+
+1. Choose **Formulas → Custom functions**. A panel opens at the right. Press **New function**.
+2. Fill in the fields:
+
+   | Field | Type |
+   |---|---|
+   | Name | `SHIPPING` |
+   | Language | leave it on **Formula** |
+   | Arguments | `weight, express` |
+   | Description | `The price to send one parcel, from its weight in kg.` |
+
+3. Under **Calculation**, write the rule, without an equals sign:
+
+   ```text
+   IF(weight<=1,5,IF(weight<=5,8,8+ROUNDUP(weight-5,0)*1.5))*IF(express,2,1)
+   ```
+
+   Up to 1 kg costs 5. Up to 5 kg costs 8. Each kilogram that starts after that costs 1.50 more. Express doubles the price.
+
+4. Under **Try it**, type `7.2` and `TRUE`, and press **Run**. The answer is 25.
+
+<Figure name="own-function/function" phone alt="The panel New function. Name SHIPPING, language Formula, arguments weight and express, the calculation, and under Try it 7.2 and TRUE with the result 25.">Nothing is saved yet, and no cell has changed.</Figure>
+
+## 3. Test it before you trust it
+
+Work out a few prices by hand, and let the program compare.
+
+1. Open the tab **Tests** and press **Add test** three times.
+2. Type these rows. The last one has a mistake, on purpose:
+
+   | weight | express | Expected |
+   |---|---|---|
+   | 0.5 | FALSE | 5 |
+   | 5 | FALSE | 8 |
+   | 7.2 | TRUE | 24 |
+
+3. Press **Save**.
+
+<Figure name="own-function/tests" phone alt="The Tests tab. The first two tests pass with 5 and 8. The third expects 24 and shows a red cross with 25. At the bottom: Not saved: a test fails.">"Not saved: a test fails." The red number is what the function gives.</Figure>
+
+Now decide which one is right. 7.2 kg is 2.2 kg above 5, so 3 kilograms start: 8 + 3 × 1.50 = 12.50, and twice that is 25. The
+function is right and the test is wrong. Type `25` and press **Save** again. The message says "Saved SHIPPING."
+
+Test the borders of a rule first, such as exactly 5 kg. That is where most mistakes are.
+
+## 4. Use it in a column and in a cell
+
+**For every parcel:** close the panel, press **Add column** on the toolbar, and type the name `price` and this formula:
+
+```text
+=SHIPPING([@weight], [@express])
+```
+
+`[@weight]` means the weight in the same row. Press **Add column**.
+
+<Figure name="own-function/price" phone alt="The Table parcels with the new column price. A parcel of 0.7 kg costs 5.0, one of 3.7 kg costs 8.0, and an express parcel of 3.6 kg costs 16.0.">One formula for the whole column. You do not fill it down.</Figure>
+
+**For one parcel:** go to **Sheet1**. Type `12` in A2, `TRUE` in B2, and in C2:
+
+```text
+=SHIPPING(A2, B2)
+```
+
+It gives 37. The rule is the same one, so the two can never disagree.
+
+## 5. Change the rule in one place
+
+The price up to 5 kg goes from 8 to 9.
+
+1. Open **Formulas → Custom functions**. If you see the list, click `SHIPPING`.
+2. On the tab **Function**, change both 8s in the calculation to `9`.
+3. Press **Save**. Two tests fail, because they still expect the old prices. That is what tests are for.
+4. On the tab **Tests**, change the expected values to `9` and `27`, and press **Save**.
+
+The column and the cell follow by themselves. C2 now says 39.
+
+To go back, open the tab **Versions** and press **Use this** beside Version 1. The panel lists what will change. Then press
+**Use version 1**.
+
+<Figure name="own-function/versions" phone alt="The Versions tab of SHIPPING. Version 2 is in use. Under Version 1: Recalculates 1 cell, Sheet1!C2, and 1 Table column, parcels[price]. Buttons Use version 1 and Cancel.">Go back to version 1 now: the numbers in the rest of this guide are its numbers.</Figure>
+
+An older version brings back its tests too.
+
+## 6. Turn on Python
+
+Look at the column `size`: `20 x 15 x 10 cm`, `0.25 × 0.25 × 0.25 m`, `25*25*25`, `400 x 300 x 200 mm`. There are 41 different
+texts. A formula for all of them would be long and hard to read. In Python it is a few lines.
+
+Python is off until you give Alephgrid a runtime. In the terminal where Alephgrid runs, press **Ctrl+C** to stop it. Then, in the
+same folder:
+
+```sh
+alephgrid python-runtime create --python python3 ./my-runtime
+alephgrid --python-runtime ./my-runtime
+```
+
+The first command says which Python it found. It downloads nothing. Your workbook is still there: open it again. If you start
+Alephgrid with `npx alephgrid`, write that instead of `alephgrid`.
+
+On Linux you also need the package `bubblewrap`. See [Turn Python on](../../python-functions/#turn-python-on).
+
+## 7. Write the Python function
+
+1. Choose **Formulas → Custom functions**, then **New function**. If the panel shows a function, press the arrow at the top left
+   first.
+2. Set **Language** to **Python**, **Name** to `LITRES`, and **Arguments** to `size: text`. Leave **Returns** on **Number**.
+3. Under **Calculation**, paste this (or copy it from <a href="../../../samples/litres.py" download>litres.py</a>):
+
+   ```python
+   import re
+
+   def litres(size):
+       if size is None:
+           return None
+       numbers = re.findall(r"\d+(?:\.\d+)?", size)
+       if len(numbers) != 3:
+           return None
+       unit = re.search(r"(mm|cm|m)\s*$", size)
+       cm = {"mm": 0.1, "cm": 1, "m": 100}[unit[1] if unit else "cm"]
+       a, b, c = (float(n) * cm for n in numbers)
+       return round(a * b * c / 1000, 2)
+   ```
+
+   It finds three numbers and the unit, and gives the volume in litres. A size without a unit counts as centimetres. If there are
+   not three numbers, it gives nothing: an empty cell is better than a wrong number.
+
+4. Under **Try it**, type `400 x 300 x 200 mm` and press **Run**. The answer is 24. Press **Keep as a test**.
+
+<Figure name="own-function/python" phone alt="The panel New function with the name LITRES, the language Python, the argument size: text, the start of the code, and under Try it the result 24.">The Python function has the same name as yours, in small letters.</Figure>
+
+5. On the tab **Tests**, add `0.6 × 0.4 × 0.4 m` with `96`, and `tube` with nothing expected. Press **Save**.
+
+## 8. Use both functions together
+
+1. On the tab **Function**, press **Add as a column…**. The window has the type and the formula already.
+
+   <Figure name="own-function/add-column" phone alt="The window Add column to parcels. Name litres, type SQL expression, formula =LITRES([size]).">For a Python function the type must be **SQL expression**. This button sets it.</Figure>
+
+2. Type the name `litres` and press **Add column**. The numbers appear after a second or two.
+3. Carriers charge a large, light box as if it were heavier. Here, 5 litres count as 1 kg. Press **Add column** on the toolbar, type
+   the name `final_price`, and this formula:
+
+   ```text
+   =SHIPPING(MAX([@weight], [@litres]/5), [@express])
+   ```
+
+Look at parcel 27. It weighs only 6.9 kg, but it has 96 litres. It counts as 19.2 kg, and its price goes from 11 to 30.50.
+
+To compare the totals, type `=SUM(parcels[price])` and `=SUM(parcels[final_price])` in two cells of **Sheet1**. They give 58,062
+and 63,931.50.
+
+## 9. Find what Python could not read
+
+Click the arrow beside the name `litres`. The list of values opens after a second or two. Click **Select all** to clear it, tick
+**(Empty)** and press **Apply**.
+
+<Figure name="own-function/unread" phone alt="The Table filtered to 12 parcels. Each has the size tube and an empty cell in litres.">Twelve parcels have the size "tube". They have no volume, so their weight alone sets the price.</Figure>
+
+Always do this after a function that reads typed text. It shows what the function left out.
+
+Press **Clear filter** at the bottom to see all parcels again.
+
+**If the workbook feels slow now**, right-click the name `final_price` and choose **Convert to values**. The prices stay, but they no
+longer follow the other columns. Do it when the prices are final.
+
+## How long it takes
+
+With 3,000 rows, on a laptop with an Apple M2 and 8 GB of memory:
+
+| Step | Time |
+|---|---|
+| Save `SHIPPING`, with its tests | 0.1 seconds |
+| Change `SHIPPING`, until `price` is new (step 5) | 2 seconds |
+| The same with the columns `litres` and `final_price` | 10 seconds. Until then you see the old prices |
+| Add `litres` | 2 to 4 seconds |
+| Add `final_price` | 4 to 10 seconds |
+| `=SUM(parcels[final_price])` | 7 to 8 seconds, and 2 seconds after **Convert to values** |
+| Type in any cell | 1.5 seconds, and 0.4 seconds after **Convert to values** |
+
+Python runs once for each **different** size, so 41 times here and not 3,000. A column where every value is different takes much
+longer. The slow part in this workbook is `final_price`: a function that gets a calculation instead of a plain column.
+
+## When something goes wrong
+
+| What you see | What to do |
+|---|---|
+| "Python is not set up on this server." | Do step 6. **Save** stays grey until then |
+| "the source must define the function at the top level: def litres(size):" | The name after `def` is not the name of the function in small letters |
+| "LITRES is a Python function; a column calls it as its whole formula, of the type SQL expression" | You typed it beside the Table or chose the type **Formula**. Use **Add as a column…** |
+| "circular reference: parcels.price → parcels.litres → parcels.price", or `#REF!` in the whole column | You changed a column so that it reads a calculated column that you added later. Make a new column at the end instead |
+| "Not saved: a test fails." | Look at the red number on the tab **Tests**. Then correct the function or the test |
+| "… is not empty; choose a new directory for the runtime" | You made the runtime already. Start Alephgrid with it, or use a new name |
+| The filter window has no **Apply** button | Your browser window is too low. Make it taller |
+
+## Limits
+
+- `SHIPPING` can use about 30 basic functions, such as `IF`, `ROUNDUP` and `MAX`. The list is in
+  [Your own functions](../../functions/#what-a-formula-function-can-use).
+- In a column, a Python function stands alone. Put the rest of the calculation in a second column, as in step 8.
+- Python functions have no network and cannot read your files. Each call gives one value.
+- The functions belong to this workbook. Another workbook needs its own copy.
+- In an XLSX file, the column `litres` is written as values. Alephgrid says so before it exports.
+
+## Next
+
+- [Your own functions](../../functions/): types, SQL functions, and functions that call each other
+- [Python functions](../../python-functions/): six more examples, packages, and every limit
+- [Clean a big file](../clean-a-big-file/): more ways to repair typed data

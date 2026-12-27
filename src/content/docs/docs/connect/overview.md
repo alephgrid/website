@@ -79,8 +79,9 @@ Before you add a database table, choose one of two:
 change when the table is refreshed. That is why a connected table stays fast to sort and filter, and
 why it works when the database is down.
 
-You can add [calculated columns](../../table-formulas/) to a live table, sort it, filter it and use it in
-formulas. If you type in a cell, Alephgrid says "This table is connected to Postgres and is read-only."
+You can sort a live table, filter it and use it in formulas. In 0.6.0 **Add column** is off for a live table: to
+calculate on every row, use an editable copy, or let the query make the column. If you type in a cell, Alephgrid says
+"This table is connected to Postgres and is read-only."
 You can change your mind later: **Make an editable copy** keeps the live table and adds a second one
 that you can edit.
 
@@ -105,8 +106,7 @@ Good to know about schedules:
 - When a refresh fails, the next try waits twice as long, up to a day.
 - At most two scheduled refreshes run at a time.
 
-A refresh keeps your calculated columns. If the columns at the source have changed, the refresh changes
-nothing and says so. Then add the table again.
+If the columns at the source have changed, the refresh changes nothing and says so. Then add the table again.
 
 **Disconnect…** ends the connection. The rows stay, and the table becomes an ordinary one.
 
@@ -172,6 +172,7 @@ These can come from any database. Each source's page lists its own.
 
 ## Next
 
+- [Guide: from a database to a report](../../guides/database-to-report/): connect, refresh, print
 - [Files](../files/)
 - [Postgres](../postgres/)
 - [Which tool for which job](../../which-tool/)

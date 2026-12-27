@@ -9,6 +9,8 @@ as people, under the same authorization. A change that is small, only adds thing
 undone as one step applies at once. Everything else waits for a person. The server decides
 which, not the agent.
 
+For a whole job, step by step, see [Guide: let an agent fix a column, safely](../guides/agent-fixes-a-column/).
+
 ## Connect an agent
 
 1. Open a workbook and choose **Connect agent**, at the top. Choose **Read only** or

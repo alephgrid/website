@@ -1,0 +1,173 @@
+---
+title: From a database to a report
+description: Connect a PostgreSQL table, build a pivot table and a chart on it, refresh it when the database changes, print the report and keep a version of it.
+---
+
+import Figure from '../../../../components/docs/Figure.astro';
+
+The orders of a shop are in a PostgreSQL database. Somebody needs the sales by region and product, on paper, every month.
+In this guide you connect the table once and build the report once. After that, a refresh is enough.
+
+## What you will have
+
+A sheet with a pivot table and a chart that follow the database, printed on one page, and a saved version of each month.
+
+<Figure name="database-to-report/report" phone alt="A sheet with a pivot table: regions East, North, South and West down the side, products Basket, Chair, Clock, Lamp and Mug across, with totals. Below it a stacked column chart, Sales by region and product, 2026.">The finished report.</Figure>
+
+## What you need
+
+- Alephgrid on your own computer: see [Install and first workbook](../../getting-started/).
+- A PostgreSQL server where you may make a database. To use your own table instead, skip step 1.
+
+A server with accounts does not connect to a database on its own machine or on a private network unless it was started with
+`--allow-private-lake-endpoints`. An Alephgrid that runs on your own computer may.
+
+## 1. Make the sample database
+
+Save <a href="../../../samples/shop.sql" download>shop.sql</a> and run it as a user who may create databases:
+
+```sh
+psql -d postgres -f shop.sql
+```
+
+It makes a database `shop` with a table `sales.orders`: 20,000 invented orders from January to November 2026. It also makes a
+user `alephgrid_read`, who can read this one table and change nothing. That is the user to give to Alephgrid.
+
+The password in the file, `read-only-example`, is public. Use it only for this test.
+
+## 2. Connect the table
+
+1. Make a new workbook, choose **Data → Get data…** and then **Postgres**.
+2. Fill in the address. **Port** can stay empty if your server uses 5432. Ours uses 55432.
+
+<Figure name="database-to-report/connect" phone alt="The Get data window, Postgres. Host localhost, Database shop, Port 55432, User alephgrid_read, a hidden password, Encryption Off.">With `localhost`, **Encryption** changes to **Off** by itself. For any other host, leave it on.</Figure>
+
+3. Press **Connect**. You see "Connected · 1 table you can read".
+4. Choose `sales.orders`. Its first 50 rows appear, with the type of each column.
+
+<Figure name="database-to-report/choose" phone alt="The window now says Connected, 1 table you can read. sales.orders is selected, and its first rows are shown with columns id, day, region, product, quantity and amount.">Check the rows before you add them.</Figure>
+
+5. Leave **Live, read-only** selected.
+6. Open **More options** and type `updated_at` in **Last-changed column (optional)**. The shop writes the time of each change
+   there, so a refresh reads only the rows that changed.
+7. Press **Add to workbook**.
+
+"orders: 20,000 rows added." With the database on the same computer this took less than half a second. Over a network it
+takes longer.
+
+You cannot type in this Table, and **Add column** is off. That is on purpose: the database is the truth.
+
+## 3. Decide how it stays fresh
+
+Click the name of the source, at the right of the formula bar.
+
+<Figure name="database-to-report/source" phone alt="The panel of the source: Postgres, sales.orders, Connection shop on localhost, 20,000 rows at the source, updated just now. Refresh is set to Only when you ask. Below: Make an editable copy, Refresh now, Turn on write-back, Disconnect.">Everything about the source is in this panel.</Figure>
+
+Under **Refresh** you can choose **Every 15 minutes**, **Hourly**, **Every 6 hours** or **Daily at** a time. The panel then shows the
+next run. A schedule runs only while Alephgrid is open. For a monthly report, **Only when you ask** is enough.
+
+## 4. Build the pivot table
+
+1. Select a cell of the Table and choose **Insert → Pivot table…**. Leave **A new sheet** and press **Insert**.
+2. Tick `region`, `product` and `amount`.
+3. In the box **Rows**, click `product` and choose **Move to Columns**.
+
+<Figure name="database-to-report/pivot" phone alt="The panel Pivot table fields. region is in Rows, product in Columns, and Sum of amount in Values.">Regions go down, products go across, and the amounts are added up.</Figure>
+
+The grand total is 2,461,651.35. Close the panel. To open it again, right-click the
+pivot table and choose **Pivot table fields…**. A double click on a number shows the rows behind it.
+
+A pivot table in 0.6.0 does not group days into months. For a report by month, use formulas such as
+`SUMIFS`: see
+[A monthly report](../monthly-report/).
+
+## 5. Add the chart
+
+1. Select **A2:F6**: the headings and the four regions, without the totals. If you chart the whole pivot table, the grand
+   total becomes a column too, and makes the others look small.
+2. Choose **Insert → Chart**.
+3. Press **Edit** under the chart. Choose **Stacked** and type a **Title**. Close the panel.
+4. Drag the chart below the pivot table.
+
+## 6. A month later
+
+Time passes, and the shop writes new orders to the database. Play that with
+<a href="../../../samples/shop-december.sql" download>shop-december.sql</a>. It adds 1,900 orders of December and corrects one
+old order:
+
+```sh
+psql -d shop -f shop-december.sql
+```
+
+Go to the sheet `orders` and press **Refresh**.
+
+<Figure name="database-to-report/refresh" phone alt="The Table orders after the refresh. A message says: orders refreshed: 1 row changed, 1,900 added. The first order now has quantity 3.">The message says exactly what changed in the database.</Figure>
+
+Go back to the pivot table. It has already followed, and so has the chart. The grand total is now 2,695,885.05. You can
+check it in the database:
+
+```sh
+psql -d shop -c "SELECT sum(amount) FROM sales.orders"
+```
+
+## 7. Print it
+
+1. On the sheet with the report, choose **File → Print…**. The preview says "2 pages at 100%": the last column does not fit.
+2. Press **Fit all columns on one page**. Now it says "1 page at 91%".
+3. Press **Save page setup** to keep this for next month, or **Print** to open the print window of your browser. There you can
+   choose a printer or save a PDF.
+
+<Figure name="database-to-report/print" phone alt="The print view: one A4 page with the pivot table and the chart, 1 page at 91%.">The preview shows the page as it will be printed.</Figure>
+
+## 8. Keep this month
+
+The next refresh changes the numbers. Keep what you sent out:
+
+1. Choose **File → Save a version…**.
+2. Type a name, such as `December report`, and press **Save version**.
+
+<Figure name="database-to-report/versions" phone alt="The window Versions: 1 of 20 versions. December report, saved by you, 3.3 MB, with the buttons Open, Restore and Delete.">**File → Versions** lists them.</Figure>
+
+**Open** shows the version in a new tab, with the rows it had then. It cannot be changed. A workbook keeps up to
+20 versions.
+
+## Next month
+
+Four steps are left: **Refresh**, look at the numbers, **File → Print…**, **File → Save a version…**.
+
+## When something goes wrong
+
+| What you see | What to do |
+|---|---|
+| "The database did not accept this user and password." | Check both. Nothing was saved |
+| "The host answered, but no database listens on this port. Check the host and the port." | PostgreSQL is not running, or it uses another port |
+| "No server was found at this host. Check the spelling, or your network." | Correct **Host** |
+| "Connected, but this sign-in cannot read any table. Ask the database's owner for read access." | The user needs `USAGE` on the schema and `SELECT` on the table |
+| "orders was not refreshed." and **Last refresh failed** | Click the source to read why. The rows of the last good refresh are still there. Then press **Retry** |
+| "The columns of sales.orders changed since it was linked; link it again to bring the new shape in" | Somebody changed the table in the database. Add it again with **Get data…** |
+| `updated_at` shows `####` | The column is too narrow. Drag the edge of its header |
+
+More messages are on the page [Postgres](../../connect/postgres/#errors-you-may-see).
+
+## Limits and known issues
+
+- A connected table can have 10,000,000 rows.
+- Above 1,000,000 source rows, the pivot table waits until you press its **Refresh**. **Data → Refresh all** refreshes the
+  tables first, then the pivot tables.
+- A row is missed by a quick refresh when nothing updates its last-changed column. Once a day a refresh reads everything.
+- A heading of a pivot table can lose its first letter in a narrow column
+  ([#155](https://github.com/alephgrid/alephgrid/issues/155)).
+
+## Clean up
+
+To remove the sample database and its user:
+
+```sh
+psql -d postgres -c "DROP DATABASE shop" -c "DROP ROLE alephgrid_read"
+```
+
+## Next
+
+- [Postgres](../../connect/postgres/): certificates, how a refresh reads, and sending changes back
+- [Connect your data](../../connect/overview/): other databases and services
+- [Spreadsheets and formulas](../../spreadsheets/): pivot tables, charts and page setup

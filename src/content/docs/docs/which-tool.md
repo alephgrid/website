@@ -158,6 +158,11 @@ See [Agents over MCP](../agents-mcp/).
 
 ## Next
 
+- [Guide: price your parcels with one named rule](../guides/own-function/)
+- [Guide: a monthly report that updates itself](../guides/monthly-report/)
+- [Guide: let an agent fix a column, safely](../guides/agent-fixes-a-column/)
+- [Guide: from a database to a report](../guides/database-to-report/)
+- [Guide: clean a big file](../guides/clean-a-big-file/)
 - [Connect your data](../connect/overview/)
 - [Python functions](../python-functions/)
 - [Performance](/performance/): what was measured, and the limits

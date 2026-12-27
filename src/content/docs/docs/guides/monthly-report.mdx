@@ -1,0 +1,176 @@
+---
+title: A monthly report that updates itself
+description: Build a one-page sales report from a Table with SUMIFS formulas and a chart, save it as a PDF, keep a version, and next month add the new rows and change one cell.
+---
+
+import Figure from '../../../../components/docs/Figure.astro';
+
+You make the same report every month: sales by region, against the month before, and a chart. In this guide you build it once.
+Next month you add the new rows and change one cell.
+
+## What you will have
+
+A sheet that reads 5,957 sales and shows any month you ask for.
+
+<Figure name="monthly-report/result" phone alt="A sheet called Report. Month: Dec 2026. Four regions with the amount, the month before and the change; the total is 313,390, up 14.32%. Below, the last six months with their amounts, and a line chart of them.">The December report. Only the cell B2 was changed since November.</Figure>
+
+## What you need
+
+- Alephgrid on your computer: see [Install and first workbook](../../getting-started/).
+- Two sample files with made-up sales: <a href="../../../samples/sales.csv" download>sales.csv</a> (January to November 2026, 5,238
+  rows) and <a href="../../../samples/sales-december.csv" download>sales-december.csv</a> (719 rows).
+
+The steps give the keys of a Mac. On Windows and Linux, press Ctrl instead of Cmd.
+
+## 1. Open the data
+
+1. Make a new workbook.
+2. Choose **Data → Get data…**, choose `sales.csv` and press **Add to workbook**.
+
+The sales open as a Table called `sales`, on a sheet of its own. Your formulas will use that name.
+
+## 2. Write the numbers
+
+Double-click the tab **Sheet1** and call it `Report`. Then type this:
+
+| Cell | Type |
+|---|---|
+| A1 | `Monthly sales report` |
+| A2 | `Month` |
+| B2 | `2026-11-01` |
+| A4 to D4 | `Region`, `Amount`, `Month before`, `Change` |
+| A5 to A9 | `North`, `South`, `East`, `West`, `Total` |
+
+**B2 is the only cell that you will change next month.** Always type the first day of the month.
+
+Now the formulas. In B5, the amount of the region in this month:
+
+```text
+=SUMIFS(sales[amount], sales[region], $A5, sales[date], ">="&$B$2, sales[date], "<"&EDATE($B$2, 1))
+```
+
+Read it as: add up `amount` in the Table `sales`, where the region is the one in column A, and the date is from the first day of the
+month until before the first day of the next. `sales[amount]` is the whole column, however long it is.
+
+In C5, the same for the month before:
+
+```text
+=SUMIFS(sales[amount], sales[region], $A5, sales[date], ">="&EDATE($B$2, -1), sales[date], "<"&$B$2)
+```
+
+In D5, the change:
+
+```text
+=B5/C5-1
+```
+
+Select B5:D8 and press **Cmd+D** to fill the formulas down. Type `=SUM(B5:B8)` in B9 and `=SUM(C5:C8)` in C9. Select D8:D9 and press
+Cmd+D again.
+
+## 3. Add the last six months
+
+1. Type `Last six months` in A11, `Month` in A12 and `Amount` in B12.
+2. In A13 to A17, type `=EDATE($B$2, -5)`, then the same with `-4`, `-3`, `-2` and `-1`. In A18, type `=$B$2`.
+3. In B13, type the formula below. Then select B13:B18 and press Cmd+D.
+
+```text
+=SUMIFS(sales[amount], sales[date], ">="&A13, sales[date], "<"&EDATE(A13, 1))
+```
+
+The months show as numbers such as 46174. That is how a sheet stores a date. The next step gives them a format.
+
+## 4. Make it easy to read
+
+- **Months:** select A13:A18, press **Cmd+1**, choose **Custom**, type `mmm yyyy` and press **Apply**. Do the same for B2.
+- **Amounts:** select B5:C9 and press **Thousands separator** on the toolbar, then **Fewer decimals** twice. Do the same for B13:B18.
+- **Change:** select D5:D9 and press **Percent**.
+- **Headings and totals:** select them and press **Cmd+B**.
+
+<Figure name="monthly-report/numbers" phone alt="The sheet Report for Nov 2026, with B5 selected and its SUMIFS formula in the formula bar. North 97,714, South 74,010, East 64,002, West 38,402, total 274,128, up 10.20% on the month before.">The total of November is 274,128. If yours is different, check the formula in B5 first.</Figure>
+
+## 5. Add the chart
+
+Select A12:B18 and press **Insert chart** on the toolbar. You get a line chart with the title from A11. Drag it by its title to the place
+below the numbers.
+
+<Figure name="monthly-report/chart" phone alt="The report with a line chart below the numbers. The line falls from June to August 2026 and rises to 274,128 in November.">The chart reads the cells, so it changes with them.</Figure>
+
+The axis does not start at zero: the sign `//` says so. Choose **Edit** on the chart to change its type or its axis.
+
+## 6. Save it as a PDF
+
+1. Choose **File → Print…**.
+2. Look at the line at the top. It should say "1 page at 100%". If the chart is beside the numbers, it says 2 pages: press **Fit all
+   columns on one page**.
+3. If you changed a setting, press **Save page setup**. The next month starts with the same settings.
+4. Press **Print**. In the print window of your browser, choose to save as PDF.
+
+<Figure name="monthly-report/print" phone alt="The print view. It says 1 page at 100%. The page shows the numbers of the report and the chart below them. Beside it are the paper, orientation, margins and scale.">The page as it will be printed. Gridlines are off unless you turn them on.</Figure>
+
+## 7. Keep a version
+
+Choose **File → Save a version…**, type `November report` and press **Save version**. This keeps a full copy of the workbook, with its
+data. **File → Versions** lists the copies, and opens or restores one.
+
+<Figure name="monthly-report/version" phone alt="The window Save a version, with the name November report, a field for a note, and the buttons Cancel and Save version.">A workbook keeps up to 20 versions. This one takes 2.8 MB.</Figure>
+
+## 8. Next month: add the new rows
+
+In 0.6.0 a file always opens as a new Table. To add its rows to the Table that you have, copy them:
+
+1. Choose **Data → Get data…**, choose `sales-december.csv` and press **Add to workbook**.
+2. Click A2, the first date. Press **Cmd+Shift+→** and then **Cmd+Shift+↓** to select all rows, without the header. Press **Cmd+C**. The
+   message says "Copied 3,595 cells."
+3. Go to the sheet `sales` and click A2. Press **Cmd+↓** to go to the last row, and **↓** once more, to the empty row under it.
+4. Press **Cmd+V**.
+
+<Figure name="monthly-report/paste" phone alt="The Table sales near its end. The rows of 30 November 2026 end at row 5239, and the first rows of December follow. The count says 5,957 rows.">The Table grew by itself. At the bottom it says 5,957 rows.</Figure>
+
+5. Check the count: 5,238 and 719 make 5,957. If you pasted twice, press **Cmd+Z** once.
+6. Right-click the tab `sales_december` and choose **Delete sheet…**. You do not need it any more. This cannot be undone, but you
+   still have the file.
+
+The columns must be in the same order in both files.
+
+## 9. Change the month
+
+Go to `Report` and type `2026-12-01` in B2. The regions, the six months and the chart follow. The total is 313,390, and "Month before"
+is now 274,128: the total of the report that you printed.
+
+Print it, save a version called `December report`, and you are done until January.
+
+## How long it takes
+
+On a laptop with an Apple M2 and 8 GB of memory:
+
+- Opening `sales.csv`: less than a second.
+- Pasting 719 rows: less than a second for the rows, and about 5 seconds until every formula is new.
+- Changing the month: about 5 seconds. The 14 formulas that read the Table are worked out again.
+
+## When something goes wrong
+
+| What you see | What to do |
+|---|---|
+| "Formula not saved: there is no table named "sale"." | The name in the formula is not the name of the Table. It is at the top left of the Table's sheet |
+| "Formula not saved: table "sales" has no column named "amout"." | Correct the name of the column |
+| Amounts are 0, months say `#VALUE!` and changes say `#DIV/0!` | B2 is text, not a date. `Dec 2026` is text. Type `2026-12-01` |
+| Only one region is 0 | Its name in column A is not written as in the data |
+| The months are numbers such as 46174 | They have no date format yet: see step 4 |
+| The new month is 0 | The rows are not in `sales`. Look at the end of the Table, and at the count |
+
+## Limits and known issues
+
+- There is no button to add a file to an existing Table. One paste holds at most 1,000,000 cells. For more, or for every day, read the
+  sales [from a database](../database-to-report/): then **Refresh** brings the new rows.
+- Cells with no date format read dates month first, so `1/12/2026` is 12 January
+  ([#153](https://github.com/alephgrid/alephgrid/issues/153)). Dates such as `2026-12-01` are always read right.
+- In a file added to a workbook that has sheets, a formula that gives a date can show as a number
+  ([#151](https://github.com/alephgrid/alephgrid/issues/151)).
+- A new region does not appear by itself. Add a row for it, or compare the total with the sum of the whole month in B18.
+- One print takes at most 50,000 rows. The report is far below that.
+
+## Next
+
+- [Table formulas](../../table-formulas/): more ways to read a Table from a cell
+- [Spreadsheet tools](../../spreadsheets/): templates, charts, printing and versions
+- [From a database to a report](../database-to-report/): data that refreshes, and a pivot table

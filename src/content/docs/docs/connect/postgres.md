@@ -67,8 +67,9 @@ There is no command that adds a connection. The command line only decides
 
 ## What you get
 
-**Live, read-only** gives a table that stays connected. You can sort it, filter it, add calculated columns
-and use it in formulas. **Copy into the workbook** gives an ordinary table that you can edit. The
+**Live, read-only** gives a table that stays connected. You can sort it, filter it
+and use it in formulas. In 0.6.0 **Add column** is off for such a table: to calculate on every row, use an
+editable copy, or let the query make the column. **Copy into the workbook** gives an ordinary table that you can edit. The
 [overview](../overview/#live-table-or-copy) compares them, and explains
 [refreshes and schedules](../overview/#refresh-and-schedules).
 
@@ -121,7 +122,9 @@ The table needs a primary key. Views and queries cannot be written.
 
 3. In the workbook, click the source's name at the right of the formula bar and choose
    **Turn on write-back…**. Alephgrid asks for the write user. If the marker table is missing, it shows these
-   statements, or runs them with the write user.
+   statements. **Create it for me** runs them with the write user, which works only if that user may create a
+   schema in the database. The user made above may not, so run the statements yourself and press
+   **I created it**.
 
 The write user also needs the right to make temporary tables. Postgres gives it to everyone unless
 somebody took it away.
@@ -151,8 +154,8 @@ A refresh keeps what waits. If the space has an approval rule, another person ma
 - The rows are copied into the workbook. Whoever may open the workbook may read them, also when they have no
   account in Postgres. Give the read user only the tables you want to share.
 - **Agents** read the table in the workbook. They never see a password, never send SQL to Postgres, and
-  cannot send or change what waits. When write-back is on, an agent can propose a change to the table. It
-  is written to Postgres only after a person approves it.
+  cannot send or change what waits. On a server started with `--features governance`, an agent can propose a
+  change to a table with write-back. It is written to Postgres only after a person approves it.
 
 ## Limits and known issues
 
@@ -171,7 +174,7 @@ A refresh keeps what waits. If the space has an approval rule, another person ma
 | Message | What to do |
 |---|---|
 | "Connected, but this sign-in cannot read any table. Ask the database's owner for read access." | Run the two `GRANT` statements above. `USAGE` on the schema is easy to forget |
-| "There is no database shop, or this user may not read it." | Check the name. Names in Postgres can be case-sensitive |
+| "Signing in to the source: database "shop" does not exist (SQLSTATE 3D000)" | Check the name. Names in Postgres can be case-sensitive |
 | "Host "db.example.com/shop" is not a host name or IP address (give the scheme, port and database in their own fields)" | Type only the host in **Host** |
 | "… is text; changed rows are read by a timestamp, date or whole-number column" | Name another last-changed column, or leave it empty |
 | "`sales.events` has 48000000 rows; a linked table holds at most 10000000" | Make a view with fewer rows, or use a [file](../files/) |
@@ -184,6 +187,7 @@ A refresh keeps what waits. If the space has an approval rule, another person ma
 
 ## Next
 
+- [Guide: from a database to a report](../../guides/database-to-report/), with a sample database
 - [Connect your data](../overview/): copies, refreshes and schedules
-- [Table formulas](../../table-formulas/): add calculated columns to a connected table
+- [Table formulas](../../table-formulas/): formulas that read a connected table
 - [Agents over MCP](../../agents-mcp/)
