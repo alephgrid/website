@@ -84,6 +84,8 @@ The policy mechanics are documented in the repository's
 
 ## Next
 
+- [Which tool for which job](../which-tool/): when SQL is the right choice
+- [Connect your data](../connect/overview/): databases and files to query
 - [Analyze without SQL](../analyze/)
 - [Big tables](../big-tables/)
 - [Self-hosting](../self-hosting/)

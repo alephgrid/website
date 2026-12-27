@@ -114,6 +114,7 @@ Details of the on-disk format are in the repository's
 
 ## Next
 
+- [Connect your data](../connect/overview/): each source, step by step
 - [Analyze without SQL](../analyze/)
 - [Big tables](../big-tables/)
 - [Install and first workbook](../getting-started/)
