@@ -1264,6 +1264,86 @@
     "script": "scripts/docs-captures/sql-workspace.mjs"
   },
   {
+    "file": "subtotals-groups/consolidate-dark.webp",
+    "page": "docs/tools/subtotals-groups",
+    "shows": "The Consolidate dialog with a range on each of two sheets",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/subtotals-groups.mjs"
+  },
+  {
+    "file": "subtotals-groups/consolidate-light.webp",
+    "page": "docs/tools/subtotals-groups",
+    "shows": "The Consolidate dialog with a range on each of two sheets",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/subtotals-groups.mjs"
+  },
+  {
+    "file": "subtotals-groups/consolidate-result-dark.webp",
+    "page": "docs/tools/subtotals-groups",
+    "shows": "One row for each item, with the sums of both sheets",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/subtotals-groups.mjs"
+  },
+  {
+    "file": "subtotals-groups/consolidate-result-light.webp",
+    "page": "docs/tools/subtotals-groups",
+    "shows": "One row for each item, with the sums of both sheets",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/subtotals-groups.mjs"
+  },
+  {
+    "file": "subtotals-groups/folded-dark.webp",
+    "page": "docs/tools/subtotals-groups",
+    "shows": "The same sheet with only the totals showing",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/subtotals-groups.mjs"
+  },
+  {
+    "file": "subtotals-groups/folded-light.webp",
+    "page": "docs/tools/subtotals-groups",
+    "shows": "The same sheet with only the totals showing",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/subtotals-groups.mjs"
+  },
+  {
+    "file": "subtotals-groups/subtotals-dark.webp",
+    "page": "docs/tools/subtotals-groups",
+    "shows": "The Subtotals dialog",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/subtotals-groups.mjs"
+  },
+  {
+    "file": "subtotals-groups/subtotals-light.webp",
+    "page": "docs/tools/subtotals-groups",
+    "shows": "The Subtotals dialog",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/subtotals-groups.mjs"
+  },
+  {
+    "file": "subtotals-groups/subtotals-result-dark.webp",
+    "page": "docs/tools/subtotals-groups",
+    "shows": "A subtotal under each region, a grand total, and the buttons that fold the groups",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/subtotals-groups.mjs"
+  },
+  {
+    "file": "subtotals-groups/subtotals-result-light.webp",
+    "page": "docs/tools/subtotals-groups",
+    "shows": "A subtotal under each region, a grand total, and the buttons that fold the groups",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/subtotals-groups.mjs"
+  },
+  {
     "file": "table-formulas/cells-dark.webp",
     "page": "docs/table-formulas",
     "shows": "Four cells beside the table, each with the sum of one region",

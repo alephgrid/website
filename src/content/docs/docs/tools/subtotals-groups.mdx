@@ -1,0 +1,80 @@
+---
+title: Subtotals, groups and consolidate
+description: Add a total under each group of rows, fold rows and columns away, and combine ranges from several sheets into one.
+---
+
+import Figure from '../../../../components/docs/Figure.astro';
+
+Use these tools when you want totals inside your list, when a sheet has more rows than you want to see at once, or
+when the same list stands on several sheets.
+
+## Subtotals
+
+This adds a total under each group of equal values, and a grand total at the end.
+
+1. Select the data with its column names, here `A1:C7`.
+2. Choose **Data → Subtotals…**.
+3. Under **At each change in**, choose the column that makes the groups, such as **Region**.
+4. Choose the function and the columns to total.
+5. Keep **Sort by this column first** ticked, so that equal values stand together. Press **Add subtotals**.
+
+<Figure name="subtotals-groups/subtotals" alt="The Subtotals dialog. The range is A1:C7, the group column is Region, the function is Sum, and Amount is ticked.">A sum of the amount for each region.</Figure>
+
+<Figure name="subtotals-groups/subtotals-result" alt="Orders of three regions with the rows East Total 470, North Total 460, South Total 180 and Grand Total 1110. At the left are the buttons 1, 2 and 3 and a minus sign for each group.">The totals, with buttons at the left.</Figure>
+
+Press **2** at the top left to see only the totals. Press **3** to see all rows again, or a plus sign to open one group.
+
+<Figure name="subtotals-groups/folded" alt="Only the four totals show. Each region has a plus sign.">The same sheet, folded.</Figure>
+
+The totals use the function `SUBTOTAL`, so the grand total does not count them twice. To take them away, open the
+dialog again and press **Remove subtotals**.
+
+**Limits.** At most 499 groups. This works on ordinary cells. A Table has a [total row](../tables/#the-total-row), and
+**Data → Summarize…** adds it up by group. See [Analyze without SQL](../../analyze/).
+
+## Group and fold rows or columns
+
+Group rows or columns yourself when some of them are details that you do not always need.
+
+1. Select the rows and choose **Format → Rows → Group rows**. For columns: **Format → Columns → Group columns**.
+2. Press the minus sign beside the headers to fold the group, and the plus sign to open it.
+3. The numbered buttons open all groups to that level.
+
+**Ungroup rows** and **Ungroup columns** take the group away. The cells stay.
+
+**Limits.** Groups go 7 deep. A sheet has at most 500 groups of rows and 500 of columns. A group can be inside another
+one, but two groups cannot overlap in part.
+
+## Consolidate
+
+Use this to add up the same kind of list from several sheets, even when the rows are not in the same order.
+
+Here the sheet *Oslo* lists mugs and lamps, and the sheet *Bergen* lamps and clocks.
+
+1. On an empty sheet, choose **Data → Consolidate…**.
+2. Write one range in each field: `Oslo!A1:C3` and `Bergen!A1:C3`. **Add a range** adds more.
+3. Tick **First row has column names** and **First column has row names**, so that cells are matched by name. Without
+   them, they are matched by position.
+4. Give the top left cell of the result and press **Consolidate**.
+
+<Figure name="subtotals-groups/consolidate" alt="The Consolidate dialog with Sum, the ranges Oslo!A1:C3 and Bergen!A1:C3, names in the first row and first column, and the result at A1.">Two sheets, matched by name.</Figure>
+
+<Figure name="subtotals-groups/consolidate-result" alt="The result for January and February: Mug 12 and 15, Lamp 7 and 8, Clock 7 and 9.">Lamps are on both sheets, so they are added up.</Figure>
+
+**Keep the result linked to the ranges** writes formulas that follow the ranges. Otherwise the result is plain values.
+Filled cells are kept unless you tick **Overwrite cells that are not empty**.
+
+## Keyboard shortcuts
+
+| Do this | Keys |
+|---|---|
+| Group | Alt+Shift+Right |
+| Ungroup | Alt+Shift+Left |
+| Fold the group at the active cell | Alt+Shift+Up |
+| Open it | Alt+Shift+Down |
+
+## Next
+
+- [Pivot tables](../pivot-tables/): totals in a table of their own.
+- [Check formulas](../check-formulas/#the-same-cell-on-several-sheets): add up one cell over many sheets.
+- [Print and page setup](../print/): folded rows are left out on paper.
