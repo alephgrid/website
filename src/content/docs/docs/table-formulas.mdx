@@ -24,7 +24,7 @@ The formula fills every row, also the rows you add later. Choose **Rename** in t
 name. You can also use **Data → Table → Add column…**, where you give the name and the formula together.
 
 - **To change the formula**, edit it in any cell of the column. The whole column changes.
-- **To type a value** in one cell is refused, because the column is worked out for every row. **Convert to values**
+- **Typing a value** in one cell is refused, because the column is worked out for every row. **Convert to values**
   in the message replaces the formulas with their results.
 - **Another row** cannot be read: `=D9*2` typed in row 4 is refused, and the message says why. A calculated column
   reads its own row, whole columns, and fixed cells such as `$H$1`.
@@ -150,7 +150,8 @@ SQL expression.
 - **Copying** a cell that reads a Table shifts its other addresses, as in any formula.
 - **Circular formulas** are refused, with the path of the circle.
 
-Excel files cannot hold these formulas. The export writes the values and says so before you save the file. See
+In an Excel file, a calculated column that reads only its own row stays a formula. Other formulas over Tables are
+written as values, and the export says so before you save the file. See
 [File compatibility](../reference/files/).
 
 [The table formula specification](https://github.com/alephgrid/alephgrid/blob/main/docs/TABLE_FORMULAS.md) has every
