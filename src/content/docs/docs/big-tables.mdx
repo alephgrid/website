@@ -1,0 +1,105 @@
+---
+title: Big tables
+description: How to work with tables of millions of rows in Alephgrid. Sorting, filtering, editing, totals and formulas, with measured times and the limits.
+---
+
+import Figure from '../../../components/docs/Figure.astro';
+
+Open a large CSV or Parquet file, and it becomes a **Table** on a sheet. You can scroll, sort, filter, edit and
+add calculated columns in your browser, as you do in ordinary cells.
+
+## What a Table is
+
+- It is a block of rows on a sheet, starting in row 1. The cells beside it are ordinary cells.
+- Each column has one type, such as text, number or date. A value that does not fit is refused, with the reason.
+- The rows stay in the workbook file on disk. The page asks only for the rows you look at, so a jump to the
+  middle of the Table does not load the rows before it.
+
+To make a Table from cells you have, select them and choose **Format → Format as table…**.
+
+## Sort and filter
+
+Use the arrow in the header of a column, or select a cell of the column and press Alt+Down.
+
+<Figure name="big-tables/filter" phone alt="The filter of the region column of orders. It has A to Z and Z to A buttons, a search box, and the values East with 6,052 rows, North with 5,969, South with 5,987 and West with 5,992. A condition can be chosen below, with Clear filter, Cancel and Apply.">Every value of the column, with the number of its rows.</Figure>
+
+- **By value:** clear the values you do not want, then choose **Apply**.
+- **By condition:** choose one, such as greater than, and give a value.
+- **Several columns:** filters on different columns work together. **Data → Sort…** sorts by several columns.
+- **By click:** **Insert → Slicer…** puts the values of a column in a small panel on the sheet.
+
+The bar at the bottom then reads, for example, `5,969 of 24,000 rows`, with **Clear filter** beside it. The sort
+and the filter belong to the Table: everyone who has the workbook open sees them.
+
+To come back to a sort and filter later, choose **View → Saved views → Save view as…**. **Save rows as a new
+Table (snapshot)…** in the same menu copies the rows you see.
+
+:::note[Known issues]
+A condition on a date column does not understand `4/1/27`. Write `2027-01-04`
+([#163](https://github.com/alephgrid/alephgrid/issues/163)). In a short window the **Apply** button can be out of
+reach. Type in the search box to bring it back ([#164](https://github.com/alephgrid/alephgrid/issues/164)).
+:::
+
+## Edit
+
+- Type in a cell to change it. Type under the last row to add a row.
+- Right-click a column header to rename, hide or delete the column, or to add one.
+- **Edit → Insert cells…** and **Delete cells…** insert and delete whole rows of the Table.
+- **Undo** takes back one change at a time. A change of more than 1,000,000 rows cannot be undone. Undo then
+  says so and changes nothing.
+
+A Table that is connected to a database is read-only until you make a copy or its owner turns on write-back.
+
+## Totals and looks
+
+Click the name of the Table in the toolbar for its own menu.
+
+- **Total row** adds a row under the grid that stays in view. Click under a column to choose a sum, average,
+  count, smallest or largest. It counts the rows that the filter keeps.
+- **Column formats…** sets how each column reads, and which columns show.
+- **Conditional formatting…** colors a whole column by a condition.
+- **Convert to range…** turns the Table into ordinary cells. A Table with too many rows for that stays a Table.
+
+Select cells to see their sum, average, count, smallest and largest in the bar at the bottom.
+
+## Formulas over a Table
+
+`=SUMIFS(orders[amount], orders[region], "North")` in any cell adds up every matching row, however long the Table
+is. A calculated column, such as `=[@amount]*0.2`, holds one formula for all rows. [Table formulas](../table-formulas/)
+explains both.
+
+For totals without writing formulas, see [Analyze without SQL](../analyze/) and
+[pivot tables](../spreadsheets/#pivot-tables). For queries, see [the SQL workspace](../sql-workspace/).
+
+## How fast it is
+
+These times were measured on a computer with 16 GB of memory, with a made-up Table of 10 columns:
+
+| Step | 20 million rows | 100 million rows |
+|---|---|---|
+| Import a Parquet file | 37 s | 171 s |
+| Show a page of rows | 14–18 ms | 14–96 ms |
+| Sort by a number | 3.7 s | 18.5 s |
+| Filter to 5% of the rows | 0.28 s | 2.5 s |
+| Pivot table | 0.72 s | 2.1 s |
+| Change one cell | 137 ms | 148 ms |
+| 1 `SUMIFS` over the whole Table | 0.35 s | 0.88 s |
+| 100 of them | 6.5 s | 26.7 s |
+
+[Performance](/performance/) has all the numbers, also for 1 billion rows on a server, with the machines, the
+method and the limits. To try it on your own computer, start Alephgrid with a made-up Table:
+
+```sh
+npx alephgrid --demo-rows 20000000
+```
+
+## When a Table is slow
+
+- **Many formulas over a very big Table** take the longest. Use one pivot table, or one summary, in place of
+  hundreds of `SUMIFS`.
+- **Memory.** By default the open workbooks share a budget. `--memory-budget` changes it. See
+  [CLI and configuration](../reference/cli/).
+- **Exports of very large Tables** need space for temporary files. When the space runs out, the message names the
+  setting to raise, `--temp-budget`.
+- **On a team server**, an administrator can give a workbook more memory and threads. See
+  [Operations](../operations/).

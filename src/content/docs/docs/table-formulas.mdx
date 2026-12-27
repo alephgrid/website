@@ -1,0 +1,157 @@
+---
+title: Table formulas
+description: Spreadsheet formulas over whole Tables. Calculated columns, SUMIFS and lookups over millions of rows, which rows a formula reads, the supported functions and the limits.
+---
+
+import Figure from '../../../components/docs/Figure.astro';
+
+There are two ways to calculate with a Table:
+
+- A **calculated column** has one formula for every row, such as `=[@amount]*0.2`.
+- An **ordinary cell** can read a whole Table, such as `=SUM(orders[amount])`.
+
+Both use spreadsheet syntax, and both stay correct when rows change. The examples use the sample file
+<a href="../../samples/orders.csv" download>orders.csv</a>, opened as the Table `orders`.
+
+## Add a calculated column
+
+1. Select the first cell to the right of the Table, on the row of any record. In `orders` that is E2.
+2. Type `=D2*0.2` and press Enter.
+
+<Figure name="table-formulas/column" phone alt="The orders table with a new fifth column, column_5. The formula bar shows the formula of E2 as amount in this row times 0.2. A message says that column_5 was added to 24,000 rows, with Undo and Rename.">The address `D2` became `[@amount]`, the amount in the same row.</Figure>
+
+The formula fills every row, also the rows you add later. Choose **Rename** in the message to give the column a
+name. You can also use **Data → Table → Add column…**, where you give the name and the formula together.
+
+- **To change the formula**, edit it in any cell of the column. The whole column changes.
+- **To type a value** in one cell is refused, because the column is worked out for every row. **Convert to values**
+  in the message replaces the formulas with their results.
+- **Another row** cannot be read: `=D9*2` typed in row 4 is refused, and the message says why. A calculated column
+  reads its own row, whole columns, and fixed cells such as `$H$1`.
+
+## Read a Table from a cell
+
+Type the name of the Table and, in square brackets, the name of the column:
+
+```text
+=SUM(orders[amount])
+=SUMIFS(orders[amount], orders[region], G2)
+=COUNTIFS(orders[region], "East", orders[amount], ">100")
+```
+
+<Figure name="table-formulas/cells" phone alt="Beside the orders table, cells G2 to G5 hold North, South, East and West, and H2 to H5 their sums: 723968.7, 702756.85, 710549.45 and 712444.15. The formula bar shows the SUMIFS of H2.">Four `SUMIFS` cells beside the Table. The formula was written once and works for each region.</Figure>
+
+While you write a formula, a click on the header of a column inserts its name. The cell can be on any sheet of the
+workbook.
+
+### Which rows a formula reads
+
+A name and an address read the same Table, but not always the same rows:
+
+| You write | It reads |
+|---|---|
+| `orders[amount]` | Every row, whatever the sort and filter |
+| `D:D`, `D2:D500` | The rows as shown. A filter changes the result |
+| `orders[@amount]` | The row the formula stands on, as shown |
+| `orders[[#Totals],[amount]]` | What the total row shows under that column |
+
+With `orders` filtered to East, `=SUM(D:D)` gives 710,549.45, the sum of East. `=SUM(orders[amount])` still gives
+2,849,719.15. Use names for results that must not depend on the filter.
+
+### Large Tables
+
+These functions read whole columns of any length: `SUM`, `COUNT`, `AVERAGE`, `MIN`, `MAX`, `SUBTOTAL`, their `IF`
+and `IFS` forms, `MEDIAN`, `PRODUCT`, `STDEV`, `VAR`, `XLOOKUP`, `VLOOKUP`, `MATCH`, `XMATCH` and `INDEX`.
+
+Any other function can read at most 100,000 cells of a Table. A larger one is refused when you press Enter, with a
+message such as "this formula would read at least 120,005 cells at once in its ranges, more than the 100,000 it
+can."
+
+When a result takes longer, the cell keeps its last value with a small dot, and the bar at the bottom says
+**Calculating…**. You can go on working.
+
+## Look up values in another Table
+
+```text
+=XLOOKUP([@customer_id], customers[id], customers[name], "unknown")
+=VLOOKUP([@customer_id], customers, 3, FALSE)
+=XLOOKUP(1, (prices[sku]=[@sku])*(prices[region]=[@region]), prices[price])
+=XLOOKUP([@amount], tiers[min], tiers[rate], , -1)
+```
+
+The third line looks up by two columns. The last one finds the nearest smaller value, for price steps or tax bands.
+Wildcards work too, with match mode 2.
+
+"First match" means the first in the stored order of the Table. Sorting the grid does not change the result.
+
+Not supported over Tables: `HLOOKUP`, `LOOKUP` and the binary search modes. In a calculated column, column ranges
+such as `T[[a]:[c]]` are also refused.
+
+## Put a list from a Table on a sheet
+
+`FILTER`, `SORT`, `UNIQUE` and `TAKE` fill the cells below and beside the formula:
+
+```text
+=SORT(UNIQUE(orders[region]))
+=TAKE(SORT(orders, 4, -1), 10)
+```
+
+The first gives East, North, South and West. The second gives the ten orders with the largest amounts, because
+`amount` is the fourth column.
+
+The result may have at most 10,000 cells, and a larger one is refused when you type it. In 0.6.0 a long list can fail
+earlier: with `orders`, 1,500 amounts worked, and 2,500 showed `#ERROR!`. For a long list, filter the Table and choose
+**View → Saved views → Save rows as a new Table (snapshot)…**.
+
+A filled cell in the way gives `#SPILL!`. Clear it, and the list appears.
+
+## Use a cell as a setting
+
+A calculated column can read single cells, so you can change a rate in one place:
+
+```text
+=[@amount] * (1 + Settings!$B$1)
+```
+
+Write the name of the sheet. When you insert rows or rename the sheet, the formula follows. When you change the
+cell, every row that reads it changes.
+
+## Functions in calculated columns
+
+| Group | Functions |
+|---|---|
+| Logic | `IF`, `IFS`, `IFERROR`, `IFNA`, `AND`, `OR`, `NOT` |
+| Information | `ISBLANK`, `ISNUMBER`, `ISTEXT`, `ISLOGICAL`, `ISERROR`, `ISERR`, `ISNA` |
+| Math | `ABS`, `ROUND`, `ROUNDUP`, `ROUNDDOWN`, `INT`, `MOD`, `SUM`, `MIN`, `MAX`, `AVERAGE`, `COUNT`, `COUNTA` |
+| Conditional totals | `SUMIF`, `SUMIFS`, `COUNTIF`, `COUNTIFS`, `AVERAGEIF`, `AVERAGEIFS`, `MINIFS`, `MAXIFS` |
+| Lookups | `XLOOKUP`, `VLOOKUP`, `INDEX`, `MATCH`, `XMATCH` |
+| Text | `LEFT`, `RIGHT`, `MID`, `LEN`, `TRIM`, `UPPER`, `LOWER`, `SUBSTITUTE`, `CONCAT` |
+| Date | `DATE`, `YEAR`, `MONTH`, `DAY`, `EDATE`, `EOMONTH` |
+
+`FILTER`, `SORT`, `UNIQUE` and `TAKE` work in cells only. [Your own functions](../functions/) written as a formula or
+as SQL work in calculated columns too.
+
+Functions that change by themselves, `TODAY`, `NOW` and `RAND`, are refused in a calculated column. Put `=TODAY()` in
+a cell and read that cell instead.
+
+A function that is not in the list is refused with its name. For such a calculation, **Add column…** can also take an
+SQL expression.
+
+## Good to know
+
+- **One type for a column.** `=IF([@amount]>100, "large", 0)` is refused, because the results would be text in some
+  rows and numbers in others. An empty text `""` is allowed beside numbers and becomes an empty cell.
+- **Text and numbers.** `"1"` and `1` are not equal. Text with thousands separators or currency signs is not read as
+  a number.
+- **Precision.** Results are calculated with 15 to 17 digits, as in cells. The stored columns do not change.
+- **Dates** hold whole days. Columns that hold a date and time cannot be read by a calculated column.
+- **Names.** When you rename a column or a Table, the formulas follow. Deleting one that a formula reads is refused,
+  and the message names the formula.
+- **Copying** a cell that reads a Table shifts its other addresses, as in any formula.
+- **Circular formulas** are refused, with the path of the circle.
+
+Excel files cannot hold these formulas. The export writes the values and says so before you save the file. See
+[File compatibility](../reference/files/).
+
+[The table formula specification](https://github.com/alephgrid/alephgrid/blob/main/docs/TABLE_FORMULAS.md) has every
+rule, and [Formula compatibility](../reference/formulas/) the differences between cells and Tables.
