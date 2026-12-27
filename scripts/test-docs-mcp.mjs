@@ -2,8 +2,8 @@
 // It starts the built site twice with `wrangler dev`: as configured, and as static files only. It sends the
 // first what MCP clients send, and checks that every address but /mcp answers the same in both.
 import assert from 'node:assert/strict';
-import { spawn } from 'node:child_process';
-import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { execFileSync, spawn } from 'node:child_process';
+import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { request as httpRequest } from 'node:http';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -12,10 +12,38 @@ import { fileURLToPath } from 'node:url';
 const root = fileURLToPath(new URL('..', import.meta.url));
 const port = Number(process.env.PORT ?? 4450);
 const dist = join(root, 'dist');
-if (!existsSync(join(dist, 'docs-index.json'))) throw new Error('Run npm run build first');
+if (!existsSync(join(dist, 'docs-index/pages.txt'))) throw new Error('Run npm run build first');
 const read = (path) => JSON.parse(readFileSync(join(root, path), 'utf8'));
 const { version } = read('src/data/releases.json').current;
-const index = read('dist/docs-index.json');
+/** Every page the server knows, with the text of its Markdown twin. */
+const known = readFileSync(join(dist, 'docs-index/pages.txt'), 'utf8').split('\n').map((line) => {
+  const [path, title] = JSON.parse(line);
+  return { path, title, text: readFileSync(join(dist, path === '/' ? 'index.md' : `${path.slice(0, -1)}.md`), 'utf8').trim() };
+});
+
+// The computing time of a new Worker, measured in a new Node process: this file starts itself with --cpu.
+// The files are in memory first, because Cloudflare does not count the wait for them. Decoding them does count.
+if (process.argv.includes('--cpu')) {
+  const { ABOUT, callTool, FOLDER } = await import('../src/worker/docs.ts');
+  const twins = known.map(({ path }) => (path === '/' ? '/index.md' : `${path.slice(0, -1)}.md`));
+  const files = new Map([...readdirSync(join(dist, FOLDER)).map((name) => FOLDER + name), ...twins].map((path) => [path, readFileSync(join(dist, path))]));
+  const kept = new Map();
+  const readFile = async (path) => {
+    const text = kept.get(path) ?? new TextDecoder().decode(files.get(path));
+    if (path.startsWith(FOLDER)) kept.set(path, text);
+    return text;
+  };
+  const times = [];
+  const long = 'table sheet function formula row column cell value number text rows data';
+  for (const query of process.argv.includes('--long') ? [long] : ['xlookup several columns', 'postgres import', 'undo limit', 'SUMIFS table formula', 'pivot table print']) {
+    const before = process.cpuUsage();
+    await callTool(JSON.parse(await readFile(ABOUT)), readFile, 'search_docs', { query });
+    const { user, system } = process.cpuUsage(before);
+    times.push((user + system) / 1000);
+  }
+  console.log(JSON.stringify(times));
+  process.exit();
+}
 
 // Starting and stopping
 
@@ -240,6 +268,20 @@ async function theTools() {
       assert.match(text, /excerpt: \S/);
     }
   });
+  await check('search_docs: the name of a function finds its own page first', async () => {
+    const functions = known.filter(({ path }) => /^\/docs\/reference\/functions\/[^/]+\/$/.test(path) && !path.endsWith('-functions/'));
+    assert.ok(functions.length >= 90);
+    const wrong = [];
+    for (const [i, { path, title }] of functions.entries()) {
+      caller = `198.51.100.${i % 200}`; // more searches than one caller may send in a minute
+      const name = title.replace(/ function$/, '');
+      for (const query of [name, `${name.toLowerCase()} function`]) {
+        const first = /path: (\S+)/.exec(await good('search_docs', { query, limit: 1 }))?.[1];
+        if (first !== path) wrong.push(`${query}: ${first}`);
+      }
+    }
+    assert.deepEqual(wrong, []);
+  });
   await check('search_docs: input that is wrong or finds nothing', async () => {
     await bad('search_docs', {}, /query must be text/);
     await bad('search_docs', { query: 7 }, /query must be text/);
@@ -269,7 +311,7 @@ async function theTools() {
     await bad('read_page', { path: '/docs/teams/', section: 'nope' }, /Its sections:\n- /);
   });
   await check('read_page: the parts of a long page make the whole page', async () => {
-    const long = index.pages.reduce((a, b) => (b.text.length > a.text.length ? b : a));
+    const long = known.reduce((a, b) => (b.text.length > a.text.length ? b : a));
     let whole = '';
     let offset = 0;
     for (let parts = 0; parts < 20; parts += 1) {
@@ -289,7 +331,7 @@ async function theTools() {
   await check('read_page: only pages of this site, and nothing sent comes back', async () => {
     for (const path of [
       'https://example.com/docs/teams/', '//example.com/docs/teams/', 'http://127.0.0.1/docs/teams/', 'file:///etc/passwd', 'https://alephgrid.dev.example.com/docs/teams/',
-      '/docs/<script>alert(1)</script>/', '/../../etc/passwd', '/docs-index.json', '/404.html', 'constructor', 'http://[',
+      '/docs/<script>alert(1)</script>/', '/../../etc/passwd', '/docs-index/a.txt', '/404.html', 'constructor', 'http://[',
     ]) {
       const text = await bad('read_page', { path }, /no such page/);
       assert.ok(!/example\.com|passwd|script|127\.0/.test(text));
@@ -302,7 +344,7 @@ async function theTools() {
     const all = await good('list_pages', {});
     const sitemap = readFileSync(join(dist, 'sitemap-0.xml'), 'utf8');
     const paths = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => new URL(match[1]).pathname);
-    for (const path of paths.filter((known) => !/^\/blog\/(?:$|authors\/|tags\/|\d)/.test(known))) assert.ok(all.includes(`- ${path}: `), path);
+    for (const path of paths.filter((path) => !/^\/blog\/(?:$|authors\/|tags\/|\d)/.test(path))) assert.ok(all.includes(`- ${path}: `), path);
     const data = await good('list_pages', { section: 'Data' });
     assert.ok(data.includes('/docs/big-tables/') && !data.includes('/docs/teams/'));
     await bad('list_pages', { section: 'Nope' }, /must be one of: Getting started/);
@@ -373,10 +415,10 @@ async function seen(url, options) {
 
 async function unchanged(withServer, without) {
   const paths = [
-    ...index.pages.flatMap(({ path }) => [path, path === '/' ? '/index.md' : `${path.slice(0, -1)}.md`]),
+    ...known.flatMap(({ path }) => [path, path === '/' ? '/index.md' : `${path.slice(0, -1)}.md`]),
     '/blog/', '/blog.md', '/blog/rss.xml', '/docs/teams', '/docs/teams/index.html', '/index.html', '/docs/', '/docs', '/404', '/404.html', '/_headers',
     '/llms.txt', '/llms-full.txt', '/llms-small.txt', '/robots.txt', '/sitemap-index.xml', '/sitemap-0.xml', '/favicon.svg', '/opengraph.png', '/samples/orders.csv',
-    '/.well-known/mcp.json', '/.well-known/mcp/server.json', '/.well-known/mcp/docs-server.json', '/docs-index.json', '/pagefind/pagefind.js',
+    '/.well-known/mcp.json', '/.well-known/mcp/server.json', '/.well-known/mcp/docs-server.json', '/docs-index/about.json', '/docs-index/pages.txt', '/docs-index/a.txt', '/docs-index/', '/docs-index.json', '/pagefind/pagefind.js',
     '/no-such-page', '/no-such-page/', '/docs/no-such-page/', '/no-such.js', '/mcp/', '/mcp/x', '/mcpx', '/MCP', '/docs/teams/?a=1', '/%6dcp2', '//docs/teams/',
     ...[...readFileSync(join(dist, 'index.html'), 'utf8').matchAll(/(?:href|src)="(\/_astro\/[^"]+)"/g)].map((match) => match[1]),
   ];
@@ -410,6 +452,18 @@ async function unchanged(withServer, without) {
   });
 }
 
+async function computing() {
+  await check('the first search of a new Worker needs little computing time', () => {
+    // 10 ms is all that Cloudflare's free plan allows. The middle of five runs, as other work on the computer disturbs one.
+    for (const kind of ['usual', 'long']) {
+      const runs = Array.from({ length: 5 }, () => JSON.parse(execFileSync(process.execPath, ['--no-warnings', fileURLToPath(import.meta.url), '--cpu', `--${kind}`], { encoding: 'utf8' }))[0]);
+      runs.sort((a, b) => a - b);
+      console.log(`      ${kind} query: ${runs.join(', ')} ms`);
+      assert.ok(runs[2] < 8, `${runs[2]} ms`);
+    }
+  });
+}
+
 async function limit() {
   await check('more than 120 requests in a minute: 429', async () => {
     const ping = { jsonrpc: '2.0', id: 1, method: 'ping' };
@@ -436,6 +490,7 @@ try {
   await theTools();
   await unchanged(site, plain);
   await limit();
+  await computing();
 } finally {
   stop();
 }

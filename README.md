@@ -93,12 +93,14 @@ the share picture). Every picture is made again in each run. Look at each one be
   reference has one rule for its whole folder.
 - `/mcp` is a public, read-only MCP server that searches and reads the site's text. `src/worker/` is its
   code, and the only code that runs on Cloudflare: every other address is a static file.
-  `src/integrations/docs-index.mjs` writes the text it answers from, `dist/docs-index.json`, from the twins.
+  `src/integrations/docs-index.mjs` writes what it searches, `dist/docs-index/`, from the twins; page text
+  comes from the twins themselves.
   `/docs/docs-mcp/` explains it to readers, and `public/.well-known/mcp/docs-server.json` describes it in
   the registry's format. `server.json` beside it describes the product's own MCP server, which is another thing.
 - After a change to the server, `wrangler.jsonc` or the twins, run its test. It starts the built site twice
   on this computer, with and without the server, sends what a client sends, and checks that every other
-  address answers the same in both. It needs no account; `npx` fetches Wrangler the first time.
+  address answers the same in both. It also measures the computing time of a first search and fails above 8 ms,
+  because Cloudflare's free plan stops a request at 10 ms. It needs no account; `npx` fetches Wrangler the first time.
 
   ```bash
   npm run build && npm run test:mcp
