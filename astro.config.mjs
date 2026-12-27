@@ -6,6 +6,7 @@ import starlightLlmsTxt from 'starlight-llms-txt';
 import { sidebar } from './src/data/sidebar.mjs';
 import { llmsDescription, llmsDetails } from './src/lib/llms.mjs';
 import markdownTwins from './src/integrations/markdown-twins.mjs';
+import plainLlmsHeader from './src/integrations/plain-llms-header.mjs';
 
 // Cloudflare Workers static hosting: the site serves at the root of
 // https://alephgrid.dev (SITE_URL overrides for previews; SITE_BASE exists
@@ -38,6 +39,7 @@ export default defineConfig({
   compressHTML: true,
   integrations: [
     markdownTwins({ site, base }),
+    plainLlmsHeader(),
     starlight({
       title: 'Alephgrid',
       description:
