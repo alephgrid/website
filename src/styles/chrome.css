@@ -73,8 +73,21 @@
   .nav .end{gap:8px;position:static}.nav .btn.sm{height:40px}.iconbtn{width:40px;height:40px}
   .footer .sets>nav{padding-block:28px}
 }
+.phone-only,.tied{display:none}
+@media (max-width:900px){
+  .footer .loose{display:none}.footer .tied{display:block}
+  .footer li a{display:flex;align-items:center;min-height:36px;padding:0}.footer .sets>nav{padding-block:20px 12px}.footer h2{margin:0}
+  .footer .base{font-size:14px;line-height:21px}.footer .base a{padding-block:14px}
+}
 @media (max-width:560px){
-  .footer .sets{grid-template-columns:1fr 1fr}.footer .sets>nav:nth-child(3){border-left:0}.footer .sets>nav:nth-child(n+3){border-top:1px solid var(--line)}
+  /* Each set is a block of two columns, and every row of links is a full-width line 44px high. */
+  .footer .wide-only{display:none}.footer .phone-only{display:block}
+  .footer .sets{display:block}.footer .sets>nav{padding:20px var(--inset) 0;border-left:0}.footer .sets>nav+nav{border-top:1px solid var(--line)}
+  .footer .sets h2{margin:0 0 8px}
+  .footer .sets ul{display:grid;grid-template-columns:1fr 1fr;margin-inline:calc(var(--inset)*-1)}
+  .footer .sets li{border-top:1px solid var(--line);padding-left:var(--inset)}.footer .sets li:nth-child(even){padding-left:0}
+  .footer .sets li a{min-height:44px}
+  .footer .sets li:last-child:nth-child(odd){grid-column:1/-1}
 }
 /* The menu button: two lines, and a cross while the menu is open. */
 .lines .x,.menu[open] .lines .eq,button:has(~ :popover-open) .lines .eq{display:none}

@@ -463,3 +463,133 @@ main{grid-column:2;border-inline:1px solid var(--line);min-width:0}
 @media (min-width:561px){.gobar :is(.count,.chip){order:1}.gobar .err{margin-left:8px}}
 @media (min-width:341px) and (max-width:374px){pre.sql{font-size:11.5px}.agent .code pre{font-size:10.8px}.tabwrap [role=tablist]{padding-left:8px}}
 @media (min-width:375px) and (max-width:560px){.tabwrap [role=tablist]{padding-left:5px}.tabs:not(.tabwrap .tabs) [role=tab]{padding-inline:11px}.tabs:not(.tabwrap .tabs) [role=tab]:first-child{padding-left:16px}}
+
+/* The formula under the table: on phones, after the first tap, when the one above is out of sight. */
+.fnow{display:none}
+.btn[hidden]{display:none}
+/* Tablets and phones: everything a thumb must hit is 44px high, and nothing that is read is under 12px. */
+@media (max-width:900px){
+  .top .cols span{font-size:12px}
+  .top .brand{padding-block:8px}
+  .top .nav .btn.sm,main .btn,main .btn.sm{height:44px}
+  .top .menu summary,.top .iconbtn{width:44px;height:44px}
+  main .run{height:46px;padding-right:0}main .copy,.run .copy{height:44px;font-size:13px}
+  .codebar{min-height:48px;padding-block:1px;padding-right:4px}main .codebar .copy{background:none;border-color:transparent}
+  .note,.over,.stagebar,.gobar,.meta{font-size:14px;line-height:21px}
+  .gobar{min-height:60px}.gobar button,.gobar input{height:44px}.gobar button{min-width:44px}
+  .sum th,.sum td{height:44px}.sum .edge th{height:28px}.sum td span,.sum th span,.sum button{height:44px;line-height:44px}
+  /* Links inside a sentence keep their line and get a taller place to tap. */
+  main p a{padding-block:11px}.kinds dd a{padding-block:4px}
+  .inst .txt>a:only-child{display:inline-flex;align-items:center;min-height:44px;padding:0}
+  .fnow{margin-bottom:10px;font:400 16px/24px var(--mono);letter-spacing:-.03em;overflow-wrap:anywhere}.fnow .p{color:var(--ink-3)}.fnow .a{color:var(--accent)}
+  .explain>div{scroll-margin-block:120px 16px}.fline{scroll-margin-top:110px}
+  .tabwrap [role=tablist]{padding-left:4px}.tabwrap .alts li{padding-inline:var(--inset)}.tabwrap .note,.tabwrap .codebar{padding-left:var(--inset)}.tabwrap .codebar{padding-right:8px}.tabwrap .code pre{padding-inline:var(--inset)}
+  .times .note code{display:inline-block}.tabs:not(.tabwrap .tabs) .alts li{padding-right:16px}
+  .data .win{width:100%;max-width:560px;margin-inline:auto}
+  .wall:not(.open) i{display:none}.btn.more{display:inline-flex;margin-top:24px}
+}
+@media (max-width:560px){
+  .sec{--gap:48px}.sec.big{--gap:56px}.sec.quiet{--gap:44px}
+  .duo.in,.field .duo.in{padding-bottom:28px}.foot,.field .foot{padding-block:14px 36px}
+  .hero .h1{margin-top:32px}.hero .lead{margin-top:16px}.hero .act{margin-block:20px 24px}
+  .funcs .h2{font-size:min(32px,8.4vw)}
+  .lead,.note{text-wrap:balance}.fline{overflow-wrap:anywhere}
+  /* A code line stays whole. A long one scrolls in its box, which fades at the right edge. */
+  main pre{white-space:pre!important;overflow-wrap:normal!important}
+  .alts code{white-space:nowrap;overflow-x:auto;scrollbar-width:none}
+  main pre{padding-right:0!important}main pre code{display:inline-block;padding-right:16px}
+  /* Columns are as wide as their text, so they grow with it, and only then does the box scroll. */
+  .sum,.mini{table-layout:auto}.sum td,.sum th,.mini td{white-space:nowrap}
+
+  /* The hero: the sheet, and the chart from further right on it. The chart covers the foot of the
+     sheet's window and no text. */
+  .stand .win{margin:0 auto;max-width:344px;padding:0;border:0;background:none!important;box-shadow:none!important}
+  .stand .win>picture,.stand .part{padding:4px;border:1px solid rgba(255,255,255,.24);border-radius:12px;background:#1b1d1f;box-shadow:0 12px 32px rgba(0,0,0,.6)}
+  .stand .win>picture{padding-bottom:16px}
+  .stand .part{position:relative;right:0;z-index:1;width:77%;margin:-14px 8px 0 auto}
+  .stand .win>picture img{border-radius:8px}.stand .part img{border-radius:10px}
+  :root[data-theme=light] .stand .win>picture{background:#e8ebeb;border-color:rgba(0,0,0,.16)}
+  .stand figcaption{gap:8px}.stand figcaption [data-phone]>span{display:none}.stand figcaption [data-phone]::before{content:attr(data-phone);white-space:nowrap}
+  .explain.tapped .fnow{display:block}
+  .pair>div+div .win img{border-radius:12px}
+  .facts dd{font-size:14px;line-height:20px}
+
+  /* Go to row: the label and the count on one line, the controls on the next. */
+  .gobar{gap:8px;padding-block:8px 12px}
+  .gobar label{flex:1 0 calc(100% - 190px)}.gobar .count{flex:none;margin:0}.gobar .chip{margin:0}
+  .gobar input{order:1;flex:1 1 80px;width:auto;min-width:0}.gobar button{order:1;padding:0 12px}.gobar .err{order:2}
+
+  .fline{margin-top:20px}.fgrid{margin-top:20px}.over{margin-bottom:14px}.explain{padding-top:24px}.explain .note{margin-top:14px}
+  .chart{margin-top:28px}.times .note{margin-top:20px}
+  .pair>div{padding-bottom:44px}.pair figure,.pair>div+div figure{margin-top:24px}
+  .data .say,.runs .say{padding-bottom:28px}.data .show,.runs .box{padding-block:28px 36px}
+  .kinds{margin-top:24px}.data .kinds div{display:block}.data .kinds dt{margin-bottom:2px}
+  .win .title>[data-phone]>span{display:none}.win .title>[data-phone]::before{content:attr(data-phone)}
+
+  .asks button{padding-block:16px}
+  .stage pre{padding-block:14px;letter-spacing:-.02em}.say2{padding-block:16px}
+  .hold .ask{font-size:34px;line-height:40px;padding-top:20px}
+  /* The new column is the point of this table, so all five columns fit. */
+  .mini{min-width:0;font-size:12px;letter-spacing:-.02em}.mini th,.mini td{height:40px;padding:0 5px;line-height:16px}
+  .mini tr>:first-child{width:24px;padding-right:5px}
+  .mini thead th:nth-child(3){width:72px}.mini thead th:nth-child(4){width:98px}.mini thead th:nth-child(5){width:60px}.mini thead th:nth-child(6){width:50px}
+  .pairbtn{width:100%;flex-wrap:wrap}.pairbtn .btn{flex:1 1 auto}.act .btn{flex:1 1 0}
+  .pairbtn .btn,.act .btn,main .btn.more{height:auto;min-height:44px;padding-block:8px;white-space:normal;line-height:20px;text-align:center}
+
+  /* Who may do what: the two places are named once, above the rows. */
+  .when thead{position:static;width:auto;height:auto;overflow:visible;clip-path:none}.when thead td{display:none}
+  .when thead tr{background:var(--raise);padding-block:10px}.when thead th,.when thead th:first-child{color:var(--ink-2);font-size:13px}
+  .when{margin-top:28px;border-top:0}.when td{position:relative}.when tbody td::before{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.when tr{padding-block:12px}
+  .today{padding-block:36px 20px}.steps li{padding-block:18px}.cmd{padding-block:24px 36px}
+  /* Six whole lines of names, then the button for the rest. */
+  .wall{margin-top:24px}.wall:not(.open){max-height:126px;overflow:hidden}
+  .inst .head{padding-block:56px 28px}.inst .say{padding-block:24px}
+  .alts .copy{width:44px}.tabwrap .alts code{letter-spacing:-.03em}
+}
+@media (max-width:560px){.sum .edge th:nth-child(n),.mini thead th:nth-child(n){width:auto}.sum td span,.sum th span,.sum button{padding-inline:5px}}
+@media (min-width:390px) and (max-width:560px){.sum{font-size:13px;letter-spacing:-.02em}}
+@media (max-width:389px){.sum .edge>.edge,.sum tbody .edge{display:none}}
+@media (max-width:430px){.agent .code pre{letter-spacing:-.02em}}
+/* Small phones: the command and the table run from edge to edge, as the grid does. */
+@media (max-width:389px){
+  .cmd{padding-top:0;border-top:0}
+  .agent .code{margin-inline:calc(var(--inset)*-1);border-inline:0;border-radius:0}.agent .code pre{font-size:12px;padding-inline:var(--inset)}.agent .codebar{padding:1px 8px 1px var(--inset)}
+}
+@media (max-width:374px){
+  .stage pre.sql{font-size:12px;letter-spacing:-.03em}.tabwrap .code pre{letter-spacing:-.02em}
+  .mini tr>:first-child{display:none}
+  .tabs:not(.tabwrap .tabs) .alts li{padding-inline:12px}
+  .tabs [role=tablist]{flex-wrap:nowrap}.tabs [role=tab]{padding-inline:8px!important;flex:none}.tabs [role=tablist]{padding-left:12px!important}.tabs:not(.tabwrap .tabs) [role=tablist]{padding-left:6px!important}
+}
+@media (max-width:352px){
+  .fx .tablebox{margin-inline:calc(var(--inset)*-1)}.fx .tablebox::before{inset:0}.sum{min-width:0;border-inline:0}.tiny{display:none}
+  .mini{letter-spacing:-.035em}.mini th,.mini td{padding:0 3px}
+  .facts dt{font-size:18px;letter-spacing:-.03em}
+  .stand figcaption [data-phone]::before{content:attr(data-small)}
+  .tabwrap [role=tab]{padding-inline:7px!important}.tabwrap [role=tablist]{padding-left:13px!important}
+}
+/* The live grid ends on a column rule at every width, before it is scrolled. 100cqw is the visible width. */
+@media (max-width:1100px){
+  .grid .scroll{container-type:inline-size}
+  .grid table{min-width:0}.grid th,.grid td{padding:0 8px}
+  .grid table col:nth-child(1){width:76px!important}.grid table col:nth-child(2),.grid table col:nth-child(3){width:96px!important}.grid table col:nth-child(4){width:84px!important}
+  .grid table col:nth-child(5){width:88px!important}.grid table col:nth-child(6){width:80px!important}.grid table col:nth-child(7){width:64px!important}
+  .grid table col:nth-child(8){width:76px!important}.grid table col:nth-child(9){width:80px!important}.grid table col:nth-child(10){width:56px!important}
+  @container (min-width:740px) and (max-width:795px){.grid table col:nth-child(9){width:calc(100cqw - 660px)!important}}
+  @container (min-width:660px) and (max-width:739px){.grid table col:nth-child(8){width:calc(100cqw - 584px)!important}}
+  @container (min-width:520px) and (max-width:659px){.grid table col:nth-child(6){width:calc(100cqw - 440px)!important}}
+  @container (max-width:519px){.grid table col:nth-child(1){width:68px!important}.grid table col:nth-child(2){width:92px!important}.grid table col:nth-child(3){width:88px!important}}
+  @container (min-width:396px) and (max-width:519px){.grid table col:nth-child(4),.grid table col:nth-child(5){width:calc((100cqw - 248px)/2)!important}}
+  @container (min-width:313px) and (max-width:395px){.grid table col:nth-child(4){width:calc(100cqw - 248px)!important}}
+  @container (max-width:312px){.grid table col:nth-child(2),.grid table col:nth-child(3){width:calc((100cqw - 68px)/2)!important}}
+}
+@media (min-width:820px) and (max-width:900px),(min-width:966px) and (max-width:1100px){.swipe{display:none}}
+/* Wide money columns get the room they need before they run into the next one. */
+@media (min-width:561px) and (max-width:1100px){.mini{font-size:13px}.mini th,.mini td{padding:0 8px}.mini thead th:nth-child(3){width:20%}.mini thead th:nth-child(4){width:26%}.mini thead th:nth-child(6){width:14%}}
+@media (min-width:901px) and (max-width:1100px){.sum .edge th:nth-child(4){width:29%}}
+/* More to the right: a fade, which the script takes away at the end of the scroll. The second layer keeps the line under a code block whole. */
+@media (max-width:1100px){
+  .grid .scroll.cut{mask-image:linear-gradient(to left,transparent,#000 16px)}
+  main :is(pre,.alts code).cut{mask:linear-gradient(to left,transparent,#000 32px),linear-gradient(#000,#000) bottom/100% 1px no-repeat}
+  .cut:focus-visible{mask:none!important}
+}
