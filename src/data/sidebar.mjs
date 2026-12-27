@@ -46,6 +46,7 @@ export const sidebar = [
       { label: 'Clean up data', slug: 'docs/tools/clean-data' },
       { label: 'Tables on a sheet', slug: 'docs/tools/tables' },
       { label: 'Pivot tables', slug: 'docs/tools/pivot-tables' },
+      { label: 'Charts and sparklines', slug: 'docs/tools/charts' },
     ],
   },
   {

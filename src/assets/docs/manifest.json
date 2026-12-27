@@ -96,6 +96,134 @@
     "script": "scripts/docs-captures/big-tables.mjs"
   },
   {
+    "file": "charts/chart-dark.webp",
+    "page": "docs/tools/charts",
+    "shows": "A line chart with the bar of tools under it",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/charts.mjs"
+  },
+  {
+    "file": "charts/chart-light.webp",
+    "page": "docs/tools/charts",
+    "shows": "A line chart with the bar of tools under it",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/charts.mjs"
+  },
+  {
+    "file": "charts/combo-dark.webp",
+    "page": "docs/tools/charts",
+    "shows": "A combo chart: orders as bars, the average order as a line on the right axis",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/charts.mjs"
+  },
+  {
+    "file": "charts/combo-light.webp",
+    "page": "docs/tools/charts",
+    "shows": "A combo chart: orders as bars, the average order as a line on the right axis",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/charts.mjs"
+  },
+  {
+    "file": "charts/histogram-dark.webp",
+    "page": "docs/tools/charts",
+    "shows": "A histogram of the column minutes",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/charts.mjs"
+  },
+  {
+    "file": "charts/histogram-light.webp",
+    "page": "docs/tools/charts",
+    "shows": "A histogram of the column minutes",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/charts.mjs"
+  },
+  {
+    "file": "charts/panel-dark.webp",
+    "page": "docs/tools/charts",
+    "shows": "The Chart panel: the types, and the titles",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/charts.mjs"
+  },
+  {
+    "file": "charts/panel-light.webp",
+    "page": "docs/tools/charts",
+    "shows": "The Chart panel: the types, and the titles",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/charts.mjs"
+  },
+  {
+    "file": "charts/sparkline-dialog-dark.webp",
+    "page": "docs/tools/charts",
+    "shows": "The dialog for sparklines, with the numbers and the cells to draw in",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/charts.mjs"
+  },
+  {
+    "file": "charts/sparkline-dialog-light.webp",
+    "page": "docs/tools/charts",
+    "shows": "The dialog for sparklines, with the numbers and the cells to draw in",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/charts.mjs"
+  },
+  {
+    "file": "charts/sparklines-dark.webp",
+    "page": "docs/tools/charts",
+    "shows": "A small line in E2 to E5 for the three months of each row",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/charts.mjs"
+  },
+  {
+    "file": "charts/sparklines-light.webp",
+    "page": "docs/tools/charts",
+    "shows": "A small line in E2 to E5 for the three months of each row",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/charts.mjs"
+  },
+  {
+    "file": "charts/trendline-dark.webp",
+    "page": "docs/tools/charts",
+    "shows": "The line chart with a trendline and its equation",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/charts.mjs"
+  },
+  {
+    "file": "charts/trendline-light.webp",
+    "page": "docs/tools/charts",
+    "shows": "The line chart with a trendline and its equation",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/charts.mjs"
+  },
+  {
+    "file": "charts/waterfall-dark.webp",
+    "page": "docs/tools/charts",
+    "shows": "A waterfall chart from a start of 500 to a total of 390",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/charts.mjs"
+  },
+  {
+    "file": "charts/waterfall-light.webp",
+    "page": "docs/tools/charts",
+    "shows": "A waterfall chart from a start of 500 to a total of 390",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/charts.mjs"
+  },
+  {
     "file": "clean-data/duplicates-dark.webp",
     "page": "docs/tools/clean-data",
     "shows": "The Remove duplicates dialog: one row will go",

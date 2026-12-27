@@ -1,0 +1,126 @@
+---
+title: Charts and sparklines
+description: Draw a chart from cells or from a big Table, choose among 19 types, add trendlines and a right axis, save the look as a template, and put small charts in cells.
+---
+
+import Figure from '../../../../components/docs/Figure.astro';
+
+A chart shows the shape of your numbers. A sparkline does the same inside one cell. Both follow the cells they read.
+
+## Make a chart
+
+1. Select the cells, with the names in the first row and the first column. Here that is `A1:C7`.
+2. Choose **Insert → Chart**. Alephgrid picks a type that fits.
+3. Use the bar under the chart to change the type, edit, duplicate or delete it.
+
+<Figure name="charts/chart" alt="A line chart named Online and Shop by month, from January to June. Under it is a bar with the type Line and the buttons Edit and Duplicate, a bin and three dots.">A chart of two series, with its bar.</Figure>
+
+Drag the chart to move it, and drag a square on its edge to size it.
+
+**Edit** opens the Chart panel. It has the types, the titles, the data, the legend, the axes, labels, lines, gridlines,
+trendlines and error bars. A field that you leave empty is set by Alephgrid.
+
+<Figure name="charts/panel" alt="The Chart panel. It shows the types from Column to Gauge as buttons, with Line chosen, and the fields Title and Subtitle.">The types and the titles.</Figure>
+
+## Choose a type
+
+| You want to show | Type |
+|---|---|
+| Values side by side | **Column**, **Bar** |
+| Parts of a whole | **Stacked**, **Pie**, **Treemap**, **Sunburst** |
+| Change over time | **Line**, **Area** |
+| Two measures of different size | **Combo** |
+| How two or three numbers go together | **Scatter**, **Bubble** |
+| How values spread | **Histogram**, **Box and whisker** |
+| Steps from a start to an end | **Waterfall** |
+| How many are left at each stage | **Funnel** |
+| The few causes that matter most | **Pareto** |
+| Prices with high, low and close | **Stock** |
+| Several scores of one thing | **Radar** |
+| One number against a target | **Gauge** |
+
+### Combo and the right axis
+
+A combo chart draws some series as bars and others as lines. A series of a very different size goes to the right axis
+by itself. You can choose the axis of each series in the panel, under **Data**.
+
+<Figure name="charts/combo" alt="Orders as green bars on the left axis from 0 to 2,000, and the average order as a blue line on the right axis from 0 to 40.">Orders in thousands, and an average of about 34.</Figure>
+
+### Waterfall
+
+Each value is a step from the sum so far. A last category named *Total* that holds the sum is drawn as a total. In the
+panel you can mark others as totals.
+
+<Figure name="charts/waterfall" alt="A waterfall from Start +500 and Sales +320 down through Rent -180, Wages -210 and Refunds -40 to the total 390.">From 500 to 390.</Figure>
+
+### Histogram
+
+A histogram counts one column of numbers in buckets. You can set the number of buckets, at most 100, or their size.
+
+<Figure name="charts/histogram" alt="A histogram named Distribution of minutes. The bars rise to a peak in the middle and fall again.">24,000 deliveries by their minutes.</Figure>
+
+## Trendlines and error bars
+
+1. Press **Edit** and go to **Trendlines** in the panel.
+2. Press **Add a trendline** and choose the series and the kind: linear, exponential, logarithmic, polynomial, power or
+   moving average.
+3. Tick **Show the equation** or **Show R²** to write them in the legend. **Periods forward** draws the line further.
+
+<Figure name="charts/trendline" alt="The line chart with a dotted trendline for Online. The legend says Linear, Online, y = 12.57x + 107.">Online sales grow by about 12.6 a month.</Figure>
+
+**Add error bars** shows a fixed value, a percent, standard deviations, the standard error, or sizes from cells. Both
+are for charts that are not stacked.
+
+## Copy, download, move and reuse
+
+The three dots in the bar, or a right-click, have:
+
+- **Copy as image**, **Download as PNG** and **Download as SVG**.
+- **Move to a new sheet…**, where the chart fills the sheet, and **Move to another sheet…**.
+- **Save as template…** and **Apply template…**. A template keeps the type and the look. It is saved with the workbook.
+
+## Charts of a Table
+
+Select one column of numbers for a histogram or a box chart, two for a scatter chart, or three for a bubble chart. The
+server reads every row. Scatter and bubble charts of a larger Table draw a sample of about 1,000 rows, and the chart
+says so.
+
+**Limits.** Other charts read at most 1,000 rows and 20 series. A workbook keeps 50 templates. A chart takes 40
+trendlines. A logarithmic axis needs numbers above zero.
+
+## Sparklines
+
+Use sparklines to show the trend of each row of a list.
+
+1. Select the empty cells beside the numbers, here `E2:E5`.
+2. Choose **Insert → Sparklines…**. The numbers beside the cells are filled in already.
+3. Choose the type: **Line**, **Bars**, or **Wins and losses**. Press **Insert**.
+
+<Figure name="charts/sparkline-dialog" alt="The Insert sparklines dialog. The type is Line, the data range B2:D5 and the place of the result E2:E5.">Each row gets a sparkline of its own.</Figure>
+
+<Figure name="charts/sparklines" alt="A stock list with the months January to March. The column Trend has a small green line for each item, with a dot at its end.">The stock of four items over three months.</Figure>
+
+You can also write a formula and fill it down: `=SPARKLINE(B2:F2)` draws a line,
+`=SPARKLINE(B2:F2,{"charttype","column"})` draws columns, and `"winloss"` draws wins and losses.
+
+**Limits.** A sparkline reads at most 500 numbers. The numbers of a sparkline from the menu are on the same sheet. A
+sparkline of a formula is not drawn by other programs that open the XLSX file.
+
+## Keyboard shortcuts
+
+Press Tab to reach a chart after the cells.
+
+| Do this | Keys |
+|---|---|
+| Move or size the chart | Arrows; Shift and arrows |
+| Read the values one by one | Alt and arrows |
+| Edit | Enter |
+| Open its menu | Shift+F10 |
+| Duplicate; delete | Cmd+D or Ctrl+D; Delete |
+| Back to the cells | Escape |
+
+## Next
+
+- [Pivot tables](../pivot-tables/): add up the rows before you draw them.
+- [What-if tools](../what-if/#forecast-sheet): a chart that goes on into the future.
+- [Print and page setup](../print/): charts print with their sheet.
