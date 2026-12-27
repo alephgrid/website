@@ -1264,6 +1264,86 @@
     "script": "scripts/docs-captures/pivot-tables.mjs"
   },
   {
+    "file": "print/more-settings-dark.webp",
+    "page": "docs/tools/print",
+    "shows": "The lower settings of the Print window: rows and columns to repeat, header, footer and page order",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/print.mjs"
+  },
+  {
+    "file": "print/more-settings-light.webp",
+    "page": "docs/tools/print",
+    "shows": "The lower settings of the Print window: rows and columns to repeat, header, footer and page order",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/print.mjs"
+  },
+  {
+    "file": "print/page-breaks-dark.webp",
+    "page": "docs/tools/print",
+    "shows": "The page-break preview: a break set above row 12, and the numbers of the pages",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/print.mjs"
+  },
+  {
+    "file": "print/page-breaks-light.webp",
+    "page": "docs/tools/print",
+    "shows": "The page-break preview: a break set above row 12, and the numbers of the pages",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/print.mjs"
+  },
+  {
+    "file": "print/page-breaks-phone-dark.webp",
+    "page": "docs/tools/print",
+    "shows": "The page-break preview on a narrow screen",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/print.mjs"
+  },
+  {
+    "file": "print/page-breaks-phone-light.webp",
+    "page": "docs/tools/print",
+    "shows": "The page-break preview on a narrow screen",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/print.mjs"
+  },
+  {
+    "file": "print/preview-dark.webp",
+    "page": "docs/tools/print",
+    "shows": "The Print window with the pages of the sheet",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/print.mjs"
+  },
+  {
+    "file": "print/preview-light.webp",
+    "page": "docs/tools/print",
+    "shows": "The Print window with the pages of the sheet",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/print.mjs"
+  },
+  {
+    "file": "print/preview-phone-dark.webp",
+    "page": "docs/tools/print",
+    "shows": "The Print window on a narrow screen",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/print.mjs"
+  },
+  {
+    "file": "print/preview-phone-light.webp",
+    "page": "docs/tools/print",
+    "shows": "The Print window on a narrow screen",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/print.mjs"
+  },
+  {
     "file": "protect/locked-dark.webp",
     "page": "docs/tools/protect",
     "shows": "A locked cell says who can change it and why it is locked",
