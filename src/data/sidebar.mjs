@@ -45,6 +45,7 @@ export const sidebar = [
       { label: 'Sort, filter and find', slug: 'docs/tools/sort-filter-find' },
       { label: 'Clean up data', slug: 'docs/tools/clean-data' },
       { label: 'Tables on a sheet', slug: 'docs/tools/tables' },
+      { label: 'Pivot tables', slug: 'docs/tools/pivot-tables' },
     ],
   },
   {

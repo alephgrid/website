@@ -1,0 +1,83 @@
+---
+title: Pivot tables
+description: Add up a Table or a range by its columns, choose rows, columns, values and filters, see the rows behind a number, and keep the result up to date.
+---
+
+import Figure from '../../../../components/docs/Figure.astro';
+
+A pivot table answers questions such as "how much did each region sell in each year?". You choose the columns, and
+it adds up the rows. The source stays as it is.
+
+## Make a pivot table
+
+The example reads a Table of 24,000 made-up orders with the columns `region`, `item`, `year`, `qty` and `amount`.
+
+1. Select a cell of the Table. For ordinary cells, select the range, with column names in its first row.
+2. Choose **Insert → Pivot table…**.
+3. Choose a new sheet, or a sheet that is there and a cell on it. Press **Insert**.
+
+<Figure name="pivot-tables/insert" alt="The Insert pivot table dialog. Data range is Table orders, and Place pivot table in is A new sheet.">The source, and the place of the result.</Figure>
+
+4. In the panel, tick `region` and `amount`. Words go to **Rows**, and numbers to **Values**.
+5. Press the name `year` and choose **Add to Columns**. Or drag it to the box **Columns**.
+
+<Figure name="pivot-tables/panel" alt="The Pivot table fields panel. Six fields are listed. Region is under Rows, year under Columns and Sum of amount under Values. Below are the boxes for subtotals and grand totals.">Which field goes where.</Figure>
+
+<Figure name="pivot-tables/result" alt="The pivot table. The rows are East, North, South and West, the columns 2025, 2026 and Grand total. The grand total of all orders is 3,234,000.">The amount of each region in each year.</Figure>
+
+If you close the panel, right-click a cell of the pivot table and choose **Pivot table fields…**.
+
+## Change what it shows
+
+Press a field in one of the four boxes for its settings.
+
+<Figure name="pivot-tables/value-menu" alt="The menu of the field amount under Values: Summarize by Sum, Show values as No calculation, Name and number format, moves, and Remove.">The settings of a value.</Figure>
+
+| Box | What you can set |
+|---|---|
+| **Rows** and **Columns** | Which items to show, and the order: by name, or by a value from the largest or the smallest |
+| **Values** | **Summarize by** sum, average, count, min, max or distinct count. **Show values as** a percent of the grand total, the row or the column. A name and a number format |
+| **Filters** | The items whose rows count |
+
+The boxes under **Totals** turn subtotals and grand totals on and off. Every change is one step to undo.
+
+## See the rows behind a number
+
+Double-click a value, or right-click it and choose **Show the rows behind this number**. For a Table, its sheet opens
+with a filter for those rows. **Back to pivot table** in the message returns and takes the filter off.
+
+## Keep it up to date
+
+A pivot table follows its source. When the source has more than 1,000,000 rows, it waits until you press **Refresh** in
+the panel, and says when it is out of date.
+
+A [slicer](../tables/#slicers) of the Table filters its pivot tables too. To count every row in one of them, clear
+**Use slicers of the source table** in its panel. Other filters of the Table do not change the pivot table.
+
+## Use its values in a formula
+
+```
+=GETPIVOTDATA("amount",Pivot!A1,"region","North","year",2026)
+```
+
+`Pivot!A1` is any cell of the pivot table. The formula gives `#REF!` when the pivot table does not show that value.
+
+## Limits
+
+- Its cells are read-only. If you type in one, a card says why and opens the fields.
+- It never writes over filled cells. If there is no room, nothing is written and the message names the cell.
+- A pivot table holds at most 100,000 cells and 1,000 columns. A sheet holds 20 pivot tables.
+- It takes 6 fields in **Rows**, 4 in **Columns**, 8 in **Values** and 8 in **Filters**.
+- A range that it reads has at most 1,000,000 cells. For more, use a Table.
+- An Excel file gets its values, not its fields.
+- An AI agent can see a pivot table, but cannot make or change one.
+
+:::caution[Known issue]
+In a narrow column a heading can lose its first letter ([#155](https://github.com/alephgrid/alephgrid/issues/155)). Make the column wider.
+:::
+
+## Next
+
+- [Charts and sparklines](../charts/): draw the result.
+- [Subtotals and groups](../subtotals-groups/): totals inside your own rows.
+- [Analyze without SQL](../../analyze/): other ways to add up a big Table.

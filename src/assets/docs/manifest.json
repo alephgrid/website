@@ -800,6 +800,70 @@
     "script": "scripts/docs-captures/importing-data.mjs"
   },
   {
+    "file": "pivot-tables/insert-dark.webp",
+    "page": "docs/tools/pivot-tables",
+    "shows": "The dialog that makes a pivot table of the Table orders",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/pivot-tables.mjs"
+  },
+  {
+    "file": "pivot-tables/insert-light.webp",
+    "page": "docs/tools/pivot-tables",
+    "shows": "The dialog that makes a pivot table of the Table orders",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/pivot-tables.mjs"
+  },
+  {
+    "file": "pivot-tables/panel-dark.webp",
+    "page": "docs/tools/pivot-tables",
+    "shows": "The Pivot table fields panel with region in Rows, year in Columns and amount in Values",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/pivot-tables.mjs"
+  },
+  {
+    "file": "pivot-tables/panel-light.webp",
+    "page": "docs/tools/pivot-tables",
+    "shows": "The Pivot table fields panel with region in Rows, year in Columns and amount in Values",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/pivot-tables.mjs"
+  },
+  {
+    "file": "pivot-tables/result-dark.webp",
+    "page": "docs/tools/pivot-tables",
+    "shows": "The pivot table: the amount for each region and year, with grand totals",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/pivot-tables.mjs"
+  },
+  {
+    "file": "pivot-tables/result-light.webp",
+    "page": "docs/tools/pivot-tables",
+    "shows": "The pivot table: the amount for each region and year, with grand totals",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/pivot-tables.mjs"
+  },
+  {
+    "file": "pivot-tables/value-menu-dark.webp",
+    "page": "docs/tools/pivot-tables",
+    "shows": "The settings of the field amount under Values",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/pivot-tables.mjs"
+  },
+  {
+    "file": "pivot-tables/value-menu-light.webp",
+    "page": "docs/tools/pivot-tables",
+    "shows": "The settings of the field amount under Values",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/pivot-tables.mjs"
+  },
+  {
     "file": "sort-filter-find/advanced-dark.webp",
     "page": "docs/tools/sort-filter-find",
     "shows": "The Advanced filter dialog with a range and its conditions",
