@@ -168,7 +168,7 @@ These can come from any database. Each source's page lists its own.
 | "Without encryption, your password and data could be read on the way. Turn encryption on." | Set **Encryption** to **On** |
 | "This database does not offer encryption. Turn it on at the database, or connect without encryption if the database is on your own network." | Turn on TLS at the database |
 | "The database's certificate was not accepted. If it uses a certificate of its own, the connection needs that certificate. The host must be the name in it." | Paste the certificate into **Server certificate**, and use the host name that the certificate names |
-| "The columns of orders changed since it was linked; link it again to bring the new shape in" | Add the table again from **Get data**, then delete the old one |
+| "The columns of shop.orders changed since it was linked; link it again to bring the new shape in" | Add the table again from **Get data**, then delete the old one |
 
 ## Next
 
