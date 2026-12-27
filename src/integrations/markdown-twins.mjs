@@ -7,9 +7,13 @@
 import { readdir, readFile, writeFile } from 'node:fs/promises';
 import { pages } from '../data/pages.mjs';
 import { markdownPath } from '../lib/markdown-path.mjs';
+import { root as functionsRoot } from '../lib/function-catalog.mjs';
 import { htmlToMarkdown } from '../lib/markdown.ts';
 
 const MAX_RULES = 100; // Cloudflare's limit for one file
+// Folders with too many twins for a rule each. One rule with a splat covers all pages below the folder. It also
+// matches an address that does not exist, so the other pages keep their own rules.
+const FOLDERS = [`${functionsRoot}/`];
 
 /**
  * @param {{ site: string, base: string }} options
@@ -28,17 +32,18 @@ export default function markdownTwins({ site, base }) {
         }
 
         const files = (await readdir(dir, { recursive: true })).filter((file) => file.endsWith('.md')).sort();
-        if (files.length > MAX_RULES) throw new Error(`_headers: ${files.length} rules, but Cloudflare reads only ${MAX_RULES}`);
-        const rules = files.map((file) => {
-          const page = file === 'index.md' ? home : `${home}${file.slice(0, -3)}/`;
-          return [
-            `${home}${file}`,
-            '  Content-Type: text/markdown; charset=utf-8',
-            `  Link: <${new URL(page, site)}>; rel="canonical"`,
-          ].join('\n');
-        });
+        const rule = (/** @type {string} */ file, page = `${file.slice(0, -3)}/`) => [
+          `${home}${file}`,
+          '  Content-Type: text/markdown; charset=utf-8',
+          `  Link: <${new URL(home + page, site)}>; rel="canonical"`,
+        ].join('\n');
+        const rules = [
+          ...files.filter((file) => !FOLDERS.some((folder) => file.startsWith(folder))).map((file) => rule(file, file === 'index.md' ? '' : undefined)),
+          ...FOLDERS.map((folder) => rule(`${folder}*.md`, `${folder}:splat/`)),
+        ];
+        if (rules.length > MAX_RULES) throw new Error(`_headers: ${rules.length} rules, but Cloudflare reads only ${MAX_RULES}`);
         await writeFile(new URL('_headers', dir), `${rules.join('\n\n')}\n`);
-        logger.info(`${files.length} Markdown twins, and _headers for them`);
+        logger.info(`${files.length} Markdown twins, and _headers with ${rules.length} rules for them`);
       },
     },
   };

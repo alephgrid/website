@@ -1,4 +1,6 @@
 // The docs, in reading order. The sidebar of the docs and the page lists of llms.txt both come from here.
+import { functionReference } from '../lib/function-catalog.mjs';
+
 export const sidebar = [
   {
     label: 'Getting started',
@@ -40,6 +42,7 @@ export const sidebar = [
       { label: 'Keyboard shortcuts', slug: 'docs/reference/keyboard' },
       { label: 'File compatibility', slug: 'docs/reference/files' },
       { label: 'Versioning policy', slug: 'docs/reference/versioning' },
+      functionReference,
     ],
   },
 ];

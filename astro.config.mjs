@@ -5,6 +5,7 @@ import starlightBlog from 'starlight-blog';
 import starlightLlmsTxt from 'starlight-llms-txt';
 import { sidebar } from './src/data/sidebar.mjs';
 import { llmsDescription, llmsDetails } from './src/lib/llms.mjs';
+import { categories, root as functionsRoot, functions, isReviewed, slugOf } from './src/lib/function-catalog.mjs';
 import markdownTwins from './src/integrations/markdown-twins.mjs';
 import plainLlmsHeader from './src/integrations/plain-llms-header.mjs';
 
@@ -102,6 +103,10 @@ export default defineConfig({
           // Both come from releases.json, the pages and the sidebar, so they cannot go stale.
           description: llmsDescription,
           details: llmsDetails({ site, base }),
+          // The function reference goes last in llms-full.txt. llms-small.txt has its index and the page of
+          // each category, without the pages of single functions.
+          demote: [functionsRoot, ...categories.map(({ slug }) => `${functionsRoot}/${slug}`), `${functionsRoot}/*`],
+          exclude: functions.filter(isReviewed).map(({ name }) => `${functionsRoot}/${slugOf(name)}`),
           customSelectors: { all: ['.only-light'] }, // one picture of each pair is enough
           optionalLinks: [
             {

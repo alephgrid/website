@@ -236,6 +236,18 @@ h1#_top { margin: 0; font-weight: 500; letter-spacing: -.038em; line-height: 1.0
   .sl-markdown-content table.c3.stack :is(th, td):nth-child(2) { width: 30%; }
   .sl-markdown-content table.c3.named :is(th, td):first-child { width: 31%; }
   .sl-markdown-content table.c3.named :is(th, td):nth-child(2) { width: 33%; }
+  .sl-markdown-content .formulas table.c3 :is(th, td):first-child { width: 48%; }
+  .sl-markdown-content .formulas table.c3 :is(th, td):nth-child(2) { width: 19%; }
+  .sl-markdown-content .functions table.c3 :is(th, td):first-child { width: 32%; }
+  .sl-markdown-content .functions table.c3 :is(th, td):nth-child(2) { width: 50%; }
+}
+/* the sample cells of a function page: one narrow column a letter, on phones too */
+.sl-markdown-content .cells table { table-layout: fixed; }
+.sl-markdown-content .cells :is(th, td):first-child { width: 3.5rem; color: var(--ink-3); }
+@media (max-width: 40rem) {
+  .sl-markdown-content .cells table:not(:where(.not-content *)) { font-size: .8125rem; }
+  .sl-markdown-content .cells :is(th, td):not(:where(.not-content *)) { padding-inline: .5rem !important; }
+  .sl-markdown-content .cells :is(th, td):first-child { width: 2.75rem; }
 }
 .sl-markdown-content table.ticks { table-layout: fixed; }
 .sl-markdown-content table.ticks :is(th, td):not(:first-child) { width: 5.25rem; text-align: center; }

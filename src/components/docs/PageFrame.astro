@@ -24,6 +24,7 @@ import SiteFooter from '../SiteFooter.astro';
       const heads = [...t.querySelectorAll('thead th')], rows = [...t.querySelectorAll('tbody tr')];
       const cells = rows.map((r) => [...r.children]), size = (c) => c.textContent.trim().length;
       t.classList.add('c' + heads.length);
+      if (t.closest('.cells')) return; // a piece of a sheet: narrow cells, and only a table shows it
       if (heads.length > 2 && cells.every((r) => r.slice(1).every((c) => size(c) < 2))) { t.classList.add('ticks'); return; }
       if (heads.length < 3 && cells.every((r) => r.every((c) => size(c) < 48))) return;
       t.classList.add('stack');
@@ -38,6 +39,9 @@ import SiteFooter from '../SiteFooter.astro';
         if (heads.length > 2) c.dataset.label = heads[i].textContent;
       }));
     });
+    // The page being read is in sight in a sidebar with open groups.
+    const here = document.querySelector('.sidebar-content [aria-current="page"]'), pane = here?.closest('.sidebar-pane');
+    if (here && here.getBoundingClientRect().bottom > innerHeight) pane.scrollTop += here.getBoundingClientRect().top - innerHeight / 2;
   })();
 </script>
 <script>

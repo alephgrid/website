@@ -123,6 +123,8 @@ function prose(text) {
 }
 
 const table = (heads, rows) => [`| ${heads.join(' | ')} |`, `|${heads.map(() => '---').join('|')}|`, ...rows.map((row) => `| ${row.join(' | ')} |`)].join('\n');
+/** A table with a class for its widths, in custom.css. The blank lines keep the inside Markdown. */
+const wide = (kind, ...parts) => `<div class="${kind}">\n\n${table(...parts)}\n\n</div>`;
 const files = new Map();
 function page(slug, title, description, blocks) {
   files.set(`${slug}.md`, [
@@ -159,7 +161,7 @@ function sampleCells(formulas) {
   const notes = [has("'2") && "The apostrophe in `'2` makes it text, not a number.", has('=NA()') && '`=NA()` gives the error `#N/A`.', has('=""') && '`=""` gives empty text.'];
   return [
     'The formulas below read these cells:',
-    table(['Row', ...letters], rows),
+    wide('cells', ['Row', ...letters], rows),
     notes.filter(Boolean).join(' '),
   ];
 }
@@ -200,7 +202,7 @@ function functionPage(f) {
     '## Examples',
     sampleCells(examples.map((e) => e.formula)),
     spaced.map((e) => [`${capital(plain(e.mode))}, with the result ${result(e.expected)}:`, `\`\`\`text\n${e.formula}\n\`\`\``]).flat(),
-    table(['Formula', 'Result', 'Shows'], rows.map((e) => [code(e.formula), result(e.expected), capital(plain(e.mode))])),
+    wide('formulas', ['Formula', 'Result', 'Shows'], rows.map((e) => [code(e.formula), result(e.expected), capital(plain(e.mode))])),
     several && 'Where the result fills several cells, a comma separates columns and a semicolon separates rows.',
     '## In table formulas',
     inTables(f)
@@ -215,7 +217,7 @@ function functionPage(f) {
     gaps.length > 0 && [
       '## Known differences',
       `${gaps.length === 1 ? 'This formula does' : 'These formulas do'} not give the result that Excel documents:`,
-      table(['Formula', 'Result in Excel', 'Shows'], gaps.map((c) => [code(c.formula), result(c.expected), capital(plain(c.mode))])),
+      wide('formulas', ['Formula', 'Result in Excel', 'Shows'], gaps.map((c) => [code(c.formula), result(c.expected), capital(plain(c.mode))])),
       gaps.some((c) => /\bF\d/.test(c.formula)) && gaps.filter((c) => /\bF\d/.test(c.formula)).map((c) => {
         const cell = c.formula.match(/\bF\d/)[0], value = fixture.get(cell);
         return `Cell ${cell} ${value === undefined ? 'is empty' : `holds ${value}`}.`;
@@ -249,7 +251,7 @@ function categoryPage(c) {
     c.reviewed.length > 0 && [
       '## Reviewed',
       'Each of these has a page with its arguments, examples and limits.',
-      table(['Function', 'What it does', 'Syntax', 'Table formulas'], c.reviewed.map((f) => [link(f), sentence(prose(f.summary)), code(f.signature), inTables(f) ? 'Yes' : 'No'])),
+      wide('functions', ['Function', 'What it does', 'Table formulas'], c.reviewed.map((f) => [link(f), `${sentence(prose(f.summary))}<br>${code(f.signature)}`, inTables(f) ? 'Yes' : 'No'])),
     ],
     rest.length > 0 && [
       '## Calculated, not yet reviewed',

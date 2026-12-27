@@ -4,6 +4,7 @@ import { parseFrontmatter } from '@astrojs/markdown-remark';
 import releases from '../data/releases.json' with { type: 'json' };
 import { pages } from '../data/pages.mjs';
 import { sidebar } from '../data/sidebar.mjs';
+import { root as functionsRoot } from './function-catalog.mjs';
 import { markdownPath } from './markdown-path.mjs';
 
 const v = releases.current.version;
@@ -14,7 +15,7 @@ const entries = new Map(
   readdirSync(content, { recursive: true, encoding: 'utf8' })
     .filter((file) => /\.mdx?$/.test(file))
     .map((file) => /** @type {const} */ ([
-      file.replace(/\.mdx?$/, ''),
+      file.replace(/(\/index)?\.mdx?$/, ''),
       parseFrontmatter(readFileSync(new URL(file, content), 'utf8')).frontmatter,
     ]))
     .filter(([, data]) => !data.draft),
@@ -29,14 +30,24 @@ export function llmsDetails({ site, base }) {
     `- [${title}](${new URL(markdownPath(home + path.slice(1), home), site)}): ${description}`;
 
   const listed = new Set();
-  const docs = sidebar.map(({ label, items }) => {
-    const lines = items.map(({ slug }) => {
-      const data = entries.get(slug);
-      if (!data) throw new Error(`llms.txt: the sidebar names ${slug}, which does not exist`);
-      listed.add(slug);
-      return line(`/${slug}/`, data.title, data.description);
-    });
-    return `## ${label}\n\n${lines.join('\n')}`;
+  const entry = (/** @type {{ slug: string }} */ { slug }) => {
+    const data = entries.get(slug);
+    if (!data) throw new Error(`llms.txt: the sidebar names ${slug}, which does not exist`);
+    listed.add(slug);
+    return line(`/${slug}/`, data.title, data.description);
+  };
+  // The function reference is a section of its own: its index and the page of each category. The page of a
+  // category links its functions, and one line here gives the pattern of their addresses.
+  const docs = sidebar.flatMap(({ label, items }) => {
+    const groups = items.filter((item) => 'items' in item);
+    return [
+      `## ${label}\n\n${items.filter((item) => 'slug' in item).map(entry).join('\n')}`,
+      ...groups.map((group) => {
+        const lines = group.items.map((item) => ('items' in item ? item.items.map(entry)[0] : entry(item)));
+        const address = new URL(markdownPath(`${home}${functionsRoot}/xlookup/`, home), site);
+        return `## ${group.label}\n\nEach reviewed function has a page too, such as ${address}. The page of its category links it.\n\n${lines.join('\n')}`;
+      }),
+    ];
   });
 
   const posts = [...entries]
