@@ -1,0 +1,138 @@
+---
+title: Sort, filter and find
+description: Sort by several columns or by your own list, filter by value, color or written conditions, find and replace with patterns, and select special cells.
+---
+
+import Figure from '../../../../components/docs/Figure.astro';
+
+These tools bring the rows you need to the top, hide the ones you do not, and find cells by what they hold.
+
+## Sort
+
+For a quick sort, select one cell of the column and press the **Sort** button in the toolbar. Its first two items
+sort the rows around the cell by that column, up or down.
+
+To sort by more than one column:
+
+1. Select a cell of the data and choose **Data → Sort…**.
+2. Keep **First row has column names** ticked if the first row holds names. That row stays in place.
+3. Choose the column, what to sort by (**Values**, **Cell color** or **Text color**) and the order.
+4. Press **Add level** for the next column. The arrows move a level up or down.
+5. Press **Sort**.
+
+<Figure name="sort-filter-find/sort" alt="The Sort dialog with two levels. Level 1 sorts Priority by High, Medium, Low. Level 2 sorts Amount from the largest to the smallest.">First by priority, then by amount.</Figure>
+
+### Sort by your own list
+
+By letter, *High* comes before *Low* and *Low* before *Medium*. To sort by meaning, choose **New list…** as the order.
+Write the values in their order, one on each line, and press **Save**. The list stays with the workbook. **Days of the
+week** and **Months** are there already.
+
+<Figure name="sort-filter-find/list" alt="The New list dialog with High, Medium and Low on three lines.">A list of three priorities.</Figure>
+
+<Figure name="sort-filter-find/sorted" alt="Six orders. The two with priority High come first, then two with Medium and two with Low. In each priority the larger amount is first.">The result.</Figure>
+
+**Limits.** A sort has at most 64 levels. **Case sensitive** puts `a` before `A`. A Table sorts by the values of its
+columns, and everyone sees the same order.
+
+:::caution[Known issues]
+- Sorting with only a filled column of formulas selected does nothing ([#154](https://github.com/alephgrid/alephgrid/issues/154)). Select one cell instead.
+- While a sort or insert is still running, the fill handle and column widths do not move ([#140](https://github.com/alephgrid/alephgrid/issues/140)).
+:::
+
+## Filter by value or color
+
+1. Select a cell of the column and choose **Data → Filter…**, or press Cmd+Shift+L or Ctrl+Shift+L.
+2. Clear the values you do not want to see. The number beside each value is its count of rows.
+3. Press **Apply**. A message says how many rows are hidden.
+
+If cells have a color, the filter also lists **Cell color** or **Text color**. Choose a color, then **Show only these
+rows**, or sort its rows first or last.
+
+<Figure name="sort-filter-find/color" alt="The filter of the column Region with its values and two cell colors. The menu of Light yellow has Show only these rows, Sort: these rows first and Sort: these rows last.">The menu of a color in a filter.</Figure>
+
+In ordinary cells these are the colors that people gave. In a Table they are the colors of its
+[conditional formatting](../conditional-formatting/). **Data → Clear filter** shows all rows again.
+
+:::caution[Known issues]
+- In a short window the **Apply** button can be out of reach. Type in the search box to bring it back ([#164](https://github.com/alephgrid/alephgrid/issues/164)).
+- A condition on a Table's date column does not understand `4/1/27` ([#163](https://github.com/alephgrid/alephgrid/issues/163)). Write `2027-01-04`.
+:::
+
+## Filter by written conditions
+
+Use the advanced filter for questions such as "orders of the North above 100, or any order of the East".
+
+1. In empty cells, write the column names and the conditions under them:
+
+   | Region | Amount |
+   |---|---|
+   | North | >100 |
+   | East | |
+
+   Conditions in one row must all be true. Another row is another way to pass.
+2. Select the data and choose **Data → Advanced filter…**.
+3. Under **Conditions**, name the cells with the conditions, here `A10:B12`.
+4. Choose to hide the other rows, or to copy the rows that pass to another place.
+5. Press **Filter**.
+
+<Figure name="sort-filter-find/advanced" alt="The Advanced filter dialog with the range A1:D7, the conditions A10:B12, two choices for the result, and Unique rows only.">The range, its conditions and what to do with the result.</Figure>
+
+<Figure name="sort-filter-find/advanced-result" alt="Four orders show: North 320, East 410, North 140 and East 60. The other rows are hidden, and the conditions stand under the data.">The rows that pass.</Figure>
+
+A condition can be a text, `>100`, `<>0`, or a formula for the first row. **Unique rows only** leaves repeated rows out.
+**Clear filter** ends it.
+
+**Limits.** A filter in place hides whole rows, so it does not run on a sheet that has a Table. It does not run
+again by itself when cells change.
+
+## Find and replace
+
+Press Cmd+F or Ctrl+F to find, or Cmd+Shift+H or Ctrl+H to find and replace. If you select several cells first,
+**Search in** keeps to them.
+
+<Figure name="sort-filter-find/find" alt="The find bar. It looks for mug in the selection B2:B7 and has Cup as the replacement, with the buttons Replace, Preview and Replace all.">Replace *mug* only in the selected cells.</Figure>
+
+- **Preview** shows the changes before **Replace all** makes them.
+- The buttons in the bar turn on **Match case**, **Whole cell**, **In formulas** and **All sheets**.
+- **Wildcards** is on: `*` is any text, `?` is one character, and `~*` is a star.
+- **Regular expression** reads the text as a pattern. In the replacement, `$1` is its first group.
+
+On a Table the bar searches plain text.
+
+:::caution[Known issues]
+- Replacing part of a formatted number, such as `$1,234.50`, can match and change nothing ([#150](https://github.com/alephgrid/alephgrid/issues/150)).
+- The count of matches may not follow a change in another window ([#156](https://github.com/alephgrid/alephgrid/issues/156)).
+:::
+
+## Go to special
+
+Use this to find cells by what they are, for example every blank in a list, and fill them all at once.
+
+1. Select the cells to look in and choose **Edit → Go to special…**.
+2. Choose what to find and press **Find cells**. The cells get an outline.
+3. **Next** and **Previous** go from one block to the next.
+4. To fill them, write a value under **Write in all of them** and press **Write**. **Clear them** empties them.
+
+<Figure name="sort-filter-find/special" alt="The Go to special panel. Blank cells is chosen, three cells were found, and n/a is written in the field Write in all of them.">Three blanks, about to become `n/a`.</Figure>
+
+You can find blank cells, formulas, typed values, errors, cells with rules, cells with notes, visible cells only,
+the block around the active cell, or the cells that one formula fills.
+
+**Limits.** You can write in or clear blanks, formulas, typed values and errors. The grid selects one block at a
+time, so a format goes only to the current block.
+
+## Keyboard shortcuts
+
+| Do this | Keys |
+|---|---|
+| Filter on or off | Cmd+Shift+L or Ctrl+Shift+L |
+| Find | Cmd+F or Ctrl+F |
+| Find and replace | Cmd+Shift+H or Ctrl+H |
+| Go to a cell or name | Cmd+G or Ctrl+G |
+
+## Next
+
+- [Clean up data](../clean-data/): remove repeats and split text.
+- [Tables on a sheet](../tables/): filter with a click, with a slicer.
+- [Big tables](../../big-tables/): sort and filter millions of rows.

@@ -752,6 +752,134 @@
     "script": "scripts/docs-captures/importing-data.mjs"
   },
   {
+    "file": "sort-filter-find/advanced-dark.webp",
+    "page": "docs/tools/sort-filter-find",
+    "shows": "The Advanced filter dialog with a range and its conditions",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/sort-filter-find.mjs"
+  },
+  {
+    "file": "sort-filter-find/advanced-light.webp",
+    "page": "docs/tools/sort-filter-find",
+    "shows": "The Advanced filter dialog with a range and its conditions",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/sort-filter-find.mjs"
+  },
+  {
+    "file": "sort-filter-find/advanced-result-dark.webp",
+    "page": "docs/tools/sort-filter-find",
+    "shows": "Orders of the North above 100 and of the East, with the conditions under them",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/sort-filter-find.mjs"
+  },
+  {
+    "file": "sort-filter-find/advanced-result-light.webp",
+    "page": "docs/tools/sort-filter-find",
+    "shows": "Orders of the North above 100 and of the East, with the conditions under them",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/sort-filter-find.mjs"
+  },
+  {
+    "file": "sort-filter-find/color-dark.webp",
+    "page": "docs/tools/sort-filter-find",
+    "shows": "The filter of the column Region, with the menu of a color open",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/sort-filter-find.mjs"
+  },
+  {
+    "file": "sort-filter-find/color-light.webp",
+    "page": "docs/tools/sort-filter-find",
+    "shows": "The filter of the column Region, with the menu of a color open",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/sort-filter-find.mjs"
+  },
+  {
+    "file": "sort-filter-find/find-dark.webp",
+    "page": "docs/tools/sort-filter-find",
+    "shows": "The find bar with its replace row, in the selected cells",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/sort-filter-find.mjs"
+  },
+  {
+    "file": "sort-filter-find/find-light.webp",
+    "page": "docs/tools/sort-filter-find",
+    "shows": "The find bar with its replace row, in the selected cells",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/sort-filter-find.mjs"
+  },
+  {
+    "file": "sort-filter-find/list-dark.webp",
+    "page": "docs/tools/sort-filter-find",
+    "shows": "The New list dialog with High, Medium and Low",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/sort-filter-find.mjs"
+  },
+  {
+    "file": "sort-filter-find/list-light.webp",
+    "page": "docs/tools/sort-filter-find",
+    "shows": "The New list dialog with High, Medium and Low",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/sort-filter-find.mjs"
+  },
+  {
+    "file": "sort-filter-find/sort-dark.webp",
+    "page": "docs/tools/sort-filter-find",
+    "shows": "The Sort dialog with two levels: Priority by a list, then Amount",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/sort-filter-find.mjs"
+  },
+  {
+    "file": "sort-filter-find/sort-light.webp",
+    "page": "docs/tools/sort-filter-find",
+    "shows": "The Sort dialog with two levels: Priority by a list, then Amount",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/sort-filter-find.mjs"
+  },
+  {
+    "file": "sort-filter-find/sorted-dark.webp",
+    "page": "docs/tools/sort-filter-find",
+    "shows": "The rows sorted by priority, then by amount",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/sort-filter-find.mjs"
+  },
+  {
+    "file": "sort-filter-find/sorted-light.webp",
+    "page": "docs/tools/sort-filter-find",
+    "shows": "The rows sorted by priority, then by amount",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/sort-filter-find.mjs"
+  },
+  {
+    "file": "sort-filter-find/special-dark.webp",
+    "page": "docs/tools/sort-filter-find",
+    "shows": "Go to special found three blank cells",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/sort-filter-find.mjs"
+  },
+  {
+    "file": "sort-filter-find/special-light.webp",
+    "page": "docs/tools/sort-filter-find",
+    "shows": "Go to special found three blank cells",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/sort-filter-find.mjs"
+  },
+  {
     "file": "spreadsheets/format-cells-dark.webp",
     "page": "docs/spreadsheets",
     "shows": "The Format cells window on its Number tab, for C4:C9",

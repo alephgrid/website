@@ -42,6 +42,7 @@ export const sidebar = [
       { label: 'Enter and check data', slug: 'docs/tools/enter-data' },
       { label: 'Format cells', slug: 'docs/tools/format-cells' },
       { label: 'Conditional formatting', slug: 'docs/tools/conditional-formatting' },
+      { label: 'Sort, filter and find', slug: 'docs/tools/sort-filter-find' },
     ],
   },
   {
