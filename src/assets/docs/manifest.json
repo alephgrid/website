@@ -224,6 +224,134 @@
     "script": "scripts/docs-captures/charts.mjs"
   },
   {
+    "file": "check-formulas/calculation-options-dark.webp",
+    "page": "docs/tools/check-formulas",
+    "shows": "The Calculation options dialog",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/check-formulas.mjs"
+  },
+  {
+    "file": "check-formulas/calculation-options-light.webp",
+    "page": "docs/tools/check-formulas",
+    "shows": "The Calculation options dialog",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/check-formulas.mjs"
+  },
+  {
+    "file": "check-formulas/evaluate-dark.webp",
+    "page": "docs/tools/check-formulas",
+    "shows": "Evaluate formula at step 3 of 4, with every step in a list",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/check-formulas.mjs"
+  },
+  {
+    "file": "check-formulas/evaluate-light.webp",
+    "page": "docs/tools/check-formulas",
+    "shows": "Evaluate formula at step 3 of 4, with every step in a list",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/check-formulas.mjs"
+  },
+  {
+    "file": "check-formulas/mistake-card-dark.webp",
+    "page": "docs/tools/check-formulas",
+    "shows": "The card of D7: the sum leaves out a number next to its range, with the formula that would take it in",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/check-formulas.mjs"
+  },
+  {
+    "file": "check-formulas/mistake-card-light.webp",
+    "page": "docs/tools/check-formulas",
+    "shows": "The card of D7: the sum leaves out a number next to its range, with the formula that would take it in",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/check-formulas.mjs"
+  },
+  {
+    "file": "check-formulas/mistake-card-phone-dark.webp",
+    "page": "docs/tools/check-formulas",
+    "shows": "The same card, for a phone",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/check-formulas.mjs"
+  },
+  {
+    "file": "check-formulas/mistake-card-phone-light.webp",
+    "page": "docs/tools/check-formulas",
+    "shows": "The same card, for a phone",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/check-formulas.mjs"
+  },
+  {
+    "file": "check-formulas/mistakes-panel-dark.webp",
+    "page": "docs/tools/check-formulas",
+    "shows": "The list of possible mistakes in the sheet",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/check-formulas.mjs"
+  },
+  {
+    "file": "check-formulas/mistakes-panel-light.webp",
+    "page": "docs/tools/check-formulas",
+    "shows": "The list of possible mistakes in the sheet",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/check-formulas.mjs"
+  },
+  {
+    "file": "check-formulas/show-formulas-dark.webp",
+    "page": "docs/tools/check-formulas",
+    "shows": "Cells show their formulas instead of values",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/check-formulas.mjs"
+  },
+  {
+    "file": "check-formulas/show-formulas-light.webp",
+    "page": "docs/tools/check-formulas",
+    "shows": "Cells show their formulas instead of values",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/check-formulas.mjs"
+  },
+  {
+    "file": "check-formulas/trace-dark.webp",
+    "page": "docs/tools/check-formulas",
+    "shows": "The Trace cells panel for D2: the cells it reads and the cell that reads it",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/check-formulas.mjs"
+  },
+  {
+    "file": "check-formulas/trace-light.webp",
+    "page": "docs/tools/check-formulas",
+    "shows": "The Trace cells panel for D2: the cells it reads and the cell that reads it",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/check-formulas.mjs"
+  },
+  {
+    "file": "check-formulas/watch-dark.webp",
+    "page": "docs/tools/check-formulas",
+    "shows": "The Watch cells panel says that D7 changed",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/check-formulas.mjs"
+  },
+  {
+    "file": "check-formulas/watch-light.webp",
+    "page": "docs/tools/check-formulas",
+    "shows": "The Watch cells panel says that D7 changed",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/check-formulas.mjs"
+  },
+  {
     "file": "clean-data/duplicates-dark.webp",
     "page": "docs/tools/clean-data",
     "shows": "The Remove duplicates dialog: one row will go",

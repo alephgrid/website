@@ -49,6 +49,7 @@ export const sidebar = [
       { label: 'Charts and sparklines', slug: 'docs/tools/charts' },
       { label: 'Subtotals and groups', slug: 'docs/tools/subtotals-groups' },
       { label: 'What-if tools', slug: 'docs/tools/what-if' },
+      { label: 'Check formulas', slug: 'docs/tools/check-formulas' },
     ],
   },
   {

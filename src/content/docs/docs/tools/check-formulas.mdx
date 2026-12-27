@@ -1,0 +1,130 @@
+---
+title: Check formulas
+description: Show formulas, trace what a cell reads, work through a formula step by step, find possible mistakes, watch cells, and choose when formulas calculate.
+---
+
+import Figure from '../../../../components/docs/Figure.astro';
+
+When a number looks wrong, these tools show where it comes from. They are in the **Formulas** menu. All except the
+calculation options and the fixes leave the workbook as it is.
+
+## Show all formulas
+
+Choose **View → Show formulas**, or press Ctrl+` (also on a Mac). Cells show their formulas instead of their values. Do
+it again to go back. Only your window changes.
+
+<Figure name="check-formulas/show-formulas" alt="A list of orders. The column Total shows formulas such as =ROUND(B2*C2,2). The formula for Chair has an extra *1.1.">One formula is not like the others.</Figure>
+
+## Trace cells
+
+Use this to see what a cell reads, and what would change if you change it.
+
+Select the cell and choose **Formulas → Trace cells**. **Uses** lists the cells that it reads. **Used by** lists the
+formulas that read it, on all sheets. Press an entry to go there, then **Trace the active cell** to go on.
+
+<Figure name="check-formulas/trace" alt="The Trace cells panel for D2. Uses: B2 with 3 and C2 with 8.5. Used by: D7 with =SUM(D2:D5).">`D2` reads two cells, and one formula reads it.</Figure>
+
+**Limits.** The trace goes one step each way. It does not follow `INDIRECT` and `OFFSET`, and lists at most 1,000
+formulas that read a cell.
+
+## Evaluate a formula
+
+Use this for a long formula. It works the formula out one part at a time.
+
+1. Select the cell and choose **Formulas → Evaluate formula**.
+2. Press **Next** and **Back**. The part that is worked out now is underlined, and its value stands at the right.
+3. Or press a step in the list to go to it.
+
+<Figure name="check-formulas/evaluate" alt="The Evaluate formula panel at step 3 of 4. In =ROUND(3*8.5,2) the part 3*8.5 is underlined, and its value is 25.5.">Step 3 of 4.</Figure>
+
+**Limits.** It works in workbooks with at most 500,000 filled cells outside Tables. A formula that reads a Table shows
+only its result.
+
+## Possible mistakes
+
+A hollow corner at the top left of a cell means that something may be wrong:
+
+- the formula gives an error;
+- a number is stored as text;
+- the formula differs from the same formula on both sides;
+- the formula leaves out numbers right beside its range.
+
+Select the cell and press the sign beside it. The card says what is wrong and offers a fix, if there is one.
+
+<Figure name="check-formulas/mistake-card" phone alt="The card of D7: Leaves out numbers next to its range. It offers =SUM(D2:D6) with the buttons Use this formula and Ignore, and links to Evaluate formula and Trace cells.">The sum missed the last row.</Figure>
+
+**Formulas → Possible mistakes** lists all of them on the sheet.
+
+<Figure name="check-formulas/mistakes-panel" alt="The Possible mistakes panel. D4 differs from the formulas around it, and D7 leaves out numbers next to its range. Each has a button Ignore.">Two cells to look at.</Figure>
+
+**Ignore** takes the mark off until the cell changes. This is kept in your browser, not in the workbook. **Formulas → Mark
+possible mistakes** turns the marks on and off. The rows of Tables are not checked.
+
+## Watch cells
+
+Use this to keep a total in view while you change cells far away or on another sheet.
+
+1. Select the cells and choose **Formulas → Watch cells**.
+2. Press **Watch the selected cells**.
+3. Work on. When a value changes, the panel shows what it was before.
+
+<Figure name="check-formulas/watch" alt="The Watch cells panel. The cell Orders!D7 shows 384.3, with a note that it was 358.8.">The total changed from 358.8 to 384.3.</Figure>
+
+**Limits.** At most 50 ordinary cells. The list is kept in your browser. A watched place stays where it is when rows or
+columns move.
+
+## The same cell on several sheets
+
+`=SUM(Jan:Dec!B2)` adds up cell `B2` of every sheet from the tab *Jan* to the tab *Dec*. Put names with spaces in
+quotes: `=SUM('Q 1:Q 4'!B2)`.
+
+The order of the tabs decides. A sheet that you move between the two ends counts, and one that you move out does not.
+
+This works in functions that take a list of values, such as `SUM`, `AVERAGE`, `COUNT`, `MAX`, `MIN` and `TEXTJOIN`.
+Functions that look something up in one range give `#VALUE!`. The cells of a Table cannot be read this way.
+
+## Choose when formulas calculate
+
+Formulas follow every change. In a heavy workbook you may want to calculate only when you say so.
+
+1. Choose **Formulas → Calculation options…**.
+2. Choose **Manual** and press **Save**. **Formulas → Calculate automatically** switches the same setting.
+3. After a change the status bar says **Results may be out of date**. Press **Calculate now** there, or F9.
+
+<Figure name="check-formulas/calculation-options" alt="The Calculation options dialog. Automatic is chosen, Allow circular references is off, with 100 rounds and a smallest change of 0.001.">The options belong to the workbook, so everyone has them.</Figure>
+
+**Allow circular references** lets a formula read its own result. It is then worked out in rounds, until the results
+hardly change or the most rounds are reached. When it is off, such a formula is an error.
+
+**Limits.** Formulas of Tables always follow their data. Undo does not take back these options.
+
+## Links to other workbooks
+
+Some Excel files have formulas that read other files. Alephgrid never opens those files. The cells keep the last values
+as plain values.
+
+**Formulas → Links to other workbooks…** lists each other workbook with the cells, their formulas and their values. **Break
+links** forgets where the values came from; the values stay.
+
+**Limits.** Only the name of the other file is kept. At most 20,000 cells of a sheet are listed. An exported file has
+the values, not the links.
+
+:::caution[Known issue]
+A formula that gives a date shows as a plain number in a file that you add to a workbook with sheets ([#151](https://github.com/alephgrid/alephgrid/issues/151)). Give
+the cell a date format.
+:::
+
+## Keyboard shortcuts
+
+| Do this | Keys |
+|---|---|
+| Show formulas | Ctrl+` |
+| Calculate all sheets | F9 |
+| Calculate this sheet | Shift+F9 |
+| Function help | Shift+F3 |
+
+## Next
+
+- [Formula compatibility](../../reference/formulas/): the functions there are.
+- [Table formulas](../../table-formulas/): read a Table by its column names.
+- [What-if tools](../what-if/): change the inputs and compare results.
