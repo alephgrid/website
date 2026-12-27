@@ -78,7 +78,8 @@ ALEPHGRID_BIN=/path/to/alephgrid node scripts/docs-captures/getting-started.mjs
 ```
 
 Most scripts use `session.mjs`, which runs the steps of a page four times: light and dark, wide and phone.
-`ONLY=` with the name of a pass runs one of them and does not write the manifest.
+`ONLY=` with the name of a pass runs one of them and does not write the manifest. The scripts of the pages under
+`/docs/tools/` use `tools.mjs`. `CAPTURE_TO=` with a folder writes PNG files there and leaves the site alone.
 
 For a build that does not carry its screens, name their folder in `ALEPHGRID_WEB_DIR`. For a build made
 before its version number was raised, `ALEPHGRID_CAPTURE_AS` is what the manifest records, such as
