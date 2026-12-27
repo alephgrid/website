@@ -11,21 +11,20 @@ filters and per-function evidence.
 
 ## The catalog
 
-Compatibility is tracked in one versioned catalog of 602 function names, compiled from
+Compatibility is tracked in one versioned catalog of 612 function names, compiled from
 official function references:
 
-- **546 names are registered**: the engine calculates them. 28 more need the network or another
+- **561 names are registered**: the engine calculates them. 26 more need the network or another
   program. The engine knows these names and always answers with an error that says why. The other
-  28 are not registered.
-- **2,395 test cases** compare the engine with the public function reference or an independent
-  calculation, and all of them pass. 536 of the 546 functions pass every case. Of the rest, 5
-  change on every calculation (only range and shape are checked), 3 have only disputed cases, 1 has a
-  known gap and 1 has no case yet. The [formula scoreboard](https://github.com/alephgrid/alephgrid/blob/main/docs/FORMULA_SCOREBOARD.md)
-  lists each function, with 36 disputed cases that never count.
-- **76 functions** (44 priority P0 and 32 P1) have reviewed signatures, descriptions and
+  25 are not registered.
+- **2,479 test cases** compare the engine with the public function reference or an independent
+  calculation, and all of them pass. 555 of the 561 functions pass every case. Of the rest, 5
+  change on every calculation (only range and shape are checked) and 1 has only disputed cases. The [formula scoreboard](https://github.com/alephgrid/alephgrid/blob/main/docs/FORMULA_SCOREBOARD.md)
+  lists each function, with 31 disputed cases that never count.
+- **90 functions** (44 priority P0 and 46 P1) have reviewed signatures, descriptions and
   hand-calculated examples, checked through the actual sheet adapter before and after reopening
-  a workbook. These 76 are what the formula bar offers as suggestions.
-- **351 verification cases** cover these 76 functions in more depth: 347 verified, 4 accepted gaps (the 44 P0 functions
+  a workbook. These 90 are what the formula bar offers as suggestions.
+- **379 verification cases** cover these 90 functions in more depth: 375 verified, 4 accepted gaps (the 44 P0 functions
   alone: 277 cases, 273 verified, 4 gaps). The
   cases span exact and approximate lookups, duplicate matches, conditional-aggregate
   criteria, error handling and lazy `IF` branches, text and Unicode cases, signed rounding,
