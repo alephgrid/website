@@ -14,7 +14,7 @@ const MAX_TERMS = 12;
 const MAX_RESULTS = 20;
 const MAX_PATH = 300;
 /** Characters of a page in one answer. */
-const PART = 20_000;
+const PART = 15_000;
 const EXCERPT = 280;
 
 const answer = (text: string): Result => ({ content: [{ type: 'text', text }], isError: false });
@@ -43,7 +43,7 @@ export const tools = (index: Index) => {
     {
       name: 'read_page',
       title: 'Read a page of the Alephgrid documentation',
-      description: `Returns one page as Markdown, at most ${PART.toLocaleString('en-GB')} characters at a time. For a longer page the answer says which offset to ask for next. Give a section to read only that part of the page.`,
+      description: `Returns one page as Markdown, at most ${PART} characters at a time. For a longer page the answer says which offset to ask for next. Give a section to read only that part of the page.`,
       inputSchema: {
         type: 'object',
         properties: {
@@ -92,7 +92,11 @@ const isCount = (value: unknown, min: number, max: number): value is number => N
 // Search
 
 const common = new Set('a an and are as at be by can do does for from how i in is it my of on or that the this to what when where which with'.split(' '));
-const wordSign = /[\p{L}\p{N}_]/u;
+/** Whether a letter, a digit or _ stands at a place in a text. By code, as this runs for every match: a pattern is much slower. */
+const isWord = (text: string, at: number) => {
+  const code = text.charCodeAt(at); // not a number past either end
+  return (code >= 97 && code <= 122) || (code >= 48 && code <= 57) || code === 95 || (code >= 0xc0 && code < 0x2000);
+};
 
 /** The words to look for, with simple endings cut, so that "imports" finds "import" and "importing". */
 function terms(query: string): string[] {
@@ -109,9 +113,8 @@ function terms(query: string): string[] {
 function count(text: string, term: string): number {
   let total = 0;
   for (let at = text.indexOf(term); at >= 0; at = text.indexOf(term, at + term.length)) {
-    if (at > 0 && wordSign.test(text[at - 1]!)) continue;
-    const next = text[at + term.length];
-    if (!next || !wordSign.test(next)) total += 1;
+    if (isWord(text, at - 1)) continue;
+    if (!isWord(text, at + term.length)) total += 1;
     else if (term.length > 2) total += 0.5;
   }
   return total;
