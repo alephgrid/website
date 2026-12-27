@@ -2096,6 +2096,262 @@
     "script": "scripts/docs-captures/notes-links-pictures.mjs"
   },
   {
+    "file": "own-function/add-column-dark.webp",
+    "page": "docs/guides/own-function",
+    "shows": "The window Add column, of the type SQL expression, with the formula =LITRES([size])",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/own-function.mjs"
+  },
+  {
+    "file": "own-function/add-column-light.webp",
+    "page": "docs/guides/own-function",
+    "shows": "The window Add column, of the type SQL expression, with the formula =LITRES([size])",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/own-function.mjs"
+  },
+  {
+    "file": "own-function/add-column-phone-dark.webp",
+    "page": "docs/guides/own-function",
+    "shows": "The window Add column, of the type SQL expression, with the formula =LITRES([size])",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/own-function.mjs"
+  },
+  {
+    "file": "own-function/add-column-phone-light.webp",
+    "page": "docs/guides/own-function",
+    "shows": "The window Add column, of the type SQL expression, with the formula =LITRES([size])",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/own-function.mjs"
+  },
+  {
+    "file": "own-function/function-dark.webp",
+    "page": "docs/guides/own-function",
+    "shows": "The new function SHIPPING, tried with 7.2 and TRUE",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/own-function.mjs"
+  },
+  {
+    "file": "own-function/function-light.webp",
+    "page": "docs/guides/own-function",
+    "shows": "The new function SHIPPING, tried with 7.2 and TRUE",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/own-function.mjs"
+  },
+  {
+    "file": "own-function/function-phone-dark.webp",
+    "page": "docs/guides/own-function",
+    "shows": "The new function SHIPPING, tried with 7.2 and TRUE",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/own-function.mjs"
+  },
+  {
+    "file": "own-function/function-phone-light.webp",
+    "page": "docs/guides/own-function",
+    "shows": "The new function SHIPPING, tried with 7.2 and TRUE",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/own-function.mjs"
+  },
+  {
+    "file": "own-function/price-dark.webp",
+    "page": "docs/guides/own-function",
+    "shows": "The column price, which SHIPPING calculates for each parcel",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/own-function.mjs"
+  },
+  {
+    "file": "own-function/price-light.webp",
+    "page": "docs/guides/own-function",
+    "shows": "The column price, which SHIPPING calculates for each parcel",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/own-function.mjs"
+  },
+  {
+    "file": "own-function/price-phone-dark.webp",
+    "page": "docs/guides/own-function",
+    "shows": "The column price, which SHIPPING calculates for each parcel",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/own-function.mjs"
+  },
+  {
+    "file": "own-function/price-phone-light.webp",
+    "page": "docs/guides/own-function",
+    "shows": "The column price, which SHIPPING calculates for each parcel",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/own-function.mjs"
+  },
+  {
+    "file": "own-function/python-dark.webp",
+    "page": "docs/guides/own-function",
+    "shows": "The Python function LITRES, tried with 400 x 300 x 200 mm",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/own-function.mjs"
+  },
+  {
+    "file": "own-function/python-light.webp",
+    "page": "docs/guides/own-function",
+    "shows": "The Python function LITRES, tried with 400 x 300 x 200 mm",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/own-function.mjs"
+  },
+  {
+    "file": "own-function/python-phone-dark.webp",
+    "page": "docs/guides/own-function",
+    "shows": "The Python function LITRES, tried with 400 x 300 x 200 mm",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/own-function.mjs"
+  },
+  {
+    "file": "own-function/python-phone-light.webp",
+    "page": "docs/guides/own-function",
+    "shows": "The Python function LITRES, tried with 400 x 300 x 200 mm",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/own-function.mjs"
+  },
+  {
+    "file": "own-function/result-dark.webp",
+    "page": "docs/guides/own-function",
+    "shows": "The Table with the columns price, litres and final_price",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/own-function.mjs"
+  },
+  {
+    "file": "own-function/result-light.webp",
+    "page": "docs/guides/own-function",
+    "shows": "The Table with the columns price, litres and final_price",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/own-function.mjs"
+  },
+  {
+    "file": "own-function/result-phone-dark.webp",
+    "page": "docs/guides/own-function",
+    "shows": "The Table with the columns price, litres and final_price",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/own-function.mjs"
+  },
+  {
+    "file": "own-function/result-phone-light.webp",
+    "page": "docs/guides/own-function",
+    "shows": "The Table with the columns price, litres and final_price",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/own-function.mjs"
+  },
+  {
+    "file": "own-function/tests-dark.webp",
+    "page": "docs/guides/own-function",
+    "shows": "Three tests, of which one fails, and the message that the function is not saved",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/own-function.mjs"
+  },
+  {
+    "file": "own-function/tests-light.webp",
+    "page": "docs/guides/own-function",
+    "shows": "Three tests, of which one fails, and the message that the function is not saved",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/own-function.mjs"
+  },
+  {
+    "file": "own-function/tests-phone-dark.webp",
+    "page": "docs/guides/own-function",
+    "shows": "Three tests, of which one fails, and the message that the function is not saved",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/own-function.mjs"
+  },
+  {
+    "file": "own-function/tests-phone-light.webp",
+    "page": "docs/guides/own-function",
+    "shows": "Three tests, of which one fails, and the message that the function is not saved",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/own-function.mjs"
+  },
+  {
+    "file": "own-function/unread-dark.webp",
+    "page": "docs/guides/own-function",
+    "shows": "The filter on litres, with the 12 parcels whose size is tube",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/own-function.mjs"
+  },
+  {
+    "file": "own-function/unread-light.webp",
+    "page": "docs/guides/own-function",
+    "shows": "The filter on litres, with the 12 parcels whose size is tube",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/own-function.mjs"
+  },
+  {
+    "file": "own-function/unread-phone-dark.webp",
+    "page": "docs/guides/own-function",
+    "shows": "The filter on litres, with the 12 parcels whose size is tube",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/own-function.mjs"
+  },
+  {
+    "file": "own-function/unread-phone-light.webp",
+    "page": "docs/guides/own-function",
+    "shows": "The filter on litres, with the 12 parcels whose size is tube",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/own-function.mjs"
+  },
+  {
+    "file": "own-function/versions-dark.webp",
+    "page": "docs/guides/own-function",
+    "shows": "The Versions tab, with what going back to version 1 calculates again",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/own-function.mjs"
+  },
+  {
+    "file": "own-function/versions-light.webp",
+    "page": "docs/guides/own-function",
+    "shows": "The Versions tab, with what going back to version 1 calculates again",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/own-function.mjs"
+  },
+  {
+    "file": "own-function/versions-phone-dark.webp",
+    "page": "docs/guides/own-function",
+    "shows": "The Versions tab, with what going back to version 1 calculates again",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/own-function.mjs"
+  },
+  {
+    "file": "own-function/versions-phone-light.webp",
+    "page": "docs/guides/own-function",
+    "shows": "The Versions tab, with what going back to version 1 calculates again",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/own-function.mjs"
+  },
+  {
     "file": "pivot-tables/insert-dark.webp",
     "page": "docs/tools/pivot-tables",
     "shows": "The dialog that makes a pivot table of the Table orders",

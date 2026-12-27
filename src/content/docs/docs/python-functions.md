@@ -320,6 +320,7 @@ When you save or start:
 
 ## Next
 
+- [Guide: price your parcels with one named rule](../guides/own-function/): a Python function over 3,000 rows
 - [Your own functions](../functions/): formula and SQL functions, tests, versions
 - [Table formulas](../table-formulas/)
 - [Which tool for which job](../which-tool/)
