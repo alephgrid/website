@@ -84,10 +84,26 @@ connection only the workbooks it needs.
 | `delete_rows`, `delete_columns`, `delete_sheet` | Delete. These always wait for a person |
 | `undo_step` | Take back a step this connection made |
 | `changeset_status`, `list_changesets`, `withdraw_changeset` | Follow a change that waits, or take it back |
+| `list_controls` | The checks every change must pass and the periods that are locked, with what each check says about the data now |
+| `list_lake_connections`, `browse_lake` | The [lake connections](../connect/lake-connections/) the space can read, and the tables or Parquet files in one. Credentials are never shown |
+| `query_lake` | Read a lake table, pinned to one snapshot, into a result with a handle |
 
-These are the main tools. The
-[MCP guide](https://github.com/alephgrid/alephgrid/blob/main/docs/MCP.md) has the full list, with the
-tools for proposals that show only with `--features governance`.
+A server started with `--features governance` shows nine more tools. With them an agent asks, and a person decides:
+
+| Tool | What it asks for |
+|---|---|
+| `propose_sql_change` | An INSERT, UPDATE or DELETE on a table. It is previewed at once and applied only when a person approves |
+| `propose_append_rows` | Up to 5,000 new rows for a table |
+| `propose_table_from_query` | A new table from a read-only query |
+| `propose_table_from_lake` | A new table from a `query_lake` result. The table records the snapshot it came from |
+| `propose_saved_query` | A query saved in the workbook |
+| `propose_descriptions` | Descriptions of tables and columns |
+| `propose_publish` | Publishing a table to an Iceberg catalog. A person approves, and then promotes it |
+| `proposal_status` | Whether a proposal is pending, approved or rejected |
+| `request_approval` | A named person, by email, to look at a waiting change now. Asking approves nothing |
+
+That is every tool in 0.6.0: 33 without `governance`, 42 with it. The
+[MCP guide](https://github.com/alephgrid/alephgrid/blob/main/docs/MCP.md) describes the arguments of each.
 
 Replies show the first 100 rows with the row count, a truncation flag and a **handle**
 for fetching more. The server also serves two resources: `alephgrid://guide` and
