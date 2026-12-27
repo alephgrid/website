@@ -60,11 +60,15 @@ The cell shows `#CALC!` for a moment, with the note "Calculating CLEAN_CODE…".
 
 ## Use it on a whole table
 
-Add a calculated column whose formula is **only** the call:
+Add a calculated column of the type **SQL expression** whose formula is **only** the call:
 
 ```text
 =CLEAN_CODE([sku])
 ```
+
+The quickest way is **Add as a column…** on the function's own tab: it sets the type and the formula for you. With the
+type **Formula** the column is refused: "CLEAN_CODE is a Python function; a column calls it as its whole formula, of the
+type SQL expression".
 
 More than the call, such as `=CLEAN_CODE([sku]) || "x"`, is refused. Use a second calculated column for the rest.
 While the column is calculated, its cells are empty.
@@ -306,7 +310,7 @@ The export window lists what will not come across before you download. To share 
 | `#NUM!` | "the function returned an integer beyond 2^53, which a number cannot hold exactly" | Return it as text |
 | `#NUM!` | "the function returned a number that is not finite" | Check for a division that gives infinity |
 
-When you save or start:
+When you save, press **Run** or start:
 
 | Message | What to do |
 |---|---|
