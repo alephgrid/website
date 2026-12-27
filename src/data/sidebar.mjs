@@ -52,6 +52,7 @@ export const sidebar = [
       { label: 'Check formulas', slug: 'docs/tools/check-formulas' },
       { label: 'Locks and protection', slug: 'docs/tools/protect' },
       { label: 'Versions and templates', slug: 'docs/tools/versions-templates' },
+      { label: 'Notes, links and pictures', slug: 'docs/tools/notes-links-pictures' },
     ],
   },
   {

@@ -1,0 +1,108 @@
+---
+title: Notes, links and pictures
+description: Add links, notes and comments to cells, and put pictures, shapes, icons and symbols on a sheet.
+---
+
+import Figure from '../../../../components/docs/Figure.astro';
+
+These tools add what numbers cannot say: where a value comes from, a question to a colleague, a picture of a product.
+They are all in the **Insert** menu.
+
+## Links
+
+1. Select the cell and press Cmd+K or Ctrl+K, or choose **Insert → Link…**.
+2. Under **Link to**, choose a web address, a place in this workbook, or an email address.
+3. Write the address and press **Add link**.
+
+<Figure name="notes-links-pictures/link-dialog" alt="The Link dialog for C2. It links to the web address https://example.com/nordic-clay and keeps the text Nordic Clay.">The text of the cell stays.</Figure>
+
+Select the cell to see its card, with **Open link**, **Edit link** and **Remove link**. To open the link at once, hold Cmd or
+Ctrl and click.
+
+<Figure name="notes-links-pictures/link" phone alt="The cell C2, Nordic Clay, is underlined. Its card shows the address and the buttons Open link, Edit link and Remove link.">The card of a link.</Figure>
+
+A link can have 2,000 characters. Web addresses start with `http` or `https`. Links are for ordinary cells, not for
+Tables. The function `HYPERLINK` makes a link with a formula; change the formula to change it.
+
+## Notes
+
+A note is a short text that stays with a cell, also in an Excel file. Use it to say how you got a number.
+
+1. Select the cell and choose **Insert → Note…**.
+2. Write the note and press **Save note**.
+
+<Figure name="notes-links-pictures/note" alt="The cell B4 has a mark at its corner. Its note says: Counted by hand on Friday. The buttons are Edit note and Delete note.">A mark at the corner shows that there is a note.</Figure>
+
+A note has at most 2,000 characters, and a sheet 5,000 notes.
+
+## Comments
+
+A comment is a talk about a cell: others can reply, and you can close it when it is done.
+
+1. Select the cell and choose **Insert → Comment…**.
+2. Write your question and press **Comment**.
+3. **View → Show comments** lists all comments of the sheet, with **Reply**, **Resolve** and **Delete**.
+
+<Figure name="notes-links-pictures/comments" alt="The Comments panel. On B3 stands: Do we order more lamps this month? Below are a field for a reply and the buttons Resolve and Delete.">One open question.</Figure>
+
+On a server with accounts, type `@` to name a person who can open the workbook. They find it under **Mentions** on the
+home page. People who can only view read the comments but cannot reply. On your own computer there is nobody to tell, so
+`@name` is plain text.
+
+## Pictures
+
+1. Select the cell where the picture should start.
+2. Choose **Insert → Picture → Picture over the cells…** and pick a file.
+3. Drag the picture to move it. Drag a square to size it. **Edit** sets its description, place and width.
+
+<Figure name="notes-links-pictures/picture" alt="A drawing of a green mug lies over the cells under a stock list. It has squares at its edges, and a bar with Edit and a bin.">A picture over the cells.</Figure>
+
+**Picture in the cell…** puts it in one cell, where it takes the size of the cell. You can also drop a file on the sheet,
+or paste a picture.
+
+**Limits.** PNG, JPEG, GIF and WebP, at most 5 MB each. A sheet takes 200 pictures and a workbook 100 MB of them. A
+picture that you delete still counts, because undo can bring it back.
+
+## Shapes, text boxes and icons
+
+Use a shape to point at something or to put a remark beside your numbers.
+
+1. Choose **Insert → Shape** and then a rectangle, rounded rectangle, ellipse, line, arrow, callout or **Text box**.
+2. Double-click it and write.
+3. Use its bar for the fill, the outline, the text and the order.
+
+<Figure name="notes-links-pictures/shape" phone alt="A callout beside a list of steps says: Needs two people. Its bar has the fill, the outline and its width, the color of the text, Text, Arrange and a bin.">A callout and its bar.</Figure>
+
+- The round handle turns the shape. Hold Shift to turn it in steps of 15°, or to keep its proportions while you size it.
+- To choose several shapes, hold Shift and click. **Arrange** can then group them, line them up or spread them evenly.
+- **Icon…** has icons for status, arrows, people, money and objects.
+- A shape stands on a cell and moves along when rows or columns are inserted.
+
+**Limits.** A sheet has 500 shapes, with 2,000 characters in each. An Excel file keeps shapes and their text. It leaves
+icons out and splits groups into single shapes.
+
+## Symbols
+
+**Insert → Symbol…** has currency signs, arrows, math signs, Greek letters, letters with accents and other marks. Type a
+name such as *euro* to find one, press it, then press **Insert**.
+
+<Figure name="notes-links-pictures/symbols" alt="The Symbols dialog with a search field, seven groups to choose from, and buttons for currency signs and arrows.">Symbols by group.</Figure>
+
+## Keyboard shortcuts
+
+Press Tab to reach the shapes after the cells.
+
+| Do this | Keys |
+|---|---|
+| Add a link | Cmd+K or Ctrl+K |
+| Move a shape; size it | Arrows; Shift and arrows |
+| Turn a shape by 15° | Alt+Left or Alt+Right |
+| Write in a shape | Enter or F2 |
+| Group shapes | Cmd+G or Ctrl+G |
+| Duplicate; delete | Cmd+D or Ctrl+D; Delete |
+
+## Next
+
+- [Print and page setup](../print/): pictures and charts print with the cells.
+- [File compatibility](../../reference/files/): what an exported file keeps.
+- [Collaboration and teams](../../teams/): share a workbook with others.

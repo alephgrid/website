@@ -1056,6 +1056,150 @@
     "script": "scripts/docs-captures/importing-data.mjs"
   },
   {
+    "file": "notes-links-pictures/comments-dark.webp",
+    "page": "docs/tools/notes-links-pictures",
+    "shows": "The Comments panel with one open comment on B3",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/notes-links-pictures.mjs"
+  },
+  {
+    "file": "notes-links-pictures/comments-light.webp",
+    "page": "docs/tools/notes-links-pictures",
+    "shows": "The Comments panel with one open comment on B3",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/notes-links-pictures.mjs"
+  },
+  {
+    "file": "notes-links-pictures/link-dark.webp",
+    "page": "docs/tools/notes-links-pictures",
+    "shows": "The card of a cell with a link",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/notes-links-pictures.mjs"
+  },
+  {
+    "file": "notes-links-pictures/link-dialog-dark.webp",
+    "page": "docs/tools/notes-links-pictures",
+    "shows": "The Link dialog with a web address",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/notes-links-pictures.mjs"
+  },
+  {
+    "file": "notes-links-pictures/link-dialog-light.webp",
+    "page": "docs/tools/notes-links-pictures",
+    "shows": "The Link dialog with a web address",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/notes-links-pictures.mjs"
+  },
+  {
+    "file": "notes-links-pictures/link-light.webp",
+    "page": "docs/tools/notes-links-pictures",
+    "shows": "The card of a cell with a link",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/notes-links-pictures.mjs"
+  },
+  {
+    "file": "notes-links-pictures/link-phone-dark.webp",
+    "page": "docs/tools/notes-links-pictures",
+    "shows": "The same card, for a phone",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/notes-links-pictures.mjs"
+  },
+  {
+    "file": "notes-links-pictures/link-phone-light.webp",
+    "page": "docs/tools/notes-links-pictures",
+    "shows": "The same card, for a phone",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/notes-links-pictures.mjs"
+  },
+  {
+    "file": "notes-links-pictures/note-dark.webp",
+    "page": "docs/tools/notes-links-pictures",
+    "shows": "The card of a cell with a note, and the mark in its corner",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/notes-links-pictures.mjs"
+  },
+  {
+    "file": "notes-links-pictures/note-light.webp",
+    "page": "docs/tools/notes-links-pictures",
+    "shows": "The card of a cell with a note, and the mark in its corner",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/notes-links-pictures.mjs"
+  },
+  {
+    "file": "notes-links-pictures/picture-dark.webp",
+    "page": "docs/tools/notes-links-pictures",
+    "shows": "A picture over the cells, with the squares that size it and the button Edit",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/notes-links-pictures.mjs"
+  },
+  {
+    "file": "notes-links-pictures/picture-light.webp",
+    "page": "docs/tools/notes-links-pictures",
+    "shows": "A picture over the cells, with the squares that size it and the button Edit",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/notes-links-pictures.mjs"
+  },
+  {
+    "file": "notes-links-pictures/shape-dark.webp",
+    "page": "docs/tools/notes-links-pictures",
+    "shows": "A callout with text, and the bar with its fill, outline, text and order",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/notes-links-pictures.mjs"
+  },
+  {
+    "file": "notes-links-pictures/shape-light.webp",
+    "page": "docs/tools/notes-links-pictures",
+    "shows": "A callout with text, and the bar with its fill, outline, text and order",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/notes-links-pictures.mjs"
+  },
+  {
+    "file": "notes-links-pictures/shape-phone-dark.webp",
+    "page": "docs/tools/notes-links-pictures",
+    "shows": "The same callout, for a phone",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/notes-links-pictures.mjs"
+  },
+  {
+    "file": "notes-links-pictures/shape-phone-light.webp",
+    "page": "docs/tools/notes-links-pictures",
+    "shows": "The same callout, for a phone",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/notes-links-pictures.mjs"
+  },
+  {
+    "file": "notes-links-pictures/symbols-dark.webp",
+    "page": "docs/tools/notes-links-pictures",
+    "shows": "The Symbols dialog",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/notes-links-pictures.mjs"
+  },
+  {
+    "file": "notes-links-pictures/symbols-light.webp",
+    "page": "docs/tools/notes-links-pictures",
+    "shows": "The Symbols dialog",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/notes-links-pictures.mjs"
+  },
+  {
     "file": "pivot-tables/insert-dark.webp",
     "page": "docs/tools/pivot-tables",
     "shows": "The dialog that makes a pivot table of the Table orders",
