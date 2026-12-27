@@ -88,6 +88,7 @@ export const sidebar = [
     label: 'Reference',
     items: [
       { label: 'CLI and configuration', slug: 'docs/reference/cli' },
+      { label: 'Every server option', slug: 'docs/reference/options' },
       { label: 'Formula compatibility', slug: 'docs/reference/formulas' },
       { label: 'Keyboard shortcuts', slug: 'docs/reference/keyboard' },
       { label: 'File compatibility', slug: 'docs/reference/files' },
