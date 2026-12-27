@@ -51,6 +51,7 @@ export const footer = [
     heading: 'Machine-readable',
     links: [
       { href: url('/llms.txt'), label: 'llms.txt' },
+      { href: url('/docs/docs-mcp/'), label: 'Docs over MCP' },
       { href: url('/blog/rss.xml'), label: 'Blog RSS' },
     ],
   },

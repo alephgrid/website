@@ -40,6 +40,7 @@ export const sidebar = [
       { label: 'Keyboard shortcuts', slug: 'docs/reference/keyboard' },
       { label: 'File compatibility', slug: 'docs/reference/files' },
       { label: 'Versioning policy', slug: 'docs/reference/versioning' },
+      { label: 'Read these docs from your agent', slug: 'docs/docs-mcp' },
     ],
   },
 ];
