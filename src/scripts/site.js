@@ -200,11 +200,11 @@ import { LAST, record } from '../lib/orders.js';
     pair.forEach((b, i) => b.addEventListener('click', () => set(true, b.dataset.say, i === 1)));
     again.addEventListener('click', () => set(false, wait, false));
   }
-  const more = $('.more');
+  const more = $('.more'), all = more?.textContent;
   if (more) more.addEventListener('click', () => {
     const at = more.getBoundingClientRect().top, open = $('.wall').classList.toggle('open');
     more.setAttribute('aria-expanded', String(open));
-    more.textContent = !open ? 'Show all 546 names' : matchMedia('(max-width:560px)').matches ? 'Show fewer names' : 'Show only the reviewed names';
+    more.textContent = !open ? all : matchMedia('(max-width:560px)').matches ? 'Show fewer names' : 'Show only the reviewed names';
     // Closing the list keeps the button under the thumb.
     if (!open) scrollBy({ top: more.getBoundingClientRect().top - at, behavior: 'instant' });
   });

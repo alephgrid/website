@@ -9,6 +9,7 @@ import Shot from '../components/Shot.astro';
 import releases from '../data/releases.json';
 import functions from '../data/functions.json';
 import { url, repo } from '../data/nav';
+import { root as functionsRoot, slugOf } from '../lib/function-catalog.mjs';
 import { record } from '../lib/orders.js';
 import AppPicture from '../components/AppPicture.astro';
 import appDark from '../assets/home/app-dark.webp';
@@ -377,10 +378,10 @@ const reviewed = new Set(functions.reviewed);
   <section class="sec quiet funcs pad" aria-labelledby="t9">
     <div class="duo">
       <h2 class="h2" id="t9">561 functions, 2,479&nbsp;checked&nbsp;answers</h2>
-      <p class="lead">The formula engine calculates all 561. We have 2,479 test cases with <span class="nb">worked-out</span> answers, and all of them pass. Known gaps and disputed cases are <a href={`${repo}/blob/main/docs/FORMULA_SCOREBOARD.md`}>listed openly</a>. The 76 in green also have a reviewed description.</p>
+      <p class="lead">The formula engine calculates all 561. We have 2,479 test cases with <span class="nb">worked-out</span> answers, and all of them pass. Known gaps and disputed cases are <a href={`${repo}/blob/main/docs/FORMULA_SCOREBOARD.md`}>listed openly</a>. The {functions.reviewed.length} in green also have a reviewed description, in the <a href={url(`/${functionsRoot}/`)}>function reference</a>.</p>
     </div>
     <p class="sr">Reviewed functions: {functions.reviewed.join(', ')}. The full list of names follows.</p>
-    <p class="wall" id="wall" data-sel="out" set:html={functions.names.map((n) => (reviewed.has(n) ? `<b>${n}</b>` : `<i>${n}</i>`)).join(' ')} />
+    <p class="wall" id="wall" data-sel="out" set:html={functions.names.map((n) => (reviewed.has(n) ? `<a href="${url(`/${functionsRoot}/${slugOf(n)}/`)}"><b>${n}</b></a>` : `<i>${n}</i>`)).join(' ')} />
     <button class="btn sm more" type="button" aria-controls="wall" aria-expanded="false">Show all 561 names</button>
   </section>
 
