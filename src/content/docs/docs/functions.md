@@ -5,7 +5,7 @@ description: Reusable workbook functions as sheet formulas, SQL expressions or s
 
 A workbook can define its own functions and call them from sheet cells and table columns.
 A function is a sheet formula, a SQL scalar expression, or Python that runs in an OS sandbox.
-Definitions belong to the workbook; open one and choose **Tools → Custom functions** to manage
+Definitions belong to the workbook; open one and choose **Formulas → Custom functions** to manage
 them.
 
 ## Define and call a function
@@ -114,7 +114,7 @@ and cached results are kept per version with no size-based eviction yet.
 
 ## Limits and export
 
-Per workbook: 128 functions, 100 versions each, 1–16 arguments, 4 KiB source, 8 KiB
+Per workbook: 128 functions, 100 versions each, 1–16 arguments, 4 KiB source (64 KiB for Python), 8 KiB
 documentation, 32 test cases, and a 4 MiB serialized registry.
 
 :::caution
