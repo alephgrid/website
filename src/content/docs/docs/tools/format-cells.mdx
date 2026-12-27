@@ -1,0 +1,101 @@
+---
+title: Format cells
+description: Set number formats, alignment, fonts, borders and fills in one dialog, use cell styles, and copy a look with the format painter.
+---
+
+import Figure from '../../../../components/docs/Figure.astro';
+
+A format changes how a cell looks, not what it holds. `1234.5` can show as `$1,234.50`, and formulas still read
+`1234.5`. This page covers the Format cells dialog, cell styles, the format painter and merged cells.
+
+## Format cells
+
+The toolbar has the common formats. Use the dialog when you want the rest, or several at once.
+
+1. Select the cells.
+2. Press Cmd+1 or Ctrl+1, or choose **Format → Format cells…**.
+3. Choose what to change on the five tabs.
+4. Press **Apply**. It is one step to undo. What you did not touch stays as it is.
+
+<Figure name="format-cells/number" alt="The Number tab of the Format cells dialog. Currency is chosen from nine categories, with two decimals, the dollar sign and red negative numbers. The preview at the top shows a red amount.">The preview shows the active cell with the new format.</Figure>
+
+| Tab | What you set |
+|---|---|
+| **Number** | General, Number, Currency, Date, Time, Percent, Scientific, Text, or **Custom** with a format code such as `#,##0.0` or `d/m/yy` |
+| **Alignment** | Left, center and right, top to bottom, indent, angle, **Wrap text**, **Shrink to fit**, **Stacked text** and **Merge cells** |
+| **Font** | Font, size, color, bold, italic, underline, strikethrough, superscript and subscript |
+| **Border** | A line, its color, and the edges it is drawn on |
+| **Fill** | A color, or **No fill**. **More colors…** takes any color |
+
+### Draw a border
+
+1. On the **Border** tab, choose the line first: **Thin**, **Medium**, **Thick**, **Dashed**, **Dotted** or **Double**.
+2. Choose its color.
+3. Press the edges you want, or **Outline** or **Inside**. Press an edge again to take the line off.
+
+<Figure name="format-cells/border" alt="The Border tab. The line Double is chosen, and the drawing of the cells has a double line on its top edge.">A double line above the total.</Figure>
+
+Here is a small budget after three changes: a green header, currency with red negatives, and a double line over
+the total.
+
+<Figure name="format-cells/result" alt="A budget with the columns Item, Plan, Actual and Left. The header has a light green fill. Food is $62.40 over its plan, in red. A double line stands over the bold total.">The same numbers, easier to read.</Figure>
+
+:::caution[Known issues]
+- The **Text** format does not keep typed text: `007` becomes 7 ([#145](https://github.com/alephgrid/alephgrid/issues/145)). Type `'007`.
+- The format `hh:mm d/m/yy` shows the month as 0 ([#148](https://github.com/alephgrid/alephgrid/issues/148)).
+:::
+
+## Cell styles
+
+A style is a set of formats with a name. Use styles to make headings, totals and inputs look the same on every
+sheet.
+
+1. Select the cells and choose **Format → Cell styles…**.
+2. Choose a style: headings, a total, **Good**, **Neutral**, **Bad**, **Input**, **Calculation**, **Note**, or a
+   number style.
+
+<Figure name="format-cells/styles" alt="The Cell styles dialog. The styles stand in three groups: Text, Meaning and Number. A button makes a new style from the selection.">The styles that every workbook has.</Figure>
+
+**Normal** takes every format off. **New style from selection…** saves the look of the active cell under a name
+of your own, with the workbook. If you delete a style, the cells keep their look.
+
+## Format painter
+
+The format painter copies how cells look to other cells.
+
+1. Select the cells to copy from.
+2. Press the brush in the toolbar, or choose **Format → Format painter**.
+3. Drag over the cells to paint. With the keyboard, select them and press Enter.
+
+Double-click the brush to paint several times. Escape stops. You can paint cells of another sheet too.
+
+## Merge cells
+
+**Format → Merge** has **Merge cells**, **Merge and center**, **Merge each row** and **Unmerge cells**. Use it for a
+title above several columns. Only one of the cells may hold something; otherwise the merge is refused. Merged cells get in the way of sorting and inserting, so keep them out of your data.
+
+:::caution[Known issue]
+When you merge from the command palette and type at once on a slow connection, the second word can be refused
+([#158](https://github.com/alephgrid/alephgrid/issues/158)).
+:::
+
+## On a Table
+
+A Table keeps formats for whole columns, not for single cells. The dialog has the title **Format column** and
+the name of the column. It has a number format, bold, italic, underline, strikethrough, colors, left, center or
+right, and wrap. There are no borders, and cell styles are off. The format painter leaves font size, borders and
+vertical alignment behind.
+
+## Keyboard shortcuts
+
+| Do this | Keys |
+|---|---|
+| Format cells | Cmd+1 or Ctrl+1 |
+| Bold, italic, underline | Cmd or Ctrl with B, I, U |
+| Paint with the format painter; stop | Enter; Escape |
+
+## Next
+
+- [Conditional formatting](../conditional-formatting/): colors that follow the values.
+- [Tables on a sheet](../tables/): banded rows, a total row and formats for a column.
+- [Print and page setup](../print/): how the sheet looks on paper.

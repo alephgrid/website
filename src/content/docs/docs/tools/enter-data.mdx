@@ -1,0 +1,175 @@
+---
+title: Enter and check data
+description: Limit what a cell can hold with dropdowns and rules, total cells with AutoSum, type times and long text, insert cells, and add checkboxes.
+---
+
+import Figure from '../../../../components/docs/Figure.astro';
+
+These tools help you fill a sheet without mistakes. You can give cells a dropdown, refuse wrong values, add
+totals with one key, type dates and times, put in cells between others, and tick checkboxes.
+
+## Fields that ask for cells
+
+Many dialogs ask for a range. Type it, such as `B2:D9`, or choose it on the sheet:
+
+1. Press the button at the end of the field, **Pick on the sheet**. The dialog steps aside.
+2. Drag over the cells. Or move with the arrow keys and hold Shift to select more.
+3. Press Enter or **Use these cells**. Escape goes back and changes nothing.
+
+## Data validation and dropdowns
+
+Use a rule when a column should hold only certain values: a status from a list, a number of hours, a date in
+this year.
+
+1. Select the cells, for example `C2:C8`.
+2. Choose **Data → Data validation…**. A panel opens at the right.
+3. Under **Allow**, choose **A list of values** and write one value on each line.
+4. Tick **Show values as chips** to draw each value in a color.
+5. Press **Add rule**.
+
+<Figure name="enter-data/list" alt="The Data validation panel. Allow is set to A list of values, with To do, In progress and Done. Show values as chips is ticked, and each value has a color. The button Add rule is at the bottom.">A list of three values, shown as chips.</Figure>
+
+A cell with a list has an arrow. Click it, or press Alt+Down, and choose a value.
+
+<Figure name="enter-data/dropdown" alt="A sheet of tasks. The list of the cell C5 is open and shows To do, In progress and Done.">The dropdown of one cell.</Figure>
+
+**Allow** has these kinds of rule for ordinary cells:
+
+| Kind | What you give |
+|---|---|
+| **A list of values** | The values, one on each line |
+| **A list from cells** | Cells that hold the values, on this sheet or another, such as `Lists!A2:A20` |
+| **Numbers**, **Whole numbers** | The smallest, the largest, or both |
+| **Dates**, **Times** | The first, the last, or both |
+| **Text, by length or words** | A shortest and a longest length, or words it must contain |
+| **Values that fit a formula** | A formula for the first cell, such as `=B2>0`. The other cells read the cells at the same distance |
+| **Checkbox** | Nothing. The cells become checkboxes |
+
+With a list, **Allow several values in a cell** lets you tick more than one. The cell holds them as
+`red, green`.
+
+### What happens to a wrong value
+
+**When a value is not allowed** has four choices:
+
+- **Reject it** asks you to edit the value again or cancel.
+- **Warn, and let the person decide** asks whether to keep it.
+- **Show a message, and keep it** keeps it and says why it breaks the rule.
+- **Keep it, and mark the cell** says nothing.
+
+A value that is kept gets a red corner. Under **Messages (optional)** you can write your own title and text,
+and a hint that shows when someone selects the cell.
+
+<Figure name="enter-data/warn" alt="A question with the title Keep this value? and the buttons Cancel, Edit again and Keep the value.">The question of a rule that warns: 14 hours, where the most is 10.</Figure>
+
+### Find the wrong values that are there
+
+A new rule does not change what is already in the cells. Choose **Data → Circle values that are not
+allowed** to put a red ring around each value that breaks its rule. **Clear circles**, in the same menu, takes
+the rings away. Only you see them.
+
+<Figure name="enter-data/circles" alt="The sheet of tasks. Two cells have a red ring: Later in the column Status and 12 in the column Hours.">*Later* is not in the list, and 12 hours is more than 10.</Figure>
+
+### On a Table
+
+The rule covers a whole column. The kinds are **A list of values**, **Numbers**, **Whole numbers**, **Dates**,
+**Text, by length or words** and **Anything but blank**. You can reject other values, or keep them. A value
+that you keep in a Table gets no red corner, and the circles do not cover Tables.
+
+**Limits.** A list has at most 500 values. The first 1,000 values that are not allowed are marked. A rule
+with a formula covers at most 500,000 cells. Results of formulas and pasted cells are not refused; they get
+the red corner.
+
+## AutoSum
+
+AutoSum writes the formula for a total.
+
+1. Select the empty cell under a column of numbers, or to the right of a row.
+2. Press Alt+=, or **Σ** in the toolbar. The formula opens in the cell with its range selected.
+3. Press Enter. To total other cells, select them first.
+
+<Figure name="enter-data/autosum" alt="A sheet with regions and two quarters. The cell B5 holds the formula =SUM(B2:B4), and the cells B2 to B4 are outlined.">AutoSum found the three numbers above.</Figure>
+
+The arrow beside **Σ**, and **Formulas → AutoSum**, also have **Average**, **Count numbers**, **Count all**,
+**Min** and **Max**.
+
+To total a block at once, select the numbers with one empty row below them and press Alt+=. Each column gets
+its total. Add an empty column at the right, and the rows get totals too. The corner where the two meet stays
+empty.
+
+A Table has a [total row](../tables/#the-total-row) instead.
+
+## Text of several lines
+
+Press Alt+Enter (Option+Enter on a Mac) to start a new line in a cell. The row grows to show it. For long
+text and formulas, press Cmd+Shift+U or Ctrl+Shift+U to open the formula bar wider.
+
+## Dates and times
+
+Type a time as `14:30`, `2:30 pm` or `14:30:15`. The cell holds a time that formulas can calculate with, and
+shows it the way you typed it. Put a date before it if you like: `2027-01-02 14:30`. If the cell shows `####`,
+make the column wider.
+
+`4/1/27` is read with the month first, as 1 April 2027. In a cell whose date format has the day first, such as
+`d/m/yy`, the day is read first. `2027-04-01` is the same day everywhere.
+
+To keep something as text, start with an apostrophe: `'14:30` or `'007`.
+
+:::caution[Known issues]
+- The **Text** format does not keep typed text: `007` becomes 7 ([#145](https://github.com/alephgrid/alephgrid/issues/145)). Use the apostrophe.
+- There is no region setting yet for dates that start with the day ([#153](https://github.com/alephgrid/alephgrid/issues/153)).
+- A time over 24 hours, shown as `[h]:mm`, becomes text if you open the cell and press Enter ([#152](https://github.com/alephgrid/alephgrid/issues/152)).
+- The first character is lost when it comes from an emoji picker ([#159](https://github.com/alephgrid/alephgrid/issues/159)).
+:::
+
+## Insert and delete cells
+
+Use this when a value is missing in the middle of a list and the rest should move along.
+
+1. Select the cells where the new ones should come.
+2. Choose **Edit → Insert cells…**, or press Cmd+Shift+= or Ctrl+Shift+=.
+3. Choose **Shift cells right**, **Shift cells down**, **Entire row** or **Entire column**.
+
+<Figure name="enter-data/insert" alt="The Insert cells dialog with four choices. Shift cells down is chosen.">The cells below the selection will move down.</Figure>
+
+**Edit → Delete cells…** (Cmd+- or Ctrl+-) works the same way and closes the gap. Formulas, notes, rules and
+merged cells move along. One undo brings everything back. When whole rows or columns are selected, nothing is
+asked.
+
+On a Table, the same commands insert and delete whole rows of the Table. A change that would cut through
+merged or locked cells is refused, and the message says why.
+
+## Checkboxes
+
+Use checkboxes for lists that you tick off.
+
+1. Select the cells and choose **Insert → Checkbox**. Empty cells become `FALSE`.
+2. Click a checkbox to tick it, or select it and press Space.
+3. Count the ticked ones with a formula: `=COUNTIF(B2:B5,TRUE)`.
+
+<Figure name="enter-data/checkbox" alt="A packing list with a checkbox for Tent, Table, Banner and Cables. Tent and Banner are ticked, and the row Done shows 2. The formula bar shows =COUNTIF(B2:B5,TRUE).">Two of four are done.</Figure>
+
+A cell with a formula that gives `TRUE` or `FALSE` can be a checkbox too: select it and choose **Insert →
+Checkbox**. It then follows its formula, and you cannot tick it by hand.
+
+**Insert → Remove checkboxes** shows the values again. You can add checkboxes to at most 10,000 cells at a
+time. In a Table, a column of true and false values has checkboxes already.
+
+## Keyboard shortcuts
+
+| Do this | Keys |
+|---|---|
+| Open the list of a cell | Alt+Down |
+| AutoSum | Alt+= |
+| New line in a cell | Alt+Enter |
+| Today's date | Cmd+; or Ctrl+; |
+| The time now | Cmd+Shift+; or Ctrl+Shift+; |
+| Insert cells | Cmd+Shift+= or Ctrl+Shift+= |
+| Delete cells | Cmd+- or Ctrl+- |
+| Change a checkbox | Space |
+
+## Next
+
+- [Clean up data](../clean-data/): remove repeats, split text, fill by example.
+- [Format cells](../format-cells/): show numbers and dates the way you want.
+- [Locks and protection](../protect/): stop changes to cells that are finished.

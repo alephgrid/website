@@ -1,0 +1,107 @@
+---
+title: Tables on a sheet
+description: Turn cells into a Table, give it banded rows and a total row, filter it with slicers, turn it back into cells, and refresh connected Tables.
+---
+
+import Figure from '../../../../components/docs/Figure.astro';
+
+A **Table** is a block of rows with a name for each column and one kind of value in each column. Use one when
+your list grows, when you want formulas such as `=SUM(orders[amount])`, or when you have more rows than ordinary
+cells can take. This page is about how a Table looks and works on a sheet. For millions of rows, see
+[Big tables](../../big-tables/).
+
+## Turn cells into a Table
+
+1. Select the cells, with the column names in the first row.
+2. Choose **Format → Format as table…**.
+3. Choose a look: **Plain**, **Banded**, **Strong header** or **Header + bands**.
+4. Give the Table a name and press **Create table**.
+
+<Figure name="tables/format-as-table" alt="The Format as table dialog with four looks, the name Orders and First row: Has column names. It says that the table takes the place of the cells A1:D6.">The dialog says where the Table will go.</Figure>
+
+If the cells start in row 1 and nothing else is in their columns, the Table takes their place. Otherwise it gets a
+new sheet and your cells stay. Formulas become the values they show.
+
+To add a row, type under the last one. To add a column, press **Add column** beside the last one.
+
+## Change how it looks
+
+Select a cell of the Table and press its name in the toolbar.
+
+<Figure name="tables/menu" alt="The menu of the Table Orders. It has Rename table, Column formats, Conditional formatting, Slicer, Total row, Banded rows, Stronger header, Bold first column, Copy table as ordinary cells, Convert to range and Export.">The menu of a Table.</Figure>
+
+- **Banded rows**, **Stronger header** and **Bold first column** change the whole Table.
+- Bold, colors, alignment and number formats in the toolbar go to every row of the column.
+
+### The total row
+
+**Total row** adds a row under the grid that stays in view. Press under a column to choose **Sum**, **Average**,
+**Count**, **Min**, **Max** or **None**. It counts only the rows that the filter keeps.
+
+<Figure name="tables/total-row" alt="The Table Orders with a total row at the foot. It shows the average 3 for qty and the sum 417.0 for amount.">An average and a sum.</Figure>
+
+The total row is not a row of cells. To read it in a formula, write `Orders[[#Totals],[amount]]`.
+
+## Slicers
+
+A slicer is a small panel with the values of one column. It is a filter that anyone can see and press.
+
+1. Select a cell of the Table and choose **Insert → Slicer…**.
+2. Choose the column and press **Insert slicer**.
+3. Press a value to show only its rows. Press it again to show all rows.
+
+<Figure name="tables/slicer" alt="The Table orders beside a slicer for region. North is chosen, and the status bar says 8,000 of 24,000 rows.">The slicer shows how many rows each region has.</Figure>
+
+To choose several values, press **Multi-select**, or hold Cmd or Ctrl. **Clear filter** shows all rows. Drag the
+slicer by its title and size it by its edges.
+
+A slicer also filters the [pivot tables](../pivot-tables/) of its Table, on every sheet.
+
+**Limits.** A slicer sets the filter of the Table itself, so everyone sees the same rows. If you delete the slicer,
+the filter stays on. A slicer lists 200 values, and a sheet takes 50 slicers.
+
+## Turn a Table back into cells
+
+- **Convert to range…** puts ordinary cells in the same place, in the order shown. The filter, colors by rule, total
+  row and data validation go, and calculated columns become values. Undo brings the Table back.
+- **Copy table as ordinary cells…** makes a copy on a new sheet and leaves the Table alone.
+
+**Limits.** Undo keeps up to 64 MB of changed cells for one step, so a larger conversion cannot be undone. A Table
+with too many rows for ordinary cells stays a Table. Undo does not bring back the link of a connected Table.
+
+## Connected Tables
+
+A Table can come from a database or another service. It is then read-only here: you can sort it, filter it, add
+calculated columns and use it in formulas. [Connect your data](../../connect/overview/) shows how to set one up.
+
+- **Data → Connected tables** lists them.
+- The name of the source is at the right of the formula bar. Press it to refresh the Table, to give it a schedule or
+  to make an editable copy.
+- A schedule refreshes every 15 minutes, every hour, every 6 hours, or once a day. It runs only while the server
+  runs.
+- For some sources an owner can turn on write-back. Your changes then wait in the workbook until you review and send
+  them. [Postgres](../../connect/postgres/) has the details.
+
+A refresh cannot be undone. It takes the rows as the source has them now.
+
+### Refresh all
+
+**Data → Refresh all** reads every connected Table again, then the Tables that were kept from a query, then the pivot
+tables. If one fails, the others still go on. A kept Table that you changed by hand is left as it is, and the
+message names it.
+
+## Keyboard shortcuts
+
+| Do this | Keys |
+|---|---|
+| Format as table | Ctrl+T, also on a Mac; or Cmd+Alt+T or Ctrl+Alt+T |
+| Total row | Tab to reach it, Left and Right to move, Enter for the choices |
+| Slicer | Tab to reach it, arrows to move it, Shift and arrows to size it, Delete to remove it |
+
+Many browsers on Windows and Linux keep Ctrl+T for a new tab. Use Ctrl+Alt+T there.
+
+## Next
+
+- [Table formulas](../../table-formulas/): read a Table by its column names.
+- [Pivot tables](../pivot-tables/): add up a Table by region, month or anything else.
+- [Conditional formatting](../conditional-formatting/#on-a-table): colors for a whole column.

@@ -37,6 +37,27 @@ export const sidebar = [
     ],
   },
   {
+    label: 'Everyday tools',
+    items: [
+      { label: 'Enter and check data', slug: 'docs/tools/enter-data' },
+      { label: 'Format cells', slug: 'docs/tools/format-cells' },
+      { label: 'Conditional formatting', slug: 'docs/tools/conditional-formatting' },
+      { label: 'Sort, filter and find', slug: 'docs/tools/sort-filter-find' },
+      { label: 'Clean up data', slug: 'docs/tools/clean-data' },
+      { label: 'Tables on a sheet', slug: 'docs/tools/tables' },
+      { label: 'Pivot tables', slug: 'docs/tools/pivot-tables' },
+      { label: 'Charts and sparklines', slug: 'docs/tools/charts' },
+      { label: 'Subtotals and groups', slug: 'docs/tools/subtotals-groups' },
+      { label: 'What-if tools', slug: 'docs/tools/what-if' },
+      { label: 'Check formulas', slug: 'docs/tools/check-formulas' },
+      { label: 'Locks and protection', slug: 'docs/tools/protect' },
+      { label: 'Versions and templates', slug: 'docs/tools/versions-templates' },
+      { label: 'Notes, links and pictures', slug: 'docs/tools/notes-links-pictures' },
+      { label: 'Print and page setup', slug: 'docs/tools/print' },
+      { label: 'Views and panes', slug: 'docs/tools/views' },
+    ],
+  },
+  {
     label: 'Data',
     items: [
       { label: 'Big tables', slug: 'docs/big-tables' },

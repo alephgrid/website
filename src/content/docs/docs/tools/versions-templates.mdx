@@ -1,0 +1,64 @@
+---
+title: Versions and templates
+description: Save a named copy of a workbook, open or restore it later, start from a built-in template, and save your own templates.
+---
+
+import Figure from '../../../../components/docs/Figure.astro';
+
+A version is a copy of the workbook as it is now, with a name. Save one before a large change, so you can go back. A
+template is a workbook to start new ones from.
+
+## Save a version
+
+1. Choose **File → Save a version…**.
+2. Give it a name that says why you keep it. A note is optional.
+3. Press **Save version**.
+
+<Figure name="versions-templates/save-version" alt="The Save a version dialog with the name Before the new prices and an empty note.">A name you will understand next month.</Figure>
+
+## Open or restore a version
+
+Choose **File → Versions**. The list shows who saved each version, when, and how large it is.
+
+<Figure name="versions-templates/versions" alt="The Versions dialog. It says 1 of 20 versions, and that a new one takes about 1.5 MB. Before the new prices has the buttons Open, Restore and Delete.">Each version can be opened, restored or deleted.</Figure>
+
+- **Open** shows the version in a new tab. Nobody can change it there, but you can copy from it.
+- **Restore…** asks first, then puts back all sheets and Tables, for everyone. Comments, saved queries, locks and the
+  history stay as they are now.
+
+You can undo a restore until something else changes. To be safe, save the present state as a version before you restore.
+
+**Limits.** A workbook keeps 20 versions. Each is a full copy and counts for the storage of the space. Saving, restoring
+and deleting need a person who can edit. A restore is refused while a sheet has a lock, while the workbook is protected,
+and when a Table is connected to a source. You cannot undo older steps after a restore. Versions are deleted with their
+workbook.
+
+:::caution[Known issue]
+A change made at the very moment a version is saved can fail with an error, rarely ([#166](https://github.com/alephgrid/alephgrid/issues/166)). The version is complete.
+Make the change again.
+:::
+
+To see single changes instead of whole copies, use **Tools → Change history**.
+
+## Start from a template
+
+1. Choose **File → New from template…**, or **From template…** on the home screen.
+2. Press a template. It opens as a new workbook.
+
+<Figure name="versions-templates/templates" alt="The New from template dialog with Monthly budget, Invoice, Project tracker, Sales pipeline, Timesheet, Inventory and Loan schedule. Below is the place for your own templates.">Seven templates are built in.</Figure>
+
+A template is an ordinary workbook with formulas, dropdowns, color rules and a chart. Change anything you like.
+
+## Save your own template
+
+Choose **File → Save as template…** in the workbook. It keeps a full copy, with its data, so take out the data that
+should not be in new workbooks first. It then stands under **Your templates**.
+
+**Limits.** You can keep 20 templates. Only you see them. A template belongs to the space you saved it from, counts for
+its storage and is deleted with it.
+
+## Next
+
+- [Locks and protection](../protect/): stop changes instead of going back.
+- [Importing and exporting](../../importing-data/): keep a copy outside Alephgrid.
+- [Operations](../../operations/): back up a server.

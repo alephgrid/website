@@ -99,8 +99,10 @@ such as `T[[a]:[c]]` are also refused.
 The first gives East, North, South and West. The second gives the ten orders with the largest amounts, because
 `amount` is the fourth column.
 
-The result may have at most 10,000 cells, and a larger one is refused when you type it. In 0.6.0 a long list can fail
-earlier: with `orders`, 1,500 amounts worked, and 2,500 showed `#ERROR!`. For a long list, filter the Table and choose
+The result may have at most 10,000 cells, and a larger one is refused when you type it. In 0.6.0 a long list fails
+much earlier with `#ERROR!`, and how early depends on the length of the values: with `orders`, about 1,800 amounts
+or about 900 product names still worked ([#184](https://github.com/alephgrid/alephgrid/issues/184)). A few hundred
+values are safe. For a long list, filter the Table and choose
 **View → Saved views → Save rows as a new Table (snapshot)…**.
 
 A filled cell in the way gives `#SPILL!`. Clear it, and the list appears.

@@ -1,0 +1,68 @@
+---
+title: Print and page setup
+description: See the pages before you print, set paper, scale, headers and repeated rows, print only some cells, and place page breaks.
+---
+
+import Figure from '../../../../components/docs/Figure.astro';
+
+The print view shows the pages as they will come out. Set them up there, then print them or save them as a PDF.
+
+## Print a sheet
+
+1. Press Cmd+P or Ctrl+P, or choose **File → Print…**.
+2. Check the pages at the left. The top says how many there are.
+3. Change the settings at the right.
+4. Press **Print**. The print window of your browser opens. To make a PDF, choose to save as PDF there. Leave the margins
+   at default and the scale at 100% in that window.
+
+<Figure name="print/preview" phone alt="The print view. It says 3 pages at 100%. The first page of an order list is at the left. The settings for range, paper, orientation, margins, scale and what to show are at the right.">Three pages, A4, portrait.</Figure>
+
+**Save page setup** keeps the settings with the sheet without printing. **Print** keeps them too. They go along in an Excel
+file.
+
+## The settings
+
+| Setting | What it does |
+|---|---|
+| **What to print** | The current sheet, the print area, the selection, or all sheets |
+| **Paper** | A4, A3, Letter or Legal, portrait or landscape, with normal, narrow, wide or custom margins |
+| **Scale** | Actual size, **Fit all columns on one page**, **Fit sheet on one page**, or a percent of your own |
+| **Show** | Gridlines, row numbers and column letters, and centering on the page |
+| **Repeat on every page** | Rows at the top, such as `1` or `1:2`, and columns at the left, such as `A` or `A:B` |
+| **Header** and **Footer** | A ready text, such as *Page 1 of 3*, or **Custom** with a left, a middle and a right part |
+| **Page order** | Down and then across, or the other way |
+
+For a list of several pages, write `1` under **Rows to repeat at top**, so that every page has the column names.
+
+<Figure name="print/more-settings" alt="The lower settings. Row 1 repeats at the top, there is no header, the footer is Page 1 of 3, and the page order is Down, then across.">Column names on every page, and page numbers.</Figure>
+
+## Print only some cells
+
+- Once: select the cells, open the print view and choose **Selection**.
+- Every time: select the cells and choose **File → Set print area to…**. The menu names the cells. **File → Clear print
+  area** prints the whole sheet again.
+
+## Set page breaks
+
+1. Select the cell where a new page should start.
+2. Choose **Insert → Page break → Page break above row…** or **Page break left of column…**. The same item takes the break
+   away again.
+3. Choose **View → Page-break preview** to see the pages on the sheet. Press **Close** when you are done.
+
+<Figure name="print/page-breaks" phone alt="The page-break preview. A green line above row 12 parts page 1 from page 2. A bar says 4 pages at 100%, with the signs for an automatic break and your break.">Solid lines are your breaks. Dashed lines are where a page is full.</Figure>
+
+## What comes out
+
+- Cells print as the sheet shows them, with charts and pictures. Pages are light also in the dark theme.
+- Hidden and folded rows and columns are left out.
+- A Table prints the rows that its filter shows, then its total row.
+- People who can only view a workbook can print it. Their settings are not kept.
+
+**Limits.** At most 50,000 rows, 500,000 cells and 5,000 pages at once. For more, select the cells you need and print the
+selection.
+
+## Next
+
+- [Format cells](../format-cells/): borders, wrap and alignment.
+- [Views and panes](../views/): change what you see on the screen.
+- [Importing and exporting](../../importing-data/): send a file instead of paper.

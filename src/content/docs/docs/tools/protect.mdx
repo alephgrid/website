@@ -1,0 +1,81 @@
+---
+title: Locks and protection
+description: Lock finished cells with a reason, protect a sheet and leave some cells open, hide formulas from viewers, and protect the sheets of a workbook.
+---
+
+import Figure from '../../../../components/docs/Figure.astro';
+
+Locks stop changes by mistake. They hold for everyone, for you and for AI agents too, until an owner takes them off.
+
+| You want to | Use |
+|---|---|
+| Lock a few cells and say why | [Lock cells](#lock-cells) |
+| Lock a whole sheet, with some cells open for typing | [Protect a sheet](#protect-a-sheet) |
+| Keep sheets from being added, deleted or renamed | [Protect the workbook](#protect-the-workbook) |
+
+## Lock cells
+
+1. Select the cells, here `B2:B4`.
+2. Choose **Sheet → Lock cells…**.
+3. Write a reason if you like. Press **Lock B2:B4**.
+
+<Figure name="protect/locks" alt="The Lock cells panel on its tab Locks. B2:B4 is in the list of locked cells with the reason Agreed in June and the button Unlock.">One locked range and its reason.</Figure>
+
+When someone types in a locked cell, a card gives the reason. **Unlock…** opens the panel.
+
+<Figure name="protect/locked" alt="The cell B3 has a small lock. The card says: B2:B4 is locked: Agreed in June. Nobody can change it until it is unlocked, agents and you included.">What people see when they type.</Figure>
+
+Column widths, hiding and folding still work.
+
+**Limits.** Only an owner can lock and unlock. A sheet has at most 200 locked ranges. You cannot lock part of a Table;
+protect its sheet instead. Undo does not take a lock off. A sheet with locked cells cannot be deleted.
+
+## Protect a sheet
+
+Use this for a form or a budget where people fill in some cells and must not touch the formulas.
+
+1. Select the cells to leave open, here `C2:C4`.
+2. Choose **Sheet → Protect sheet…**.
+3. Press **Add C2:C4**. Everything else on the sheet will be locked.
+4. Under **People can still**, tick what is allowed, such as **Sort** or **Format cells**.
+5. Press **Protect sheet**.
+
+<Figure name="protect/protect-sheet" alt="The dialog Protect Budget. C2:C4 is open for everyone who can edit, agents too. Under People can still, only selecting cells is ticked. Hidden formulas and Password for files are closed.">The column **Actual** stays open.</Figure>
+
+Typing in a protected cell shows why it is refused. An owner can press **Allow editing** to open the selected cells and
+keep the rest protected, or **Unprotect sheet**.
+
+<Figure name="protect/protected" alt="The card on B3 says: This sheet is protected. It has the buttons Allow editing B3 and Unprotect sheet.">The card that an owner sees.</Figure>
+
+To change the settings later, choose **Sheet → Change protection…**. **Sheet → Unprotect sheet** ends the protection.
+
+### Hide formulas
+
+Open **Hidden formulas** in the dialog and name the cells. People who can only view, and their agents, then see the
+value and not the formula, also in their exports. Editors still see it.
+
+### The password is only for files
+
+**Password for files** goes along in an XLSX file, and other programs ask for it. It does not keep anyone out: whoever has
+the file can remove it. An editor who knows the password can unprotect the sheet in Alephgrid. After five wrong passwords
+they wait 15 minutes. What people may do in Alephgrid is decided by their role. See
+[Collaboration and teams](../../teams/).
+
+### On a server with accounts
+
+You can open cells for some people by name instead of for everyone. Agents get none of these cells, also when they work
+for such a person.
+
+**Limits.** Only an owner can protect a sheet. A sheet has at most 200 open ranges. If you allow people to delete rows
+or columns, that also deletes locked cells in them. XLSX files do not carry hidden formulas or the people of a range.
+
+## Protect the workbook
+
+Choose **Sheet → Protect workbook…** and press **Protect workbook**. Nobody can then add, delete, rename, move, hide or
+show a sheet. Cells can still be changed. Only an owner can turn this on.
+
+## Next
+
+- [Versions and templates](../versions-templates/): keep a copy to go back to.
+- [Enter and check data](../enter-data/): say what open cells may hold.
+- [Agents over MCP](../../agents-mcp/): what an AI agent can do in a workbook.

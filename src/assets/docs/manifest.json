@@ -96,6 +96,582 @@
     "script": "scripts/docs-captures/big-tables.mjs"
   },
   {
+    "file": "charts/chart-dark.webp",
+    "page": "docs/tools/charts",
+    "shows": "A line chart with the bar of tools under it",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/charts.mjs"
+  },
+  {
+    "file": "charts/chart-light.webp",
+    "page": "docs/tools/charts",
+    "shows": "A line chart with the bar of tools under it",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/charts.mjs"
+  },
+  {
+    "file": "charts/combo-dark.webp",
+    "page": "docs/tools/charts",
+    "shows": "A combo chart: orders as bars, the average order as a line on the right axis",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/charts.mjs"
+  },
+  {
+    "file": "charts/combo-light.webp",
+    "page": "docs/tools/charts",
+    "shows": "A combo chart: orders as bars, the average order as a line on the right axis",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/charts.mjs"
+  },
+  {
+    "file": "charts/histogram-dark.webp",
+    "page": "docs/tools/charts",
+    "shows": "A histogram of the column minutes",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/charts.mjs"
+  },
+  {
+    "file": "charts/histogram-light.webp",
+    "page": "docs/tools/charts",
+    "shows": "A histogram of the column minutes",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/charts.mjs"
+  },
+  {
+    "file": "charts/panel-dark.webp",
+    "page": "docs/tools/charts",
+    "shows": "The Chart panel: the types, and the titles",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/charts.mjs"
+  },
+  {
+    "file": "charts/panel-light.webp",
+    "page": "docs/tools/charts",
+    "shows": "The Chart panel: the types, and the titles",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/charts.mjs"
+  },
+  {
+    "file": "charts/sparkline-dialog-dark.webp",
+    "page": "docs/tools/charts",
+    "shows": "The dialog for sparklines, with the numbers and the cells to draw in",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/charts.mjs"
+  },
+  {
+    "file": "charts/sparkline-dialog-light.webp",
+    "page": "docs/tools/charts",
+    "shows": "The dialog for sparklines, with the numbers and the cells to draw in",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/charts.mjs"
+  },
+  {
+    "file": "charts/sparklines-dark.webp",
+    "page": "docs/tools/charts",
+    "shows": "A small line in E2 to E5 for the three months of each row",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/charts.mjs"
+  },
+  {
+    "file": "charts/sparklines-light.webp",
+    "page": "docs/tools/charts",
+    "shows": "A small line in E2 to E5 for the three months of each row",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/charts.mjs"
+  },
+  {
+    "file": "charts/trendline-dark.webp",
+    "page": "docs/tools/charts",
+    "shows": "The line chart with a trendline and its equation",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/charts.mjs"
+  },
+  {
+    "file": "charts/trendline-light.webp",
+    "page": "docs/tools/charts",
+    "shows": "The line chart with a trendline and its equation",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/charts.mjs"
+  },
+  {
+    "file": "charts/waterfall-dark.webp",
+    "page": "docs/tools/charts",
+    "shows": "A waterfall chart from a start of 500 to a total of 390",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/charts.mjs"
+  },
+  {
+    "file": "charts/waterfall-light.webp",
+    "page": "docs/tools/charts",
+    "shows": "A waterfall chart from a start of 500 to a total of 390",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/charts.mjs"
+  },
+  {
+    "file": "check-formulas/calculation-options-dark.webp",
+    "page": "docs/tools/check-formulas",
+    "shows": "The Calculation options dialog",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/check-formulas.mjs"
+  },
+  {
+    "file": "check-formulas/calculation-options-light.webp",
+    "page": "docs/tools/check-formulas",
+    "shows": "The Calculation options dialog",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/check-formulas.mjs"
+  },
+  {
+    "file": "check-formulas/evaluate-dark.webp",
+    "page": "docs/tools/check-formulas",
+    "shows": "Evaluate formula at step 3 of 4, with every step in a list",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/check-formulas.mjs"
+  },
+  {
+    "file": "check-formulas/evaluate-light.webp",
+    "page": "docs/tools/check-formulas",
+    "shows": "Evaluate formula at step 3 of 4, with every step in a list",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/check-formulas.mjs"
+  },
+  {
+    "file": "check-formulas/mistake-card-dark.webp",
+    "page": "docs/tools/check-formulas",
+    "shows": "The card of D7: the sum leaves out a number next to its range, with the formula that would take it in",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/check-formulas.mjs"
+  },
+  {
+    "file": "check-formulas/mistake-card-light.webp",
+    "page": "docs/tools/check-formulas",
+    "shows": "The card of D7: the sum leaves out a number next to its range, with the formula that would take it in",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/check-formulas.mjs"
+  },
+  {
+    "file": "check-formulas/mistake-card-phone-dark.webp",
+    "page": "docs/tools/check-formulas",
+    "shows": "The same card, for a phone",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/check-formulas.mjs"
+  },
+  {
+    "file": "check-formulas/mistake-card-phone-light.webp",
+    "page": "docs/tools/check-formulas",
+    "shows": "The same card, for a phone",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/check-formulas.mjs"
+  },
+  {
+    "file": "check-formulas/mistakes-panel-dark.webp",
+    "page": "docs/tools/check-formulas",
+    "shows": "The list of possible mistakes in the sheet",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/check-formulas.mjs"
+  },
+  {
+    "file": "check-formulas/mistakes-panel-light.webp",
+    "page": "docs/tools/check-formulas",
+    "shows": "The list of possible mistakes in the sheet",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/check-formulas.mjs"
+  },
+  {
+    "file": "check-formulas/show-formulas-dark.webp",
+    "page": "docs/tools/check-formulas",
+    "shows": "Cells show their formulas instead of values",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/check-formulas.mjs"
+  },
+  {
+    "file": "check-formulas/show-formulas-light.webp",
+    "page": "docs/tools/check-formulas",
+    "shows": "Cells show their formulas instead of values",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/check-formulas.mjs"
+  },
+  {
+    "file": "check-formulas/trace-dark.webp",
+    "page": "docs/tools/check-formulas",
+    "shows": "The Trace cells panel for D2: the cells it reads and the cell that reads it",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/check-formulas.mjs"
+  },
+  {
+    "file": "check-formulas/trace-light.webp",
+    "page": "docs/tools/check-formulas",
+    "shows": "The Trace cells panel for D2: the cells it reads and the cell that reads it",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/check-formulas.mjs"
+  },
+  {
+    "file": "check-formulas/watch-dark.webp",
+    "page": "docs/tools/check-formulas",
+    "shows": "The Watch cells panel says that D7 changed",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/check-formulas.mjs"
+  },
+  {
+    "file": "check-formulas/watch-light.webp",
+    "page": "docs/tools/check-formulas",
+    "shows": "The Watch cells panel says that D7 changed",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/check-formulas.mjs"
+  },
+  {
+    "file": "clean-data/duplicates-dark.webp",
+    "page": "docs/tools/clean-data",
+    "shows": "The Remove duplicates dialog: one row will go",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/clean-data.mjs"
+  },
+  {
+    "file": "clean-data/duplicates-light.webp",
+    "page": "docs/tools/clean-data",
+    "shows": "The Remove duplicates dialog: one row will go",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/clean-data.mjs"
+  },
+  {
+    "file": "clean-data/flash-dark.webp",
+    "page": "docs/tools/clean-data",
+    "shows": "Flash fill shows three names before it writes them",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/clean-data.mjs"
+  },
+  {
+    "file": "clean-data/flash-light.webp",
+    "page": "docs/tools/clean-data",
+    "shows": "Flash fill shows three names before it writes them",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/clean-data.mjs"
+  },
+  {
+    "file": "clean-data/split-dark.webp",
+    "page": "docs/tools/clean-data",
+    "shows": "The Split text to columns dialog with a preview of three parts",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/clean-data.mjs"
+  },
+  {
+    "file": "clean-data/split-light.webp",
+    "page": "docs/tools/clean-data",
+    "shows": "The Split text to columns dialog with a preview of three parts",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/clean-data.mjs"
+  },
+  {
+    "file": "conditional-formatting/condition-dark.webp",
+    "page": "docs/tools/conditional-formatting",
+    "shows": "The Conditional formatting panel with a rule for numbers below 10",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/conditional-formatting.mjs"
+  },
+  {
+    "file": "conditional-formatting/condition-light.webp",
+    "page": "docs/tools/conditional-formatting",
+    "shows": "The Conditional formatting panel with a rule for numbers below 10",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/conditional-formatting.mjs"
+  },
+  {
+    "file": "conditional-formatting/result-dark.webp",
+    "page": "docs/tools/conditional-formatting",
+    "shows": "Low stock in red, a color scale on Sold and data bars on Change",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/conditional-formatting.mjs"
+  },
+  {
+    "file": "conditional-formatting/result-light.webp",
+    "page": "docs/tools/conditional-formatting",
+    "shows": "Low stock in red, a color scale on Sold and data bars on Change",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/conditional-formatting.mjs"
+  },
+  {
+    "file": "conditional-formatting/rules-dark.webp",
+    "page": "docs/tools/conditional-formatting",
+    "shows": "The list of rules on the sheet",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/conditional-formatting.mjs"
+  },
+  {
+    "file": "conditional-formatting/rules-light.webp",
+    "page": "docs/tools/conditional-formatting",
+    "shows": "The list of rules on the sheet",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/conditional-formatting.mjs"
+  },
+  {
+    "file": "conditional-formatting/scale-dark.webp",
+    "page": "docs/tools/conditional-formatting",
+    "shows": "The settings of a color scale",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/conditional-formatting.mjs"
+  },
+  {
+    "file": "conditional-formatting/scale-light.webp",
+    "page": "docs/tools/conditional-formatting",
+    "shows": "The settings of a color scale",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/conditional-formatting.mjs"
+  },
+  {
+    "file": "conditional-formatting/table-dark.webp",
+    "page": "docs/tools/conditional-formatting",
+    "shows": "Amounts above the limit of their row have a yellow fill",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/conditional-formatting.mjs"
+  },
+  {
+    "file": "conditional-formatting/table-light.webp",
+    "page": "docs/tools/conditional-formatting",
+    "shows": "Amounts above the limit of their row have a yellow fill",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/conditional-formatting.mjs"
+  },
+  {
+    "file": "conditional-formatting/table-rule-dark.webp",
+    "page": "docs/tools/conditional-formatting",
+    "shows": "A rule with a formula for the amount column of a Table",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/conditional-formatting.mjs"
+  },
+  {
+    "file": "conditional-formatting/table-rule-light.webp",
+    "page": "docs/tools/conditional-formatting",
+    "shows": "A rule with a formula for the amount column of a Table",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/conditional-formatting.mjs"
+  },
+  {
+    "file": "enter-data/autosum-dark.webp",
+    "page": "docs/tools/enter-data",
+    "shows": "The formula that AutoSum writes in B5, with its cells outlined",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/enter-data.mjs"
+  },
+  {
+    "file": "enter-data/autosum-light.webp",
+    "page": "docs/tools/enter-data",
+    "shows": "The formula that AutoSum writes in B5, with its cells outlined",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/enter-data.mjs"
+  },
+  {
+    "file": "enter-data/checkbox-dark.webp",
+    "page": "docs/tools/enter-data",
+    "shows": "Checkboxes in B2 to B5, two of them ticked, and their count",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/enter-data.mjs"
+  },
+  {
+    "file": "enter-data/checkbox-light.webp",
+    "page": "docs/tools/enter-data",
+    "shows": "Checkboxes in B2 to B5, two of them ticked, and their count",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/enter-data.mjs"
+  },
+  {
+    "file": "enter-data/circles-dark.webp",
+    "page": "docs/tools/enter-data",
+    "shows": "Red rings around two values that break a rule",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/enter-data.mjs"
+  },
+  {
+    "file": "enter-data/circles-light.webp",
+    "page": "docs/tools/enter-data",
+    "shows": "Red rings around two values that break a rule",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/enter-data.mjs"
+  },
+  {
+    "file": "enter-data/dropdown-dark.webp",
+    "page": "docs/tools/enter-data",
+    "shows": "The list of allowed values open in a cell",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/enter-data.mjs"
+  },
+  {
+    "file": "enter-data/dropdown-light.webp",
+    "page": "docs/tools/enter-data",
+    "shows": "The list of allowed values open in a cell",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/enter-data.mjs"
+  },
+  {
+    "file": "enter-data/insert-dark.webp",
+    "page": "docs/tools/enter-data",
+    "shows": "The Insert cells dialog",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/enter-data.mjs"
+  },
+  {
+    "file": "enter-data/insert-light.webp",
+    "page": "docs/tools/enter-data",
+    "shows": "The Insert cells dialog",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/enter-data.mjs"
+  },
+  {
+    "file": "enter-data/list-dark.webp",
+    "page": "docs/tools/enter-data",
+    "shows": "The Data validation panel with a list of three values, shown as chips",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/enter-data.mjs"
+  },
+  {
+    "file": "enter-data/list-light.webp",
+    "page": "docs/tools/enter-data",
+    "shows": "The Data validation panel with a list of three values, shown as chips",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/enter-data.mjs"
+  },
+  {
+    "file": "enter-data/warn-dark.webp",
+    "page": "docs/tools/enter-data",
+    "shows": "The question Keep this value?",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/enter-data.mjs"
+  },
+  {
+    "file": "enter-data/warn-light.webp",
+    "page": "docs/tools/enter-data",
+    "shows": "The question Keep this value?",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/enter-data.mjs"
+  },
+  {
+    "file": "format-cells/border-dark.webp",
+    "page": "docs/tools/format-cells",
+    "shows": "The Border tab of Format cells, with a double line on the top edge",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/format-cells.mjs"
+  },
+  {
+    "file": "format-cells/border-light.webp",
+    "page": "docs/tools/format-cells",
+    "shows": "The Border tab of Format cells, with a double line on the top edge",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/format-cells.mjs"
+  },
+  {
+    "file": "format-cells/number-dark.webp",
+    "page": "docs/tools/format-cells",
+    "shows": "The Number tab of Format cells, with a preview of the active cell",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/format-cells.mjs"
+  },
+  {
+    "file": "format-cells/number-light.webp",
+    "page": "docs/tools/format-cells",
+    "shows": "The Number tab of Format cells, with a preview of the active cell",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/format-cells.mjs"
+  },
+  {
+    "file": "format-cells/result-dark.webp",
+    "page": "docs/tools/format-cells",
+    "shows": "The budget with a filled header, currency and a double line over the total",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/format-cells.mjs"
+  },
+  {
+    "file": "format-cells/result-light.webp",
+    "page": "docs/tools/format-cells",
+    "shows": "The budget with a filled header, currency and a double line over the total",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/format-cells.mjs"
+  },
+  {
+    "file": "format-cells/styles-dark.webp",
+    "page": "docs/tools/format-cells",
+    "shows": "The Cell styles dialog",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/format-cells.mjs"
+  },
+  {
+    "file": "format-cells/styles-light.webp",
+    "page": "docs/tools/format-cells",
+    "shows": "The Cell styles dialog",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/format-cells.mjs"
+  },
+  {
     "file": "functions/margin-dark.webp",
     "page": "docs/functions",
     "shows": "The function MARGIN in the editor, tried with 100 and 60",
@@ -480,6 +1056,486 @@
     "script": "scripts/docs-captures/importing-data.mjs"
   },
   {
+    "file": "notes-links-pictures/comments-dark.webp",
+    "page": "docs/tools/notes-links-pictures",
+    "shows": "The Comments panel with one open comment on B3",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/notes-links-pictures.mjs"
+  },
+  {
+    "file": "notes-links-pictures/comments-light.webp",
+    "page": "docs/tools/notes-links-pictures",
+    "shows": "The Comments panel with one open comment on B3",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/notes-links-pictures.mjs"
+  },
+  {
+    "file": "notes-links-pictures/link-dark.webp",
+    "page": "docs/tools/notes-links-pictures",
+    "shows": "The card of a cell with a link",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/notes-links-pictures.mjs"
+  },
+  {
+    "file": "notes-links-pictures/link-dialog-dark.webp",
+    "page": "docs/tools/notes-links-pictures",
+    "shows": "The Link dialog with a web address",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/notes-links-pictures.mjs"
+  },
+  {
+    "file": "notes-links-pictures/link-dialog-light.webp",
+    "page": "docs/tools/notes-links-pictures",
+    "shows": "The Link dialog with a web address",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/notes-links-pictures.mjs"
+  },
+  {
+    "file": "notes-links-pictures/link-light.webp",
+    "page": "docs/tools/notes-links-pictures",
+    "shows": "The card of a cell with a link",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/notes-links-pictures.mjs"
+  },
+  {
+    "file": "notes-links-pictures/link-phone-dark.webp",
+    "page": "docs/tools/notes-links-pictures",
+    "shows": "The same card, for a phone",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/notes-links-pictures.mjs"
+  },
+  {
+    "file": "notes-links-pictures/link-phone-light.webp",
+    "page": "docs/tools/notes-links-pictures",
+    "shows": "The same card, for a phone",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/notes-links-pictures.mjs"
+  },
+  {
+    "file": "notes-links-pictures/note-dark.webp",
+    "page": "docs/tools/notes-links-pictures",
+    "shows": "The card of a cell with a note, and the mark in its corner",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/notes-links-pictures.mjs"
+  },
+  {
+    "file": "notes-links-pictures/note-light.webp",
+    "page": "docs/tools/notes-links-pictures",
+    "shows": "The card of a cell with a note, and the mark in its corner",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/notes-links-pictures.mjs"
+  },
+  {
+    "file": "notes-links-pictures/picture-dark.webp",
+    "page": "docs/tools/notes-links-pictures",
+    "shows": "A picture over the cells, with the squares that size it and the button Edit",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/notes-links-pictures.mjs"
+  },
+  {
+    "file": "notes-links-pictures/picture-light.webp",
+    "page": "docs/tools/notes-links-pictures",
+    "shows": "A picture over the cells, with the squares that size it and the button Edit",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/notes-links-pictures.mjs"
+  },
+  {
+    "file": "notes-links-pictures/shape-dark.webp",
+    "page": "docs/tools/notes-links-pictures",
+    "shows": "A callout with text, and the bar with its fill, outline, text and order",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/notes-links-pictures.mjs"
+  },
+  {
+    "file": "notes-links-pictures/shape-light.webp",
+    "page": "docs/tools/notes-links-pictures",
+    "shows": "A callout with text, and the bar with its fill, outline, text and order",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/notes-links-pictures.mjs"
+  },
+  {
+    "file": "notes-links-pictures/shape-phone-dark.webp",
+    "page": "docs/tools/notes-links-pictures",
+    "shows": "The same callout, for a phone",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/notes-links-pictures.mjs"
+  },
+  {
+    "file": "notes-links-pictures/shape-phone-light.webp",
+    "page": "docs/tools/notes-links-pictures",
+    "shows": "The same callout, for a phone",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/notes-links-pictures.mjs"
+  },
+  {
+    "file": "notes-links-pictures/symbols-dark.webp",
+    "page": "docs/tools/notes-links-pictures",
+    "shows": "The Symbols dialog",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/notes-links-pictures.mjs"
+  },
+  {
+    "file": "notes-links-pictures/symbols-light.webp",
+    "page": "docs/tools/notes-links-pictures",
+    "shows": "The Symbols dialog",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/notes-links-pictures.mjs"
+  },
+  {
+    "file": "pivot-tables/insert-dark.webp",
+    "page": "docs/tools/pivot-tables",
+    "shows": "The dialog that makes a pivot table of the Table orders",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/pivot-tables.mjs"
+  },
+  {
+    "file": "pivot-tables/insert-light.webp",
+    "page": "docs/tools/pivot-tables",
+    "shows": "The dialog that makes a pivot table of the Table orders",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/pivot-tables.mjs"
+  },
+  {
+    "file": "pivot-tables/panel-dark.webp",
+    "page": "docs/tools/pivot-tables",
+    "shows": "The Pivot table fields panel with region in Rows, year in Columns and amount in Values",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/pivot-tables.mjs"
+  },
+  {
+    "file": "pivot-tables/panel-light.webp",
+    "page": "docs/tools/pivot-tables",
+    "shows": "The Pivot table fields panel with region in Rows, year in Columns and amount in Values",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/pivot-tables.mjs"
+  },
+  {
+    "file": "pivot-tables/result-dark.webp",
+    "page": "docs/tools/pivot-tables",
+    "shows": "The pivot table: the amount for each region and year, with grand totals",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/pivot-tables.mjs"
+  },
+  {
+    "file": "pivot-tables/result-light.webp",
+    "page": "docs/tools/pivot-tables",
+    "shows": "The pivot table: the amount for each region and year, with grand totals",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/pivot-tables.mjs"
+  },
+  {
+    "file": "pivot-tables/value-menu-dark.webp",
+    "page": "docs/tools/pivot-tables",
+    "shows": "The settings of the field amount under Values",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/pivot-tables.mjs"
+  },
+  {
+    "file": "pivot-tables/value-menu-light.webp",
+    "page": "docs/tools/pivot-tables",
+    "shows": "The settings of the field amount under Values",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/pivot-tables.mjs"
+  },
+  {
+    "file": "print/more-settings-dark.webp",
+    "page": "docs/tools/print",
+    "shows": "The lower settings of the Print window: rows and columns to repeat, header, footer and page order",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/print.mjs"
+  },
+  {
+    "file": "print/more-settings-light.webp",
+    "page": "docs/tools/print",
+    "shows": "The lower settings of the Print window: rows and columns to repeat, header, footer and page order",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/print.mjs"
+  },
+  {
+    "file": "print/page-breaks-dark.webp",
+    "page": "docs/tools/print",
+    "shows": "The page-break preview: a break set above row 12, and the numbers of the pages",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/print.mjs"
+  },
+  {
+    "file": "print/page-breaks-light.webp",
+    "page": "docs/tools/print",
+    "shows": "The page-break preview: a break set above row 12, and the numbers of the pages",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/print.mjs"
+  },
+  {
+    "file": "print/page-breaks-phone-dark.webp",
+    "page": "docs/tools/print",
+    "shows": "The page-break preview on a narrow screen",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/print.mjs"
+  },
+  {
+    "file": "print/page-breaks-phone-light.webp",
+    "page": "docs/tools/print",
+    "shows": "The page-break preview on a narrow screen",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/print.mjs"
+  },
+  {
+    "file": "print/preview-dark.webp",
+    "page": "docs/tools/print",
+    "shows": "The Print window with the pages of the sheet",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/print.mjs"
+  },
+  {
+    "file": "print/preview-light.webp",
+    "page": "docs/tools/print",
+    "shows": "The Print window with the pages of the sheet",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/print.mjs"
+  },
+  {
+    "file": "print/preview-phone-dark.webp",
+    "page": "docs/tools/print",
+    "shows": "The Print window on a narrow screen",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/print.mjs"
+  },
+  {
+    "file": "print/preview-phone-light.webp",
+    "page": "docs/tools/print",
+    "shows": "The Print window on a narrow screen",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/print.mjs"
+  },
+  {
+    "file": "protect/locked-dark.webp",
+    "page": "docs/tools/protect",
+    "shows": "A locked cell says who can change it and why it is locked",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/protect.mjs"
+  },
+  {
+    "file": "protect/locked-light.webp",
+    "page": "docs/tools/protect",
+    "shows": "A locked cell says who can change it and why it is locked",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/protect.mjs"
+  },
+  {
+    "file": "protect/locks-dark.webp",
+    "page": "docs/tools/protect",
+    "shows": "The Lock cells panel with one locked range and its reason",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/protect.mjs"
+  },
+  {
+    "file": "protect/locks-light.webp",
+    "page": "docs/tools/protect",
+    "shows": "The Lock cells panel with one locked range and its reason",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/protect.mjs"
+  },
+  {
+    "file": "protect/protect-sheet-dark.webp",
+    "page": "docs/tools/protect",
+    "shows": "The Protect sheet dialog with C2 to C4 left open",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/protect.mjs"
+  },
+  {
+    "file": "protect/protect-sheet-light.webp",
+    "page": "docs/tools/protect",
+    "shows": "The Protect sheet dialog with C2 to C4 left open",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/protect.mjs"
+  },
+  {
+    "file": "protect/protected-dark.webp",
+    "page": "docs/tools/protect",
+    "shows": "A protected cell says why it cannot be changed, with buttons for an owner",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/protect.mjs"
+  },
+  {
+    "file": "protect/protected-light.webp",
+    "page": "docs/tools/protect",
+    "shows": "A protected cell says why it cannot be changed, with buttons for an owner",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/protect.mjs"
+  },
+  {
+    "file": "sort-filter-find/advanced-dark.webp",
+    "page": "docs/tools/sort-filter-find",
+    "shows": "The Advanced filter dialog with a range and its conditions",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/sort-filter-find.mjs"
+  },
+  {
+    "file": "sort-filter-find/advanced-light.webp",
+    "page": "docs/tools/sort-filter-find",
+    "shows": "The Advanced filter dialog with a range and its conditions",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/sort-filter-find.mjs"
+  },
+  {
+    "file": "sort-filter-find/advanced-result-dark.webp",
+    "page": "docs/tools/sort-filter-find",
+    "shows": "Orders of the North above 100 and of the East, with the conditions under them",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/sort-filter-find.mjs"
+  },
+  {
+    "file": "sort-filter-find/advanced-result-light.webp",
+    "page": "docs/tools/sort-filter-find",
+    "shows": "Orders of the North above 100 and of the East, with the conditions under them",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/sort-filter-find.mjs"
+  },
+  {
+    "file": "sort-filter-find/color-dark.webp",
+    "page": "docs/tools/sort-filter-find",
+    "shows": "The filter of the column Region, with the menu of a color open",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/sort-filter-find.mjs"
+  },
+  {
+    "file": "sort-filter-find/color-light.webp",
+    "page": "docs/tools/sort-filter-find",
+    "shows": "The filter of the column Region, with the menu of a color open",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/sort-filter-find.mjs"
+  },
+  {
+    "file": "sort-filter-find/find-dark.webp",
+    "page": "docs/tools/sort-filter-find",
+    "shows": "The find bar with its replace row, in the selected cells",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/sort-filter-find.mjs"
+  },
+  {
+    "file": "sort-filter-find/find-light.webp",
+    "page": "docs/tools/sort-filter-find",
+    "shows": "The find bar with its replace row, in the selected cells",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/sort-filter-find.mjs"
+  },
+  {
+    "file": "sort-filter-find/list-dark.webp",
+    "page": "docs/tools/sort-filter-find",
+    "shows": "The New list dialog with High, Medium and Low",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/sort-filter-find.mjs"
+  },
+  {
+    "file": "sort-filter-find/list-light.webp",
+    "page": "docs/tools/sort-filter-find",
+    "shows": "The New list dialog with High, Medium and Low",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/sort-filter-find.mjs"
+  },
+  {
+    "file": "sort-filter-find/sort-dark.webp",
+    "page": "docs/tools/sort-filter-find",
+    "shows": "The Sort dialog with two levels: Priority by a list, then Amount",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/sort-filter-find.mjs"
+  },
+  {
+    "file": "sort-filter-find/sort-light.webp",
+    "page": "docs/tools/sort-filter-find",
+    "shows": "The Sort dialog with two levels: Priority by a list, then Amount",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/sort-filter-find.mjs"
+  },
+  {
+    "file": "sort-filter-find/sorted-dark.webp",
+    "page": "docs/tools/sort-filter-find",
+    "shows": "The rows sorted by priority, then by amount",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/sort-filter-find.mjs"
+  },
+  {
+    "file": "sort-filter-find/sorted-light.webp",
+    "page": "docs/tools/sort-filter-find",
+    "shows": "The rows sorted by priority, then by amount",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/sort-filter-find.mjs"
+  },
+  {
+    "file": "sort-filter-find/special-dark.webp",
+    "page": "docs/tools/sort-filter-find",
+    "shows": "Go to special found three blank cells",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/sort-filter-find.mjs"
+  },
+  {
+    "file": "sort-filter-find/special-light.webp",
+    "page": "docs/tools/sort-filter-find",
+    "shows": "Go to special found three blank cells",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/sort-filter-find.mjs"
+  },
+  {
     "file": "spreadsheets/format-cells-dark.webp",
     "page": "docs/spreadsheets",
     "shows": "The Format cells window on its Number tab, for C4:C9",
@@ -624,6 +1680,86 @@
     "script": "scripts/docs-captures/sql-workspace.mjs"
   },
   {
+    "file": "subtotals-groups/consolidate-dark.webp",
+    "page": "docs/tools/subtotals-groups",
+    "shows": "The Consolidate dialog with a range on each of two sheets",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/subtotals-groups.mjs"
+  },
+  {
+    "file": "subtotals-groups/consolidate-light.webp",
+    "page": "docs/tools/subtotals-groups",
+    "shows": "The Consolidate dialog with a range on each of two sheets",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/subtotals-groups.mjs"
+  },
+  {
+    "file": "subtotals-groups/consolidate-result-dark.webp",
+    "page": "docs/tools/subtotals-groups",
+    "shows": "One row for each item, with the sums of both sheets",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/subtotals-groups.mjs"
+  },
+  {
+    "file": "subtotals-groups/consolidate-result-light.webp",
+    "page": "docs/tools/subtotals-groups",
+    "shows": "One row for each item, with the sums of both sheets",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/subtotals-groups.mjs"
+  },
+  {
+    "file": "subtotals-groups/folded-dark.webp",
+    "page": "docs/tools/subtotals-groups",
+    "shows": "The same sheet with only the totals showing",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/subtotals-groups.mjs"
+  },
+  {
+    "file": "subtotals-groups/folded-light.webp",
+    "page": "docs/tools/subtotals-groups",
+    "shows": "The same sheet with only the totals showing",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/subtotals-groups.mjs"
+  },
+  {
+    "file": "subtotals-groups/subtotals-dark.webp",
+    "page": "docs/tools/subtotals-groups",
+    "shows": "The Subtotals dialog",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/subtotals-groups.mjs"
+  },
+  {
+    "file": "subtotals-groups/subtotals-light.webp",
+    "page": "docs/tools/subtotals-groups",
+    "shows": "The Subtotals dialog",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/subtotals-groups.mjs"
+  },
+  {
+    "file": "subtotals-groups/subtotals-result-dark.webp",
+    "page": "docs/tools/subtotals-groups",
+    "shows": "A subtotal under each region, a grand total, and the buttons that fold the groups",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/subtotals-groups.mjs"
+  },
+  {
+    "file": "subtotals-groups/subtotals-result-light.webp",
+    "page": "docs/tools/subtotals-groups",
+    "shows": "A subtotal under each region, a grand total, and the buttons that fold the groups",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/subtotals-groups.mjs"
+  },
+  {
     "file": "table-formulas/cells-dark.webp",
     "page": "docs/table-formulas",
     "shows": "Four cells beside the table, each with the sum of one region",
@@ -686,5 +1822,357 @@
     "app": "0.6.0",
     "date": "2026-12-28",
     "script": "scripts/docs-captures/table-formulas.mjs"
+  },
+  {
+    "file": "tables/format-as-table-dark.webp",
+    "page": "docs/tools/tables",
+    "shows": "The Format as table dialog, with four looks",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/tables.mjs"
+  },
+  {
+    "file": "tables/format-as-table-light.webp",
+    "page": "docs/tools/tables",
+    "shows": "The Format as table dialog, with four looks",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/tables.mjs"
+  },
+  {
+    "file": "tables/menu-dark.webp",
+    "page": "docs/tools/tables",
+    "shows": "The menu of the Table Orders, open under its name in the toolbar",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/tables.mjs"
+  },
+  {
+    "file": "tables/menu-light.webp",
+    "page": "docs/tools/tables",
+    "shows": "The menu of the Table Orders, open under its name in the toolbar",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/tables.mjs"
+  },
+  {
+    "file": "tables/slicer-dark.webp",
+    "page": "docs/tools/tables",
+    "shows": "A slicer for region beside the Table orders. Only the rows of North show",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/tables.mjs"
+  },
+  {
+    "file": "tables/slicer-light.webp",
+    "page": "docs/tools/tables",
+    "shows": "A slicer for region beside the Table orders. Only the rows of North show",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/tables.mjs"
+  },
+  {
+    "file": "tables/total-row-dark.webp",
+    "page": "docs/tools/tables",
+    "shows": "A Table with a total row at the foot: the average of qty and the sum of amount",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/tables.mjs"
+  },
+  {
+    "file": "tables/total-row-light.webp",
+    "page": "docs/tools/tables",
+    "shows": "A Table with a total row at the foot: the average of qty and the sum of amount",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/tables.mjs"
+  },
+  {
+    "file": "versions-templates/save-version-dark.webp",
+    "page": "docs/tools/versions-templates",
+    "shows": "The dialog that saves a version, with the name Before the new prices",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/versions-templates.mjs"
+  },
+  {
+    "file": "versions-templates/save-version-light.webp",
+    "page": "docs/tools/versions-templates",
+    "shows": "The dialog that saves a version, with the name Before the new prices",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/versions-templates.mjs"
+  },
+  {
+    "file": "versions-templates/templates-dark.webp",
+    "page": "docs/tools/versions-templates",
+    "shows": "The seven built-in templates, and the place of your own",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/versions-templates.mjs"
+  },
+  {
+    "file": "versions-templates/templates-light.webp",
+    "page": "docs/tools/versions-templates",
+    "shows": "The seven built-in templates, and the place of your own",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/versions-templates.mjs"
+  },
+  {
+    "file": "versions-templates/versions-dark.webp",
+    "page": "docs/tools/versions-templates",
+    "shows": "The list of versions, with Open, Restore and Delete",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/versions-templates.mjs"
+  },
+  {
+    "file": "versions-templates/versions-light.webp",
+    "page": "docs/tools/versions-templates",
+    "shows": "The list of versions, with Open, Restore and Delete",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/versions-templates.mjs"
+  },
+  {
+    "file": "views/freeze-dark.webp",
+    "page": "docs/tools/views",
+    "shows": "Row 1 stays at the top while the rows below scroll",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/views.mjs"
+  },
+  {
+    "file": "views/freeze-light.webp",
+    "page": "docs/tools/views",
+    "shows": "Row 1 stays at the top while the rows below scroll",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/views.mjs"
+  },
+  {
+    "file": "views/no-gridlines-dark.webp",
+    "page": "docs/tools/views",
+    "shows": "The sheet without gridlines and without row and column headings",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/views.mjs"
+  },
+  {
+    "file": "views/no-gridlines-light.webp",
+    "page": "docs/tools/views",
+    "shows": "The sheet without gridlines and without row and column headings",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/views.mjs"
+  },
+  {
+    "file": "views/r1c1-dark.webp",
+    "page": "docs/tools/views",
+    "shows": "With R1C1 references the columns have numbers",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/views.mjs"
+  },
+  {
+    "file": "views/r1c1-light.webp",
+    "page": "docs/tools/views",
+    "shows": "With R1C1 references the columns have numbers",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/views.mjs"
+  },
+  {
+    "file": "views/split-dark.webp",
+    "page": "docs/tools/views",
+    "shows": "Four panes, split above and left of C8",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/views.mjs"
+  },
+  {
+    "file": "views/split-light.webp",
+    "page": "docs/tools/views",
+    "shows": "Four panes, split above and left of C8",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/views.mjs"
+  },
+  {
+    "file": "what-if/data-table-dark.webp",
+    "page": "docs/tools/what-if",
+    "shows": "The Data table dialog: years in the top row, loans in the left column",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/what-if.mjs"
+  },
+  {
+    "file": "what-if/data-table-light.webp",
+    "page": "docs/tools/what-if",
+    "shows": "The Data table dialog: years in the top row, loans in the left column",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/what-if.mjs"
+  },
+  {
+    "file": "what-if/data-table-result-dark.webp",
+    "page": "docs/tools/what-if",
+    "shows": "The payment for three loans over three, four and five years",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/what-if.mjs"
+  },
+  {
+    "file": "what-if/data-table-result-light.webp",
+    "page": "docs/tools/what-if",
+    "shows": "The payment for three loans over three, four and five years",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/what-if.mjs"
+  },
+  {
+    "file": "what-if/forecast-chart-dark.webp",
+    "page": "docs/tools/what-if",
+    "shows": "The chart of the forecast",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/what-if.mjs"
+  },
+  {
+    "file": "what-if/forecast-chart-light.webp",
+    "page": "docs/tools/what-if",
+    "shows": "The chart of the forecast",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/what-if.mjs"
+  },
+  {
+    "file": "what-if/forecast-dark.webp",
+    "page": "docs/tools/what-if",
+    "shows": "The last known months, then the forecast with its lower and upper bound",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/what-if.mjs"
+  },
+  {
+    "file": "what-if/forecast-dialog-dark.webp",
+    "page": "docs/tools/what-if",
+    "shows": "The Forecast sheet dialog",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/what-if.mjs"
+  },
+  {
+    "file": "what-if/forecast-dialog-light.webp",
+    "page": "docs/tools/what-if",
+    "shows": "The Forecast sheet dialog",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/what-if.mjs"
+  },
+  {
+    "file": "what-if/forecast-light.webp",
+    "page": "docs/tools/what-if",
+    "shows": "The last known months, then the forecast with its lower and upper bound",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/what-if.mjs"
+  },
+  {
+    "file": "what-if/goal-seek-dark.webp",
+    "page": "docs/tools/what-if",
+    "shows": "Goal seek found the loan that gives a payment of 450",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/what-if.mjs"
+  },
+  {
+    "file": "what-if/goal-seek-light.webp",
+    "page": "docs/tools/what-if",
+    "shows": "Goal seek found the loan that gives a payment of 450",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/what-if.mjs"
+  },
+  {
+    "file": "what-if/report-dark.webp",
+    "page": "docs/tools/what-if",
+    "shows": "The report: the current values and both scenarios side by side",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/what-if.mjs"
+  },
+  {
+    "file": "what-if/report-light.webp",
+    "page": "docs/tools/what-if",
+    "shows": "The report: the current values and both scenarios side by side",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/what-if.mjs"
+  },
+  {
+    "file": "what-if/scenario-dark.webp",
+    "page": "docs/tools/what-if",
+    "shows": "A scenario with a name, two changing cells and their values",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/what-if.mjs"
+  },
+  {
+    "file": "what-if/scenario-light.webp",
+    "page": "docs/tools/what-if",
+    "shows": "A scenario with a name, two changing cells and their values",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/what-if.mjs"
+  },
+  {
+    "file": "what-if/scenarios-dark.webp",
+    "page": "docs/tools/what-if",
+    "shows": "The list of two scenarios, each with Show, Edit and Delete",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/what-if.mjs"
+  },
+  {
+    "file": "what-if/scenarios-light.webp",
+    "page": "docs/tools/what-if",
+    "shows": "The list of two scenarios, each with Show, Edit and Delete",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/what-if.mjs"
+  },
+  {
+    "file": "what-if/solver-dark.webp",
+    "page": "docs/tools/what-if",
+    "shows": "The Solver with a target cell, two changing cells and a limit",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/what-if.mjs"
+  },
+  {
+    "file": "what-if/solver-light.webp",
+    "page": "docs/tools/what-if",
+    "shows": "The Solver with a target cell, two changing cells and a limit",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/what-if.mjs"
+  },
+  {
+    "file": "what-if/solver-result-dark.webp",
+    "page": "docs/tools/what-if",
+    "shows": "The Solver has found the best answer",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/what-if.mjs"
+  },
+  {
+    "file": "what-if/solver-result-light.webp",
+    "page": "docs/tools/what-if",
+    "shows": "The Solver has found the best answer",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/what-if.mjs"
   }
 ]

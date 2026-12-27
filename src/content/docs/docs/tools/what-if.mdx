@@ -1,0 +1,131 @@
+---
+title: What-if tools
+description: Find the input that gives a result with goal seek, compare many inputs with data tables and scenarios, find the best answer with the solver, and forecast a series.
+---
+
+import Figure from '../../../../components/docs/Figure.astro';
+
+These tools change the inputs of your formulas and show what comes out. All five are under
+**Data → What-if analysis**. They work on ordinary cells.
+
+| Question | Tool |
+|---|---|
+| Which value of one cell gives the result I want? | [Goal seek](#goal-seek) |
+| What does a formula give for many values of one or two inputs? | [Data table](#data-table) |
+| How do a few named plans compare? | [Scenarios](#scenarios) |
+| Which values of several cells are best, within limits? | [Solver](#solver) |
+| How might this series go on? | [Forecast sheet](#forecast-sheet) |
+
+## Goal seek
+
+You can pay 450 a month. How much can you borrow? The sheet has the loan in `B1`, the rate in `B2`, the years in `B3`
+and the payment in `B4`: `=-PMT(B2/12,B3*12,B1)`.
+
+1. Select `B4` and choose **Goal seek…**.
+2. Under **To this result**, write `450`.
+3. Under **By changing this cell**, write `B1`. Press **Find**.
+4. Read the answer. Press **Change B1** to put it in the sheet, or **Cancel** to leave the sheet as it is.
+
+<Figure name="what-if/goal-seek" alt="The Goal seek dialog. It says: B1 changes from 20,000 to 23,845.8178. B4 becomes $450.00.">A loan of 23,846 gives the payment.</Figure>
+
+If no number gives the result, the dialog shows the nearest one.
+
+**Limits.** One cell changes. It holds a number or is empty. The search takes at most ten seconds.
+
+## Data table
+
+A data table fills a grid with the results of one formula for many inputs. Here: the payment for three loans over
+three, four and five years.
+
+1. Write the years along the top, in `B6:D6`, and the loans down the side, in `A7:A9`.
+2. In the corner between them, `A6`, write the formula, here `=B4`.
+3. Select `A6:D9` and choose **Data table…**.
+4. The top row holds years, so **Row input cell** is `B3`. The left column holds loans, so **Column input cell** is `B1`.
+5. Press **Fill the table**.
+
+<Figure name="what-if/data-table" alt="The Data table dialog with the range A6:D9, the row input cell B3 and the column input cell B1.">Which cell takes the values of the top row, and which of the left column.</Figure>
+
+<Figure name="what-if/data-table-result" alt="A loan of 20,000 at 5% for 5 years pays $377.42. The table below shows the payments for loans of 15,000, 20,000 and 25,000 over 3, 4 and 5 years.">Nine payments at once.</Figure>
+
+For one input, write its values down the left side and one or more formulas along the top, starting one column to the
+right. The results follow every change. You cannot change one result: clear all of them to end the table.
+
+**Limits.** The input cells are on the same sheet and hold values. A table holds at most 10,000 results, and a sheet
+50 tables. When the tables need more than 1.5 seconds, they keep their older results until you press **Recalculate**. An
+XLSX file gets the results as values.
+
+## Scenarios
+
+A scenario is a named set of values for some cells. Use scenarios to compare a few plans.
+
+1. Choose **Scenarios…** and press **Add scenario…**.
+2. Give it a name, the changing cells and a value for each. Press **Save**.
+3. Add the other plans.
+
+<Figure name="what-if/scenario" alt="The Add scenario dialog. The name is High price, the changing cells are B1:B2, the price is 13 and the amount 380.">The fields take their names from the cells beside them.</Figure>
+
+**Show** puts the values of a scenario in the sheet. The pencil changes it, and the bin deletes it.
+
+<Figure name="what-if/scenarios" alt="The Scenarios dialog with Low price and High price, each with Show, a pencil and a bin. Below is the button Report.">Two plans.</Figure>
+
+**Report…** asks for the result cells and makes a new sheet with all plans beside each other:
+
+<Figure name="what-if/report" alt="A report. The profit is 1800 now, 2400 with the low price and 1740 with the high price.">The low price earns the most.</Figure>
+
+The report is a record. It does not change when the sheet changes.
+
+**Limits.** A changing cell holds a value, not a formula. An XLSX file carries scenarios of up to 32 cells each.
+
+## Solver
+
+The solver finds values for several cells that make a formula as large or as small as possible, or equal to a number.
+The example: a workshop earns 45 on a chair and 80 on a table. It has 400 units of wood and 450 hours. How many of
+each should it make?
+
+1. Write the numbers to make in `B2:C2`, starting with 0. Write formulas for the profit in `D3`, the wood in `D4` and
+   the hours in `D5`. Put what there is in `E4:E5`.
+2. Select `D3` and choose **Solver…**.
+3. Under **By changing cells**, write `B2:C2`.
+4. Under **Limits**, say that `D4:D5` is at most `E4:E5`. **Add a limit** adds more, such as whole numbers only.
+5. Press **Solve**.
+
+<Figure name="what-if/solver" alt="The Solver dialog. The target is D3, as large as possible, by changing B2:C2, with the limit that D4:D5 is at most E4:E5.">The question, as the solver reads it.</Figure>
+
+<Figure name="what-if/solver-result" alt="Best solution found. D3 = 2200. B2 goes from 0 to 24 and C2 from 0 to 14.">24 chairs and 14 tables earn 2,200.</Figure>
+
+6. **Keep solution** writes the values in the sheet. **Keep original values** leaves it alone. **Edit** opens the form again.
+
+When every formula only adds up the changing cells times fixed numbers, the answer is the best one, or the solver says
+that there is none. For other models it searches from the values that are there. It then finds a good answer, which may
+not be the best. Try other starting values.
+
+**Limits.** Up to 200 changing cells for models of the first kind and 50 for others, 500 limits, and 60 seconds. All
+cells are on one sheet. The model is not saved with the workbook.
+
+## Forecast sheet
+
+This continues a series of dates and values.
+
+1. Select the dates and the values with their names, here `A1:B13`, and choose **Forecast sheet…**.
+2. Say how many steps to go on, and how sure the bounds should be. 95% is usual.
+3. Leave **Season** on **Automatic**, or give the length of a season yourself.
+4. Press **Create sheet**.
+
+<Figure name="what-if/forecast-dialog" alt="The Forecast sheet dialog with dates, values, 3 steps to forecast, a confidence of 95 percent and an automatic season.">Three months to go on.</Figure>
+
+The new sheet has the known values, the forecast, a lower and an upper bound, and a chart.
+
+<Figure name="what-if/forecast" alt="Twelve known months, then January to March 2027 with a forecast, a lower bound and an upper bound.">The forecast cells are formulas, so you can change them.</Figure>
+
+<Figure name="what-if/forecast-chart" alt="The chart of the forecast. The line of sales goes on into three more months with a band around it.">The band is the space between the bounds.</Figure>
+
+A forecast is an estimate, not a promise.
+
+**Limits.** At least three values, in equal steps such as days, weeks or months, sorted by date. Known and new rows
+together are at most 999.
+
+## Next
+
+- [Check formulas](../check-formulas/): see how a result comes about.
+- [Charts and sparklines](../charts/): draw the results.
+- [Versions and templates](../versions-templates/): keep a copy before you try things out.
