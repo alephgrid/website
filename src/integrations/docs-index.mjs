@@ -68,12 +68,25 @@ export default function docsIndex({ site }) {
         };
 
         const posts = (await readdir(new URL('blog/', dir))).filter((file) => file.endsWith('.md')).sort();
+        // A group inside a group, such as the function reference, is a group of its own here, named once.
+        /** @type {{ group: string, slug: string }[]} */
+        const listed = [];
+        /** @type {string[]} */
+        const groups = [];
+        const walk = (/** @type {any[]} */ items, /** @type {string} */ group, /** @type {boolean} */ nested) => {
+          if (!groups.includes(group)) groups.push(group);
+          for (const item of items) {
+            if (item.slug) listed.push({ group, slug: item.slug });
+            else if (item.items) walk(item.items, nested ? group : item.label, true);
+          }
+        };
+        for (const { label, items } of sidebar) walk(items, label, false);
         const index = {
           site: new URL(site).origin,
           version: releases.current.version,
-          groups: [...sidebar.map(({ label }) => label), 'Blog', 'Website'],
+          groups: [...groups, 'Blog', 'Website'],
           pages: await Promise.all([
-            ...sidebar.flatMap(({ label, items }) => items.map(({ slug }) => page(label, `/${slug}/`))),
+            ...listed.map(({ group, slug }) => page(group, `/${slug}/`)),
             ...posts.map((file) => page('Blog', `/blog/${file.slice(0, -3)}/`)),
             ...Object.values(pages).map((about) => page('Website', about.path, about)),
           ]),
