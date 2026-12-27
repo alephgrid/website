@@ -1134,5 +1134,69 @@
     "app": "0.6.0",
     "date": "2026-12-28",
     "script": "scripts/docs-captures/table-formulas.mjs"
+  },
+  {
+    "file": "tables/format-as-table-dark.webp",
+    "page": "docs/tools/tables",
+    "shows": "The Format as table dialog, with four looks",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/tables.mjs"
+  },
+  {
+    "file": "tables/format-as-table-light.webp",
+    "page": "docs/tools/tables",
+    "shows": "The Format as table dialog, with four looks",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/tables.mjs"
+  },
+  {
+    "file": "tables/menu-dark.webp",
+    "page": "docs/tools/tables",
+    "shows": "The menu of the Table Orders, open under its name in the toolbar",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/tables.mjs"
+  },
+  {
+    "file": "tables/menu-light.webp",
+    "page": "docs/tools/tables",
+    "shows": "The menu of the Table Orders, open under its name in the toolbar",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/tables.mjs"
+  },
+  {
+    "file": "tables/slicer-dark.webp",
+    "page": "docs/tools/tables",
+    "shows": "A slicer for region beside the Table orders. Only the rows of North show",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/tables.mjs"
+  },
+  {
+    "file": "tables/slicer-light.webp",
+    "page": "docs/tools/tables",
+    "shows": "A slicer for region beside the Table orders. Only the rows of North show",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/tables.mjs"
+  },
+  {
+    "file": "tables/total-row-dark.webp",
+    "page": "docs/tools/tables",
+    "shows": "A Table with a total row at the foot: the average of qty and the sum of amount",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/tables.mjs"
+  },
+  {
+    "file": "tables/total-row-light.webp",
+    "page": "docs/tools/tables",
+    "shows": "A Table with a total row at the foot: the average of qty and the sum of amount",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/tables.mjs"
   }
 ]
