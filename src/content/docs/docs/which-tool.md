@@ -158,6 +158,7 @@ See [Agents over MCP](../agents-mcp/).
 
 ## Next
 
+- [Guide: a monthly report that updates itself](../guides/monthly-report/)
 - [Guide: let an agent fix a column, safely](../guides/agent-fixes-a-column/)
 - [Guide: from a database to a report](../guides/database-to-report/)
 - [Guide: clean a big file](../guides/clean-a-big-file/)

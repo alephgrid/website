@@ -16,6 +16,7 @@ export const sidebar = [
       { label: 'Clean a big file', slug: 'docs/guides/clean-a-big-file' },
       { label: 'From a database to a report', slug: 'docs/guides/database-to-report' },
       { label: 'Let an agent fix a column', slug: 'docs/guides/agent-fixes-a-column' },
+      { label: 'A monthly report', slug: 'docs/guides/monthly-report' },
     ],
   },
   {

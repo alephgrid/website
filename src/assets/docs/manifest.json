@@ -1760,6 +1760,198 @@
     "script": "scripts/docs-captures/importing-data.mjs"
   },
   {
+    "file": "monthly-report/chart-dark.webp",
+    "page": "docs/guides/monthly-report",
+    "shows": "The report of November with a line chart of six months",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/monthly-report.mjs"
+  },
+  {
+    "file": "monthly-report/chart-light.webp",
+    "page": "docs/guides/monthly-report",
+    "shows": "The report of November with a line chart of six months",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/monthly-report.mjs"
+  },
+  {
+    "file": "monthly-report/chart-phone-dark.webp",
+    "page": "docs/guides/monthly-report",
+    "shows": "The report of November with a line chart of six months",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/monthly-report.mjs"
+  },
+  {
+    "file": "monthly-report/chart-phone-light.webp",
+    "page": "docs/guides/monthly-report",
+    "shows": "The report of November with a line chart of six months",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/monthly-report.mjs"
+  },
+  {
+    "file": "monthly-report/numbers-dark.webp",
+    "page": "docs/guides/monthly-report",
+    "shows": "The numbers of November, with the formula of the first one",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/monthly-report.mjs"
+  },
+  {
+    "file": "monthly-report/numbers-light.webp",
+    "page": "docs/guides/monthly-report",
+    "shows": "The numbers of November, with the formula of the first one",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/monthly-report.mjs"
+  },
+  {
+    "file": "monthly-report/numbers-phone-dark.webp",
+    "page": "docs/guides/monthly-report",
+    "shows": "The numbers of November, with the formula of the first one",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/monthly-report.mjs"
+  },
+  {
+    "file": "monthly-report/numbers-phone-light.webp",
+    "page": "docs/guides/monthly-report",
+    "shows": "The numbers of November, with the formula of the first one",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/monthly-report.mjs"
+  },
+  {
+    "file": "monthly-report/paste-dark.webp",
+    "page": "docs/guides/monthly-report",
+    "shows": "The first rows of December under the last ones of November",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/monthly-report.mjs"
+  },
+  {
+    "file": "monthly-report/paste-light.webp",
+    "page": "docs/guides/monthly-report",
+    "shows": "The first rows of December under the last ones of November",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/monthly-report.mjs"
+  },
+  {
+    "file": "monthly-report/paste-phone-dark.webp",
+    "page": "docs/guides/monthly-report",
+    "shows": "The first rows of December under the last ones of November",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/monthly-report.mjs"
+  },
+  {
+    "file": "monthly-report/paste-phone-light.webp",
+    "page": "docs/guides/monthly-report",
+    "shows": "The first rows of December under the last ones of November",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/monthly-report.mjs"
+  },
+  {
+    "file": "monthly-report/print-dark.webp",
+    "page": "docs/guides/monthly-report",
+    "shows": "The print view: the report on one page",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/monthly-report.mjs"
+  },
+  {
+    "file": "monthly-report/print-light.webp",
+    "page": "docs/guides/monthly-report",
+    "shows": "The print view: the report on one page",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/monthly-report.mjs"
+  },
+  {
+    "file": "monthly-report/print-phone-dark.webp",
+    "page": "docs/guides/monthly-report",
+    "shows": "The print view: the report on one page",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/monthly-report.mjs"
+  },
+  {
+    "file": "monthly-report/print-phone-light.webp",
+    "page": "docs/guides/monthly-report",
+    "shows": "The print view: the report on one page",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/monthly-report.mjs"
+  },
+  {
+    "file": "monthly-report/result-dark.webp",
+    "page": "docs/guides/monthly-report",
+    "shows": "The same report, for December",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/monthly-report.mjs"
+  },
+  {
+    "file": "monthly-report/result-light.webp",
+    "page": "docs/guides/monthly-report",
+    "shows": "The same report, for December",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/monthly-report.mjs"
+  },
+  {
+    "file": "monthly-report/result-phone-dark.webp",
+    "page": "docs/guides/monthly-report",
+    "shows": "The same report, for December",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/monthly-report.mjs"
+  },
+  {
+    "file": "monthly-report/result-phone-light.webp",
+    "page": "docs/guides/monthly-report",
+    "shows": "The same report, for December",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/monthly-report.mjs"
+  },
+  {
+    "file": "monthly-report/version-dark.webp",
+    "page": "docs/guides/monthly-report",
+    "shows": "The window Save a version",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/monthly-report.mjs"
+  },
+  {
+    "file": "monthly-report/version-light.webp",
+    "page": "docs/guides/monthly-report",
+    "shows": "The window Save a version",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/monthly-report.mjs"
+  },
+  {
+    "file": "monthly-report/version-phone-dark.webp",
+    "page": "docs/guides/monthly-report",
+    "shows": "The window Save a version",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/monthly-report.mjs"
+  },
+  {
+    "file": "monthly-report/version-phone-light.webp",
+    "page": "docs/guides/monthly-report",
+    "shows": "The window Save a version",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/monthly-report.mjs"
+  },
+  {
     "file": "notes-links-pictures/comments-dark.webp",
     "page": "docs/tools/notes-links-pictures",
     "shows": "The Comments panel with one open comment on B3",
