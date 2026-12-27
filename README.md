@@ -59,6 +59,12 @@ Hosting is **Cloudflare Workers static assets** (`wrangler.jsonc`).
   Playwright comes from a checkout of the product repository beside this one.
 - Icons: `npm run icons`, from `public/favicon.svg`.
 
+## The function reference
+
+`npm run functions` writes `src/content/docs/docs/reference/functions/` and the names on the home page from
+`src/data/function-catalog.json`. After a release, copy the new catalog over that file, run it, and commit the result.
+Do not edit those pages: the words that the script changes or adds are in two lists at its top.
+
 ## Pictures in the docs
 
 Scripts in `scripts/docs-captures/` make them: each starts the released program on a throwaway folder,
@@ -83,7 +89,8 @@ the share picture). Every picture is made again in each run. Look at each one be
 - `llms.txt` lists every twin. Its text comes from `src/lib/llms.mjs`; the version is read from
   `releases.json`. `starlight-llms-txt` writes the file, and `llms-full.txt` and `llms-small.txt`.
 - `markdown-twins.mjs` also writes `dist/_headers`, so Cloudflare serves the twins as
-  Markdown and names the HTML page as canonical. Cloudflare reads at most 100 rules.
+  Markdown and names the HTML page as canonical. Cloudflare reads at most 100 rules, so the function
+  reference has one rule for its whole folder.
 - `src/lib/json-ld.ts` holds the structured data of the home page. Facts only. `starlight-blog` writes
   that of the posts.
 
@@ -94,7 +101,8 @@ These are copies. When the product changes, change them here too.
 | Here | Source in `alephgrid/alephgrid` |
 | --- | --- |
 | `src/content/docs/docs/**` | Written for the site. The long guides it links to are in `docs/` there |
-| `src/data/functions.json` | `crates/alephgrid-core/data/function_catalog.json` |
+| `src/data/function-catalog.json` | `crates/alephgrid-core/data/function_catalog.json` |
+| `src/data/functions.json`, `src/content/docs/docs/reference/functions/` | Written by `npm run functions` from the copy above |
 | `src/data/releases.json` | Each release's version, files and SHA-256 sums |
 | `public/.well-known/mcp/server.json` | The entry in the MCP registry |
 | `src/assets/alephgrid-*.svg`, `public/favicon.svg` | `assets/brand/` |
