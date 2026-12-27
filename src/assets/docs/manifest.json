@@ -1120,6 +1120,70 @@
     "script": "scripts/docs-captures/pivot-tables.mjs"
   },
   {
+    "file": "protect/locked-dark.webp",
+    "page": "docs/tools/protect",
+    "shows": "A locked cell says who can change it and why it is locked",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/protect.mjs"
+  },
+  {
+    "file": "protect/locked-light.webp",
+    "page": "docs/tools/protect",
+    "shows": "A locked cell says who can change it and why it is locked",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/protect.mjs"
+  },
+  {
+    "file": "protect/locks-dark.webp",
+    "page": "docs/tools/protect",
+    "shows": "The Lock cells panel with one locked range and its reason",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/protect.mjs"
+  },
+  {
+    "file": "protect/locks-light.webp",
+    "page": "docs/tools/protect",
+    "shows": "The Lock cells panel with one locked range and its reason",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/protect.mjs"
+  },
+  {
+    "file": "protect/protect-sheet-dark.webp",
+    "page": "docs/tools/protect",
+    "shows": "The Protect sheet dialog with C2 to C4 left open",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/protect.mjs"
+  },
+  {
+    "file": "protect/protect-sheet-light.webp",
+    "page": "docs/tools/protect",
+    "shows": "The Protect sheet dialog with C2 to C4 left open",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/protect.mjs"
+  },
+  {
+    "file": "protect/protected-dark.webp",
+    "page": "docs/tools/protect",
+    "shows": "A protected cell says why it cannot be changed, with buttons for an owner",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/protect.mjs"
+  },
+  {
+    "file": "protect/protected-light.webp",
+    "page": "docs/tools/protect",
+    "shows": "A protected cell says why it cannot be changed, with buttons for an owner",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/protect.mjs"
+  },
+  {
     "file": "sort-filter-find/advanced-dark.webp",
     "page": "docs/tools/sort-filter-find",
     "shows": "The Advanced filter dialog with a range and its conditions",

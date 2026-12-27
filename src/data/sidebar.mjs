@@ -50,6 +50,7 @@ export const sidebar = [
       { label: 'Subtotals and groups', slug: 'docs/tools/subtotals-groups' },
       { label: 'What-if tools', slug: 'docs/tools/what-if' },
       { label: 'Check formulas', slug: 'docs/tools/check-formulas' },
+      { label: 'Locks and protection', slug: 'docs/tools/protect' },
     ],
   },
   {
