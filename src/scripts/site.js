@@ -69,6 +69,13 @@ import { LAST, record } from '../lib/orders.js';
     document.fonts.ready.then(size);
   }
 
+  /* Line breaks for phones, set here so that the wide page keeps its text as it is. */
+  const funcs = $('.funcs .h2'), agent = $('.agent .lead');
+  if (funcs && matchMedia('(max-width:560px)').matches) {
+    funcs.innerHTML = funcs.textContent.replace(/\u00a0/g, ' ').replace(', 2', ', <br>2');
+    agent.innerHTML = agent.innerHTML.replace('built-in', '<span class="nb">built-in</span>');
+  }
+
   /* The live grid. The first rows are in the page already; the rest come from lib/orders.js. */
   const grid = $('[data-grid]');
   if (grid) {
@@ -112,6 +119,10 @@ import { LAST, record } from '../lib/orders.js';
       const to = e.key === 'Home' ? 2 : e.key === 'End' ? LAST : by ? top + by : 0;
       if (to) { e.preventDefault(); run++; show(to); }
     });
+    // A tap or a tab into the field selects the number, so typing replaces it.
+    let fresh = false;
+    input.addEventListener('focus', () => { fresh = true; input.select(); });
+    input.addEventListener('click', () => { if (fresh) input.setSelectionRange(0, input.value.length); fresh = false; });
     $('form', grid).addEventListener('submit', (e) => {
       e.preventDefault();
       const n = Number(input.value.replace(/[\s,._]/g, '')), ok = Number.isInteger(n) && n >= 1 && n <= LAST;
@@ -127,13 +138,20 @@ import { LAST, record } from '../lib/orders.js';
   /* Click a cell, read its formula. Values are the app's own. */
   const sum = $('.sum');
   if (sum) {
-    const line = $('.fline'), res = $('.explain .res'), txt = $('.explain .txt');
+    const line = $('.fline'), now = $('.fnow'), res = $('.explain .res'), txt = $('.explain .txt');
     const paint = (f) => f.replace(/(Orders\[\w+\])|([=(),/:])/g, (m, ref) => `<span class="${ref ? 'a' : 'p'}">${m}</span>`);
     const pick = (b) => {
       $$('button', sum).forEach((x) => { x.setAttribute('aria-pressed', String(x === b)); x.tabIndex = x === b ? 0 : -1; });
-      line.innerHTML = paint(b.dataset.f).replace(/>,<\/span>/g, '>,</span><wbr>'); res.textContent = b.textContent.trim(); txt.textContent = b.dataset.t;
+      line.innerHTML = now.innerHTML = paint(b.dataset.f).replace(/>,<\/span>/g, '>,</span><wbr>'); res.textContent = b.textContent.trim(); txt.textContent = b.dataset.t;
     };
-    $$('button', sum).forEach((b) => b.addEventListener('click', () => pick(b)));
+    // On phones the first tap also puts the formula under the table, and the answer comes into view.
+    $$('button', sum).forEach((b) => b.addEventListener('click', () => {
+      pick(b);
+      now.parentElement.classList.add('tapped');
+      const show = now.offsetParent ? now.nextElementSibling : matchMedia('(max-width:900px)').matches && line;
+      if (show) show.scrollIntoView({ block: 'nearest', behavior: calm ? 'auto' : 'smooth' });
+    }));
+    if (matchMedia('(hover:none) and (pointer:coarse)').matches) $$('[data-touch]').forEach((e) => { e.firstChild.data = e.firstChild.data.replace('Click', 'Tap'); });
     // One tab stop; arrow keys move between cells, as in any sheet.
     sum.addEventListener('keydown', (e) => {
       const td = e.target.closest('td'), tr = td && td.parentElement;
@@ -175,13 +193,30 @@ import { LAST, record } from '../lib/orders.js';
     $('[role=status]', box).textContent = off ? 'Undone. O1:O8 is empty again.' : 'Your agent filled O1:O8. One step in your undo history.';
   });
   const hold = $('[data-hold]');
-  if (hold) $$('[data-say]', hold).forEach((b) => b.addEventListener('click', () => { $('[role=status]', hold).textContent = b.dataset.say; }));
+  if (hold) {
+    // One choice puts both buttons away; starting again brings them back.
+    const pair = $$('[data-say]', hold), again = $('[data-again]', hold), said = $('[role=status]', hold), kept = $('[data-kept]', hold), wait = said.textContent;
+    const set = (done, text, gone) => { pair.forEach((b) => { b.hidden = done; }); again.hidden = !done; kept.hidden = gone; said.textContent = text; (done ? again : pair[0]).focus({ preventScroll: true }); };
+    pair.forEach((b, i) => b.addEventListener('click', () => set(true, b.dataset.say, i === 1)));
+    again.addEventListener('click', () => set(false, wait, false));
+  }
   const more = $('.more');
   if (more) more.addEventListener('click', () => {
-    const open = $('.wall').classList.toggle('open');
+    const at = more.getBoundingClientRect().top, open = $('.wall').classList.toggle('open');
     more.setAttribute('aria-expanded', String(open));
-    more.textContent = open ? 'Show only the reviewed names' : 'Show all 546 names';
+    more.textContent = !open ? 'Show all 546 names' : matchMedia('(max-width:560px)').matches ? 'Show fewer names' : 'Show only the reviewed names';
+    // Closing the list keeps the button under the thumb.
+    if (!open) scrollBy({ top: more.getBoundingClientRect().top - at, behavior: 'instant' });
   });
+
+  /* What scrolls sideways fades at the right edge until its end is reached. */
+  const edge = (e) => {
+    const cut = e.scrollLeft + e.clientWidth < e.scrollWidth - 1;
+    e.classList.toggle('cut', cut);
+    if (cut && !e.hasAttribute('tabindex')) { e.tabIndex = 0; e.setAttribute('role', 'region'); e.setAttribute('aria-label', 'Command'); }
+  };
+  const watch = new ResizeObserver((all) => all.forEach((x) => edge(x.target)));
+  $$('.grid .scroll, main pre, .alts code').forEach((e) => { watch.observe(e); e.addEventListener('scroll', () => edge(e), { passive: true }); });
 
   const told = $('#told');
   $$('.copy').forEach((b) => b.addEventListener('click', async () => {

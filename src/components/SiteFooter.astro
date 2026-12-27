@@ -3,18 +3,21 @@ import Logo from './Logo.astro';
 import { footer } from '../data/nav';
 import releases from '../data/releases.json';
 const v = releases.current.version;
+// On phones the short last set joins the documentation links, so no half-empty cell is left.
+const short = footer[footer.length - 1];
 ---
 <footer class="footer">
   <div class="cols4">
     <div class="who">
       <Logo both alt="Alephgrid" />
-      <p>An open-source spreadsheet for big tables. Version {v} came out on 24 December 2026.</p>
+      <p class="loose">An open-source spreadsheet for big tables. Version {v} came out on 24 December 2026.</p>
+      <p class="tied">An open-source spreadsheet for big tables. Version&nbsp;{v} came out on 24&nbsp;December&nbsp;2026.</p>
     </div>
     <div class="sets">
       {footer.map((set) => (
-        <nav aria-label={set.heading}>
+        <nav aria-label={set.heading} class={set === short ? 'wide-only' : undefined}>
           <h2>{set.heading}</h2>
-          <ul>{set.links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+          <ul>{set.links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}{set.heading === 'Documentation' && short.links.map((l) => <li class="phone-only"><a href={l.href}>{l.label}</a></li>)}</ul>
         </nav>
       ))}
     </div>

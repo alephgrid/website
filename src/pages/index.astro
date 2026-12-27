@@ -19,6 +19,8 @@ import appPhoneDark from '../assets/home/app-phone-dark.webp';
 import appPhoneLight from '../assets/home/app-phone-light.webp';
 import appSummaryDark from '../assets/home/app-summary-dark.webp';
 import appSummaryLight from '../assets/home/app-summary-light.webp';
+import appChartDark from '../assets/home/app-chart-phone-dark.webp';
+import appChartLight from '../assets/home/app-chart-phone-light.webp';
 import chartDark from '../assets/home/chart-dark.webp';
 import chartLight from '../assets/home/chart-light.webp';
 import chartMidDark from '../assets/home/chart-mid-dark.webp';
@@ -27,6 +29,8 @@ import chartPhoneDark from '../assets/home/chart-phone-dark.webp';
 import chartPhoneLight from '../assets/home/chart-phone-light.webp';
 import filterDark from '../assets/home/filter-dark.webp';
 import filterLight from '../assets/home/filter-light.webp';
+import filterPhoneDark from '../assets/home/filter-phone-dark.webp';
+import filterPhoneLight from '../assets/home/filter-phone-light.webp';
 import getdataDark from '../assets/home/getdata-dark.webp';
 import getdataLight from '../assets/home/getdata-light.webp';
 import getdataMidDark from '../assets/home/getdata-mid-dark.webp';
@@ -45,15 +49,19 @@ const appSizes = [
   { media: '(max-width:560px)', dark: appPhoneDark, light: appPhoneLight },
   { media: '(max-width:1279px)', dark: appTabletDark, light: appTabletLight },
 ];
+// On phones the second piece is the chart alone: the summary has its own section below.
+const partSizes = [{ media: '(max-width:560px)', dark: appChartDark, light: appChartLight }];
 const chart = { dark: chartDark, light: chartLight };
 const chartSizes = [
   { media: '(max-width:560px)', dark: chartPhoneDark, light: chartPhoneLight },
   { media: '(max-width:720px),(min-width:1101px) and (max-width:1439px)', dark: chartMidDark, light: chartMidLight },
 ];
+// Below 1100 the menu alone: beside it the other columns would be cut mid-word.
+const filterSizes = [{ media: '(max-width:1100px)', dark: filterPhoneDark, light: filterPhoneLight }];
 const getdata = { dark: getdataDark, light: getdataLight };
 const getdataSizes = [
   { media: '(max-width:560px)', dark: getdataPhoneDark, light: getdataPhoneLight },
-  { media: '(max-width:720px),(min-width:901px) and (max-width:1279px)', dark: getdataMidDark, light: getdataMidLight },
+  { media: '(max-width:1279px)', dark: getdataMidDark, light: getdataMidLight },
 ];
 
 // Sheet rows 2 to 14, so the grid is a real table before any script runs.
@@ -119,9 +127,9 @@ const reviewed = new Set(functions.reviewed);
       <span class="shade"></span>
       <div class="win">
         <AppPicture {...app} sizes={appSizes} hero alt="Alephgrid with a workbook called Orders 2024–2026 open: 20,000,000 rows, one order per row, with the date, order number, city, category, channel, units, price, total and whether it is paid. The table sits in an ordinary sheet." />
-        <div class="part"><AppPicture dark={appSummaryDark} light={appSummaryLight} alt="" /></div>
+        <div class="part"><AppPicture dark={appSummaryDark} light={appSummaryLight} sizes={partSizes} alt="" /></div>
       </div>
-      <figcaption><span class="chip">{v}</span><span>One sheet: 20,000,000 made-up orders, a summary and a chart</span></figcaption>
+      <figcaption><span class="chip">{v}</span><span data-phone="20,000,000 made-up orders and a chart" data-small="20 million made-up orders, one chart"><span>One sheet: 20,000,000 made-up orders, a summary and a chart</span></span></figcaption>
       <p class="sr">Beside the table, ordinary cells count the orders of six categories and add up their revenue, from Kitchen with 5,402,327 orders and $462,415,293 to a total of 20,000,000 orders and $2,270,323,511. The formulas read the whole table. A bar chart below shows the revenue: Lighting leads with about $517 million, and Storage is lowest with about $183 million.</p>
     </figure>
     <dl class="facts">
@@ -171,7 +179,7 @@ const reviewed = new Set(functions.reviewed);
     <h2 class="h2" id="t3">One ordinary formula reads the whole table</h2>
     <p class="fline">=SUMIFS(Orders[total],Orders[category],K2)</p>
     <div class="fgrid">
-      <p class="over"><span class="chip">{v}</span><span>Click a number to see its formula<span class="tiny">. Swipe the table for more</span></span></p>
+      <p class="over"><span class="chip">{v}</span><span data-touch>Click a number to see its formula<span class="tiny">. Swipe the table for more</span></span></p>
       <div class="tablebox" data-sel="out"><div class="scroll" tabindex="0" role="region" aria-label="Orders by category">
         <table class="sum">
           <caption class="sr">Orders by category. Choose a number to read its formula. Arrow keys move between cells.</caption>
@@ -191,6 +199,7 @@ const reviewed = new Set(functions.reviewed);
         </table>
       </div></div>
       <div class="explain">
+        <p class="fnow" aria-hidden="true">=SUMIFS(Orders[total],Orders[category],K2)</p>
         <div aria-live="polite"><p class="res">$462,415,293</p><p class="txt">Adds up the total column for every Kitchen order.</p></div>
         <p class="note">Orders[total] means the total column of the Orders table. Formulas and values are copied from the app.</p>
       </div>
@@ -237,12 +246,12 @@ const reviewed = new Set(functions.reviewed);
         <h2 class="h2">Filter from the header</h2>
         <p class="txt">Open a column’s menu to see each value and how many rows have it. Then choose the ones to show.</p>
       </div>
-      <figure><Shot title="Column D" dark={filterDark} light={filterLight} alt="The filter menu of the category column, listing six values with their row counts: Garden 3,801,340, Kitchen 5,402,327, Lighting 3,199,844, Office 2,198,774, Storage 2,796,576 and Textiles 2,601,139. Below the list: 6 values in 20,000,000 rows." /></figure>
+      <figure><Shot title="Column D" dark={filterDark} light={filterLight} sizes={filterSizes} alt="The filter menu of the category column, listing six values with their row counts: Garden 3,801,340, Kitchen 5,402,327, Lighting 3,199,844, Office 2,198,774, Storage 2,796,576 and Textiles 2,601,139. Below the list: 6 values in 20,000,000 rows." /></figure>
     </div>
   </section>
 
   <section class="sec data" aria-labelledby="t6">
-    <div class="show"><Shot title="Orders 2024–2026" {...getdata} sizes={getdataSizes} alt="The Get data window on its Postgres tab, connected to a database called shop. It lists public.customers with about 8,412 rows, public.products with about 640, public.returns with about 12,480, and a view, public.open_returns." /></div>
+    <div class="show"><Shot title="Orders 2024–2026" phoneTitle="Get data from Postgres" {...getdata} sizes={getdataSizes} alt="The Get data window on its Postgres tab, connected to a database called shop. It lists public.customers with about 8,412 rows, public.products with about 640, public.returns with about 12,480, and a view, public.open_returns." /></div>
     <div class="say">
       <h2 class="h2" id="t6">Open your files, or&nbsp;connect Postgres</h2>
       <p class="lead">Open a file and check it before it becomes a table. Or connect to a Postgres database and pick a table.</p>
@@ -276,9 +285,9 @@ const reviewed = new Set(functions.reviewed);
   <b>round</b><i>(</i>100<i>*(</i>summer<i>/</i>winter<i>-</i>1<i>),</i>1<i>)</i> <b>AS</b> change_pct
 <b>FROM</b> <em>Orders</em> <b>GROUP BY ALL</b>
 <b>ORDER BY</b> change_pct <b>DESC</b>`} /></pre>
-          <table class="result"><caption class="sr">Average order by season</caption><thead><tr><th scope="col">category</th><th scope="col">summer</th><th scope="col">winter</th><th scope="col">change_pct</th></tr></thead><tbody>
+          <div class="scroll" tabindex="0" role="region" aria-label="Average order by season"><table class="result"><caption class="sr">Average order by season</caption><thead><tr><th scope="col">category</th><th scope="col">summer</th><th scope="col">winter</th><th scope="col">change_pct</th></tr></thead><tbody>
             {seasons.map(([c, ...n]) => <tr><th scope="row">{c}</th>{n.map((x) => <td>{x}</td>)}</tr>)}
-          </tbody></table>
+          </tbody></table></div>
           <p class="say2">Garden and lighting differ most. On average, a garden order is worth more than twice as much in summer. A lighting order is worth 37% less.</p>
         </div>
         <div role="tabpanel" id="ap-2" aria-labelledby="a-2" hidden>
@@ -300,12 +309,12 @@ const reviewed = new Set(functions.reviewed);
           <p class="stagebar"><span class="chip">{v}</span><span>Illustration, not a picture of the app</span></p>
           <div class="hold" data-hold>
             <p class="ask">1,200,940 rows</p>
-            <p class="txt">Your agent wants to delete every order where paid is unticked. That is 6.0% of Orders. Nothing has been deleted.</p>
+            <p class="txt">Your agent wants to delete every order where paid is unticked. That is 6.0% of Orders. <span data-kept>Nothing has been deleted.</span></p>
             <table class="result"><caption class="sr">What the change would do</caption><thead><tr><th scope="col">Orders</th><th scope="col">Now</th><th scope="col">After</th></tr></thead><tbody><tr><th scope="row">Rows</th><td>20,000,000</td><td>18,799,060</td></tr><tr><th scope="row">Unpaid orders</th><td>1,200,940</td><td>0</td></tr></tbody></table>
             <table class="result"><caption class="sr">The first rows that would be deleted</caption><thead><tr><th scope="col">First rows to go</th><th scope="col">City</th><th scope="col">Category</th><th scope="col">Total</th></tr></thead><tbody>
               {[['Row 24', 'Lisbon', 'Garden', '15.72'], ['Row 48', 'Lyon', 'Kitchen', '125.37'], ['Row 52', 'Lyon', 'Storage', '85.56'], ['Row 74', 'Lisbon', 'Lighting', '196.96']].map(([r, ...c]) => <tr><th scope="row">{r}</th>{c.map((x) => <td>{x}</td>)}</tr>)}
             </tbody></table>
-            <div class="say2 row"><p role="status">Waiting for you</p><span class="pairbtn"><button class="btn sm" type="button" data-say="Rows kept. The table is as it was.">Keep rows</button><button class="btn solid sm" type="button" data-say="Approved. 1,200,940 rows deleted. A change this large cannot be undone.">Delete 1,200,940 rows</button></span></div>
+            <div class="say2 row"><p role="status">Waiting for you</p><span class="pairbtn"><button class="btn sm" type="button" data-say="Rows kept. The table is as it was.">Keep rows</button><button class="btn solid sm" type="button" data-say="Approved. 1,200,940 rows deleted. A change this large cannot be undone.">Delete 1,200,940 rows</button><button class="btn sm" type="button" data-again hidden>Start again</button></span></div>
           </div>
         </div>
       </div>

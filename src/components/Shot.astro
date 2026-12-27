@@ -1,12 +1,13 @@
 ---
-// A picture of the app in its window. The chip names the version it shows.
+// A picture of the app in its window. The chip names the version it shows. `phoneTitle` replaces the title
+// on phones, for a picture whose phone crop leaves out the name of the window; it is drawn by the stylesheet.
 import releases from '../data/releases.json';
 import type { ComponentProps } from 'astro/types';
 import AppPicture from './AppPicture.astro';
-type Props = Omit<ComponentProps<typeof AppPicture>, 'hero' | 'class'> & { title: string };
-const { title, ...picture } = Astro.props;
+type Props = Omit<ComponentProps<typeof AppPicture>, 'hero' | 'class'> & { title: string; phoneTitle?: string };
+const { title, phoneTitle, ...picture } = Astro.props;
 ---
 <div class="win" data-sel="out">
-  <p class="title"><span>{title}</span><span class="chip">{releases.current.version}</span></p>
+  <p class="title"><span data-phone={phoneTitle}><span>{title}</span></span><span class="chip">{releases.current.version}</span></p>
   <AppPicture {...picture} class="view" />
 </div>
