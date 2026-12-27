@@ -243,6 +243,7 @@ main{grid-column:2;border-inline:1px solid var(--line);min-width:0}
 /* Functions */
 .wall{margin-top:40px;font:400 12px/21px var(--mono);color:var(--ink-3);word-spacing:.55em}
 .wall i{font-style:normal}
+.wall a{text-decoration:none}
 .wall b{font-weight:500;color:var(--accent);text-decoration:underline;text-decoration-color:rgba(52,195,143,.5);text-underline-offset:4px}
 .btn.more{display:none}
 

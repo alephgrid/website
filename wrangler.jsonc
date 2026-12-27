@@ -1,5 +1,5 @@
-// Cloudflare Workers static hosting for the public site.
-// Nothing deploys on a push until the repository is connected in the Cloudflare dashboard.
+// Cloudflare Workers hosting for the public site: static files, and one small Worker for /mcp.
+// Workers Builds deploys every push to main.
 // By hand: npm ci && npm run build && npx wrangler deploy
 // Production serves https://alephgrid.dev (custom domain attached to this
 // Worker in the dashboard; apex + www). SITE_BASE stays "/".
@@ -7,8 +7,18 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "alephgrid-site",
   "compatibility_date": "2026-10-01",
+  // The documentation MCP server. A file in dist is served without running it. An address that has no
+  // file reaches it too, and it hands that back to the static files, which answer with the 404 page.
+  "main": "./src/worker/index.ts",
   "assets": {
     "directory": "./dist",
-    "not_found_handling": "404-page"
-  }
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/mcp"]
+  },
+  // Requests to /mcp from one address, per minute and Cloudflare location. The namespace id is any
+  // number that no other Worker of the account uses.
+  "ratelimits": [
+    { "name": "MCP_LIMIT", "namespace_id": "7878", "simple": { "limit": 120, "period": 60 } }
+  ]
 }

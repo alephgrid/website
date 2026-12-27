@@ -18,7 +18,7 @@ npm run preview
 
 ## Deployment and the custom domain
 
-Hosting is **Cloudflare Workers static assets** (`wrangler.jsonc`).
+Hosting is **Cloudflare Workers static assets** (`wrangler.jsonc`), with one small Worker script for `/mcp`.
 
 - **By hand:** `npm ci && npm run build && npx wrangler deploy`. This uploads `dist/` to the Worker
   `alephgrid-site`, which serves <https://alephgrid.dev> (the domain is set on the Worker in the
@@ -59,6 +59,12 @@ Hosting is **Cloudflare Workers static assets** (`wrangler.jsonc`).
   Playwright comes from a checkout of the product repository beside this one.
 - Icons: `npm run icons`, from `public/favicon.svg`.
 
+## The function reference
+
+`npm run functions` writes `src/content/docs/docs/reference/functions/` and the names on the home page from
+`src/data/function-catalog.json`. After a release, copy the new catalog over that file, run it, and commit the result.
+Do not edit those pages: the words that the script changes or adds are in two lists at its top.
+
 ## Pictures in the docs
 
 Scripts in `scripts/docs-captures/` make them: each starts the released program on a throwaway folder,
@@ -83,7 +89,23 @@ the share picture). Every picture is made again in each run. Look at each one be
 - `llms.txt` lists every twin. Its text comes from `src/lib/llms.mjs`; the version is read from
   `releases.json`. `starlight-llms-txt` writes the file, and `llms-full.txt` and `llms-small.txt`.
 - `markdown-twins.mjs` also writes `dist/_headers`, so Cloudflare serves the twins as
-  Markdown and names the HTML page as canonical. Cloudflare reads at most 100 rules.
+  Markdown and names the HTML page as canonical. Cloudflare reads at most 100 rules, so the function
+  reference has one rule for its whole folder.
+- `/mcp` is a public, read-only MCP server that searches and reads the site's text. `src/worker/` is its
+  code, and the only code that runs on Cloudflare: every other address is a static file.
+  `src/integrations/docs-index.mjs` writes what it searches, `dist/docs-index/`, from the twins; page text
+  comes from the twins themselves.
+  `/docs/docs-mcp/` explains it to readers, and `public/.well-known/mcp/docs-server.json` describes it in
+  the registry's format. `server.json` beside it describes the product's own MCP server, which is another thing.
+- After a change to the server, `wrangler.jsonc` or the twins, run its test. It starts the built site twice
+  on this computer, with and without the server, sends what a client sends, and checks that every other
+  address answers the same in both. It also measures the computing time of a first search and fails above 8 ms,
+  because Cloudflare's free plan stops a request at 10 ms. It needs no account; `npx` fetches Wrangler the first time.
+
+  ```bash
+  npm run build && npm run test:mcp
+  npx wrangler deploy --dry-run
+  ```
 - `src/lib/json-ld.ts` holds the structured data of the home page. Facts only. `starlight-blog` writes
   that of the posts.
 
@@ -94,7 +116,8 @@ These are copies. When the product changes, change them here too.
 | Here | Source in `alephgrid/alephgrid` |
 | --- | --- |
 | `src/content/docs/docs/**` | Written for the site. The long guides it links to are in `docs/` there |
-| `src/data/functions.json` | `crates/alephgrid-core/data/function_catalog.json` |
+| `src/data/function-catalog.json` | `crates/alephgrid-core/data/function_catalog.json` |
+| `src/data/functions.json`, `src/content/docs/docs/reference/functions/` | Written by `npm run functions` from the copy above |
 | `src/data/releases.json` | Each release's version, files and SHA-256 sums |
 | `public/.well-known/mcp/server.json` | The entry in the MCP registry |
 | `src/assets/alephgrid-*.svg`, `public/favicon.svg` | `assets/brand/` |
