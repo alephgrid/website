@@ -61,10 +61,11 @@ async function capture(browser, theme, { suffix, width, review }) {
     const dialog = page.getByRole('dialog', { name: 'Get data' });
     const type = dialog.getByRole('combobox', { name: 'Type of amount' });
     await type.waitFor();
-    await dialog.locator('tbody tr').first().getByText('252', { exact: true }).waitFor();
+    await dialog.locator('tbody tr').first().getByText('252.00', { exact: true }).waitFor();
     await type.click();
     await page.getByRole('option', { name: 'Decimal, 2 places', exact: true }).click();
-    await dialog.locator('tbody tr').first().getByText('252.00', { exact: true }).waitFor();
+    await dialog.getByRole('combobox', { name: 'Type of amount' }).filter({ hasText: 'Decimal, 2 places' }).waitFor();
+    await wait(400);
     await page.mouse.move(2, 2);
     // The height at which the window ends just after a whole row.
     let best = { rest: Infinity };
@@ -119,8 +120,8 @@ async function capture(browser, theme, { suffix, width, review }) {
     await resize(width, 700);
     await page.getByRole('button', { name: 'New sheet', exact: true }).click();
     await page.getByRole('menuitem', { name: /^New sheet/ }).click();
-    await page.getByRole('grid', { name: /Sheet 2/ }).waitFor();
-    // After Tab and Enter the cursor is one row down, in column B.
+    await page.getByRole('grid', { name: /Sheet1/ }).waitFor();
+    // After Tab and Enter the cursor is one row down, in column A.
     const at = async (cell) => {
       const now = (await page.locator('.cell-ref').textContent()).trim();
       if (now !== cell) throw new Error(`The cursor is on ${now}, not on ${cell}`);
@@ -128,18 +129,17 @@ async function capture(browser, theme, { suffix, width, review }) {
     await grid.focus();
     await at('A1');
     for (const [row, [label, value]] of [['Region', 'Target'], ['North', '700000'], ['South', '650000'], ['Both', '=SUM(B2:B3)']].entries()) {
-      if (row) { await press('ArrowLeft'); await at(`A${row + 1}`); }
       await page.keyboard.type(label, { delay: 20 });
       await press('Tab');
       await page.keyboard.type(value, { delay: 20 });
       await wait(200);
       await press('Enter');
-      await at(`B${row + 2}`);
+      await at(`A${row + 2}`);
     }
     await menu('File', /^Export/);
     await list.getByRole('menuitem', { name: /^Excel workbook/ }).click();
     const leftOut = page.getByRole('dialog', { name: /^Export Excel workbook/ });
-    await leftOut.getByText('Left out of this file').waitFor();
+    await leftOut.getByText('Left out', { exact: true }).waitFor();
     await wait(600);
     await page.mouse.move(2, 2);
     await save('left-out', 'The window of the Excel export: what the file leaves out, and the Include choice', await inside(leftOut));
@@ -161,21 +161,22 @@ async function capture(browser, theme, { suffix, width, review }) {
     await wait(400);
     await save('excel', 'The Get data window with orders.xlsx: its two sheets, and that everything comes across', await inside(dialog));
 
-    // What the page says happens next: the table is a table again, and Sheet 2 a sheet with its formula.
+    // What the page says happens next: the table is a table again, and Sheet1 a sheet with its formula.
     await dialog.getByRole('button', { name: 'Add to workbook' }).click();
     const footer = page.locator('footer');
-    await footer.getByText('Sheet 2', { exact: true }).waitFor();
+    await footer.getByText('Sheet1', { exact: true }).waitFor();
     await footer.getByText('orders', { exact: true }).click();
     await footer.getByText('24,000 rows').waitFor();
-    await footer.getByText('Sheet 2', { exact: true }).click();
-    await page.getByRole('grid', { name: /Sheet 2/ }).waitFor();
+    await footer.getByText('Sheet1', { exact: true }).click();
+    await page.getByRole('grid', { name: /Sheet1/ }).waitFor();
     await grid.focus();
     await press('ControlOrMeta+g');
     await page.keyboard.type('B4');
     await press('Enter');
     await wait(300);
-    const formula = await page.getByRole('textbox', { name: /formula/i }).first().inputValue().catch(() => null);
-    console.log(`after the Excel import: ${(await page.getByRole('status').allInnerTexts()).join(' ').trim()}; B4 of Sheet 2 holds ${formula}`);
+    const formula = await page.getByRole('combobox', { name: 'Cell value or formula' }).inputValue();
+    if (formula !== '=SUM(B2:B3)') throw new Error(`B4 holds ${formula} after the import`);
+    console.log(`after the Excel import: ${(await page.getByRole('status').allInnerTexts()).join(' ').trim()}; B4 of Sheet1 holds ${formula}`);
     await page.context().close();
   } finally {
     await app?.stop();

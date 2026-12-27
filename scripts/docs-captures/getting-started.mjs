@@ -108,13 +108,14 @@ async function capture(browser, theme, { suffix, width, review, table, clip: fil
     await resize(film.width, 700);
     await page.getByRole('button', { name: 'New sheet', exact: true }).click();
     await page.getByRole('menuitem', { name: /^New sheet/ }).click();
-    await page.getByRole('grid', { name: /Sheet 2/ }).waitFor();
+    await page.getByRole('grid', { name: /Sheet1/ }).waitFor();
     const grid = page.locator('.grid-host');
     await grid.focus();
     await page.keyboard.type('Region');
     await press('Tab');
     await page.keyboard.type('Total');
-    await press('Enter', 'Shift+ArrowDown', 'Shift+ArrowDown', 'Shift+ArrowDown');
+    // Enter after Tab goes to the column where the row of entries began.
+    await press('Enter', 'ArrowRight', 'Shift+ArrowDown', 'Shift+ArrowDown', 'Shift+ArrowDown');
     await menu('Format', /^Number/, /^Number: 1,234\.56/);
     await grid.focus();
     await press('ArrowUp', 'ArrowUp', 'ArrowUp', 'ArrowUp');
@@ -142,7 +143,6 @@ async function capture(browser, theme, { suffix, width, review, table, clip: fil
     await wait(350);
     await press('Enter');
     await wait(600);
-    await press('ArrowLeft');
     for (const region of regions.slice(1)) { await type(region, 45); await press('Enter'); }
     await press('ArrowUp', 'ArrowRight', 'Shift+ArrowUp', 'Shift+ArrowUp', 'Shift+ArrowUp');
     await wait(200);

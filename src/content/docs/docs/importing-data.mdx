@@ -42,7 +42,7 @@ A type that was read wrong is easier to change here than later.
    for amounts of money.
 3. Choose **Add to workbook**.
 
-<Figure name="importing-data/types" phone alt="The Get data window with orders.csv, a CSV file of 4 columns. The table name is orders. Under each column name is its type: date is a date, region and product are text, and amount is Decimal, 2 places. The first rows show amounts with two places, such as 252.00 and 77.00.">After step 2, the amounts in the first rows show two places.</Figure>
+<Figure name="importing-data/types" phone alt="The Get data window with orders.csv, a CSV file of 4 columns. The table name is orders. Under each column name is its type: date is a date, region and product are text, and amount is Decimal, 2 places. The first rows follow, with amounts such as 252.00 and 77.00.">After step 2, the new type stands under `amount`.</Figure>
 
 The types are Text, Whole number, Number, Decimal with 2 or 10 places, True/false, Date, Date and time,
 Date and time with zone, and Time. A column of codes such as `007` is read as text, so the zeros stay.
@@ -81,7 +81,7 @@ sheet in the file, add one beside the table first:
    row 3, and `Both` and `=SUM(B2:B3)` in row 4.
 3. In the **File** menu, choose **Export**, then **Excel workbook (.xlsx), all sheets**.
 
-<Figure name="importing-data/left-out" phone alt="The window Export Excel workbook (.xlsx). Under the heading Left out of this file is a list. Its first entry says that tables are in the file only when you include them, each as a sheet. Below the list, Include is set to Sheets and tables (each table as a sheet). The buttons are Cancel and Export.">Scroll the list to read all of it before you export.</Figure>
+<Figure name="importing-data/left-out" phone alt="The window Export Excel workbook (.xlsx). At the top, Include is set to Sheets and tables (each table as a sheet). Under the heading Left out it says that change history, receipts, column labels, period locks and checks stay in the workbook. Under the heading Changed in Excel it says that the table becomes a sheet of its own, and a table again when the file is imported here. The buttons are Cancel and Export.">Read both lists before you export. They depend on what your workbook holds.</Figure>
 
 4. Under **Include**, keep **Sheets and tables (each table as a sheet)**, or choose **Sheets only**.
 5. Choose **Export**. Your browser downloads `orders.xlsx`.
@@ -91,7 +91,7 @@ What to know about these files:
 - A table becomes a sheet of at most 500,000 cells, and all tables together at most 1,500,000. A
   larger table is cut, and a note in the file says so.
 - Formulas that look up a table are exported as their values.
-- An Excel file also holds comment threads, and charts of the kinds that the window lists.
+- An Excel file also holds comment threads and most kinds of chart. The window names a chart that is left out.
 
 The [file compatibility](../reference/files/) page has the details.
 
@@ -102,12 +102,12 @@ To see how an Excel file arrives, bring back the one you just exported.
 1. In the **File** menu, choose **All workbooks**.
 2. Drop `orders.xlsx` on the home screen.
 
-<Figure name="importing-data/excel" phone alt="The Get data window with orders.xlsx, a file of 2 sheets. Both are ticked: orders, with 24,001 rows and 4 columns, and Sheet 2, with 4 rows and 2 columns. Below them the window says: Everything in this file comes across. The buttons are Cancel and Add to workbook.">The file has two sheets: the table, and Sheet 2.</Figure>
+<Figure name="importing-data/excel" phone alt="The Get data window with orders.xlsx, a file of 2 sheets. Both are ticked: orders, with 24,001 rows and 4 columns, and Sheet1, with 4 rows and 2 columns. Below them the window says: Everything in this file comes across. The buttons are Cancel and Add to workbook.">The file has two sheets: the table, and Sheet1.</Figure>
 
 3. Choose **Add to workbook**.
 
 The window lists the sheets of the file, and says under the list whether everything comes across.
-`Sheet 2` opens as a sheet, and B4 still holds `=SUM(B2:B3)`. The `orders` sheet becomes a table of
+`Sheet1` opens as a sheet, and B4 still holds `=SUM(B2:B3)`. The `orders` sheet becomes a table of
 24,000 rows again, as the export window said it would.
 
 ## Connected Tables

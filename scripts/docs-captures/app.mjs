@@ -22,10 +22,18 @@ const webDir = process.env.ALEPHGRID_WEB_DIR ? resolve(process.env.ALEPHGRID_WEB
 export const version = process.env.ALEPHGRID_CAPTURE_AS?.trim() || execFileSync(bin, ['--version'], { encoding: 'utf8' }).trim().split(' ').pop();
 export const wait = (ms) => new Promise((done) => setTimeout(done, ms));
 
-const freePort = () => new Promise((done) => {
-  const s = createServer();
-  s.listen(0, '127.0.0.1', () => { const { port } = s.address(); s.close(() => done(port)); });
-});
+// The first free port from 7901 to 7920, so a capture never meets a server on the usual port.
+async function freePort() {
+  for (let port = 7901; port <= 7920; port++) {
+    const free = await new Promise((done) => {
+      const s = createServer();
+      s.once('error', () => done(false));
+      s.listen(port, '127.0.0.1', () => s.close(() => done(true)));
+    });
+    if (free) return port;
+  }
+  throw new Error('No port from 7901 to 7920 is free.');
+}
 
 /** A throwaway folder with an empty `demo` folder in it, for sample files. */
 export function workspace() {
@@ -37,8 +45,7 @@ export function workspace() {
 
 /** Starts the program in the demo folder, as `alephgrid <files>` would. */
 export async function start({ demo, files = [] }) {
-  let port = await freePort();
-  while (port === 7878) port = await freePort();
+  const port = await freePort();
   // No personal settings: only PATH and an empty home. Loopback is trusted so the script's own browser may edit.
   const child = spawn(bin, ['--port', String(port), '--no-browser', '--unsafe-trust-loopback', '--memory-budget', '1GB', ...(webDir ? ['--web-dir', webDir] : []), ...files], {
     cwd: demo, env: { PATH: process.env.PATH, HOME: demo }, stdio: ['ignore', 'pipe', 'pipe'],
