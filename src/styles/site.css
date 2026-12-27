@@ -289,6 +289,9 @@ main{grid-column:2;border-inline:1px solid var(--line);min-width:0}
 .tbl th,.tbl td{text-align:left;font-weight:400;padding:12px 16px 12px 0;border-bottom:1px solid var(--line);vertical-align:top}
 .tbl thead th{color:var(--ink-3);font-size:14px}.tbl td:last-child,.tbl .planned{color:var(--ink-2)}
 .tbl .ready,.tbl .planned{white-space:nowrap}
+.tbl.num tbody th{color:var(--ink)}.tbl.num td,.tbl.num thead th:not(:first-child){text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;padding-right:0;padding-left:16px}
+.tbl.num td:last-child{color:inherit}.tbl.num thead small{display:block;font-size:12px;line-height:16px}.tbl.num thead th{vertical-align:bottom}
+.times .tbl{margin-top:44px}.times .tbl td{font-size:17px}
 .tbl .ready::before,.tbl .planned::before{content:"";display:inline-block;width:8px;height:8px;margin-right:8px;border-radius:50%;border:1.5px solid var(--ink-3)}
 .tbl .ready::before{background:var(--accent);border-color:var(--accent)}
 .tbl a,.lost a{display:inline-block;padding-block:3px;margin-block:-3px}
@@ -412,7 +415,8 @@ main{grid-column:2;border-inline:1px solid var(--line);min-width:0}
   .map{column-gap:10px}.node{padding:14px 12px 16px}.node code{font-size:11px;letter-spacing:-.02em}.node h3{gap:6px}.node p{font-size:14px;line-height:21px}.wire{height:56px;padding-left:26px;font-size:12px;line-height:16px}.wire::before{left:14px}.wire::after{left:11px}
   .lost th{width:44px;padding-right:10px}.lost th,.lost td{height:auto;padding-block:14px}.lost td{padding-inline:14px;font-size:15px}.lost td:nth-child(2){width:38%}
   .four{display:block}.four li{padding:16px 20px 18px}.four li+li{border-top:1px solid var(--line)}.four li:nth-child(even){border-left:0}
-  .timehead{display:block}.replay{margin-top:20px}
+  .timehead{display:block}.replay,.timehead .btn{margin-top:20px}
+  .tbl.num{font-size:14px}.tbl.num td,.tbl.num thead th:not(:first-child){padding-left:10px}.times .tbl{margin-top:28px}.times .tbl td{font-size:14px}.tbl.num tbody th{white-space:normal}
   .bars .what{font-size:15px}
   .field li{font-size:12px;line-height:18px;padding-top:6px;padding-left:12px}
   .win .title{height:40px}.win{padding:0 5px 5px;border-radius:12px}

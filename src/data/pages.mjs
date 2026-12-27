@@ -9,7 +9,7 @@ export const pages = {
     path: '/',
     title: 'Alephgrid: the spreadsheet that opens 20 million rows',
     description:
-      'Alephgrid is an open-source spreadsheet that runs on your own computer. It has cells, formulas and charts, and opens tables of tens of millions of rows. Install it with npx, uvx or Docker. Apache-2.0.',
+      'Alephgrid is an open-source spreadsheet that runs on your own computer. It has cells, formulas and charts, opens 100 million rows on a 16 GB machine, and is tested to 1 billion rows on a server. Install it with npx, uvx or Docker. Apache-2.0.',
   },
   install: {
     path: '/install/',
@@ -20,6 +20,12 @@ export const pages = {
     path: '/releases/',
     title: 'Alephgrid releases',
     description: 'Release notes, versioning policy and channel readiness for Alephgrid.',
+  },
+  performance: {
+    path: '/performance/',
+    title: 'Alephgrid performance at 20 million, 100 million and 1 billion rows',
+    description:
+      'Measured times for import, paging, sorting, filtering, editing, formulas and agents at 20 million and 100 million rows on a 16 GB machine and at 1 billion rows on a 128 GB server, with the method and the limits.',
   },
   support: {
     path: '/support/',

@@ -5,6 +5,7 @@ export const repo = 'https://github.com/alephgrid/alephgrid';
 
 export const main = [
   { href: url('/docs/getting-started/'), label: 'Docs', match: '/docs/' },
+  { href: url('/performance/'), label: 'Performance', match: '/performance/' },
   { href: url('/releases/'), label: 'Releases', match: '/releases/' },
   { href: url('/blog/'), label: 'Blog', match: '/blog/' },
   { href: url('/contribute/'), label: 'Contribute', match: '/contribute/' },
@@ -21,6 +22,7 @@ export const footer = [
     heading: 'Product',
     links: [
       { href: url('/install/'), label: 'Install' },
+      { href: url('/performance/'), label: 'Performance' },
       { href: url('/releases/'), label: 'Releases' },
       { href: url('/blog/'), label: 'Blog' },
       { href: repo, label: 'Source on GitHub' },
