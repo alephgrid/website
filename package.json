@@ -10,7 +10,8 @@
     "test:mcp": "node scripts/test-docs-mcp.mjs",
     "icons": "node scripts/make-icons.mjs",
     "og": "node scripts/make-og.mjs",
-    "functions": "node scripts/make-function-docs.mjs"
+    "functions": "node scripts/make-function-docs.mjs",
+    "options": "node scripts/make-cli-docs.mjs"
   },
   "engines": {
     "node": ">=22.23.4"

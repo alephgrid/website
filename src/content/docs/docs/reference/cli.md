@@ -14,6 +14,9 @@ alephgrid mcp --serve ./my-data
 
 `alephgrid --help` prints the flags of your version, and `alephgrid --version` its number.
 
+This page explains the options most people need. [Every server option](../options/) lists all 110, in the words of
+the help text.
+
 ## How to set an option
 
 Most flags can also be set in the environment. The name is `ALEPHGRID_` and the flag in capitals, with `_` for `-`:
