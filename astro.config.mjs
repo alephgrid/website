@@ -7,6 +7,7 @@ import { sidebar } from './src/data/sidebar.mjs';
 import { llmsDescription, llmsDetails } from './src/lib/llms.mjs';
 import { categories, root as functionsRoot, functions, isReviewed, slugOf } from './src/lib/function-catalog.mjs';
 import markdownTwins from './src/integrations/markdown-twins.mjs';
+import docsIndex from './src/integrations/docs-index.mjs';
 import plainLlmsHeader from './src/integrations/plain-llms-header.mjs';
 
 // Cloudflare Workers static hosting: the site serves at the root of
@@ -40,6 +41,7 @@ export default defineConfig({
   compressHTML: true,
   integrations: [
     markdownTwins({ site, base }),
+    docsIndex({ site }), // after the twins: it reads them
     plainLlmsHeader(),
     starlight({
       title: 'Alephgrid',

@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "dev.alephgrid/docs",
+  "title": "Alephgrid documentation",
+  "description": "Search and read the public Alephgrid documentation. Read-only, with no access to workbooks.",
+  "version": "1.0.0",
+  "repository": {
+    "url": "https://github.com/alephgrid/website",
+    "source": "github"
+  },
+  "websiteUrl": "https://alephgrid.dev/docs/docs-mcp/",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://alephgrid.dev/mcp"
+    }
+  ]
+}

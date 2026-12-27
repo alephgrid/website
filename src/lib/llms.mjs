@@ -64,6 +64,7 @@ export function llmsDetails({ site, base }) {
   return [
     `The documentation below describes shipped behavior of the current release, ${v}. Canonical site: https://alephgrid.dev — source: https://github.com/alephgrid/alephgrid`,
     'Every page has a Markdown version, linked below. Its address is the page address without the last slash, plus `.md`.',
+    `An MCP server at ${new URL('/mcp', site)} searches and reads these pages, with no account or key. It cannot reach any workbook. [How to connect](${new URL(markdownPath(`${home}docs/docs-mcp/`, home), site)}).`,
     `## Alephgrid\n\n${Object.values(pages).map((p) => line(p.path, p.title, p.description)).join('\n')}`,
     ...docs,
     `## Blog\n\n${[line('/blog/', 'Blog', 'All posts, newest first.'), ...posts].join('\n')}`,
