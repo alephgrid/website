@@ -1,0 +1,80 @@
+---
+title: Conditional formatting
+description: Color cells by what is in them, with conditions, color scales and data bars, on ordinary cells and on the columns of a Table.
+---
+
+import Figure from '../../../../components/docs/Figure.astro';
+
+Conditional formatting colors cells by their values. When a value changes, its color follows. Use it to see low
+stock, late dates or the largest amounts without reading every number.
+
+## Color cells that meet a condition
+
+Use a condition when a value is either fine or not.
+
+1. Select the cells, for example `B2:B6`.
+2. Choose **Format → Conditional formatting…**. A panel opens at the right.
+3. Under **Condition**, choose **Less than** and write `10`.
+4. Choose a fill or a text color, then press **Add rule**.
+
+<Figure name="conditional-formatting/condition" alt="The Conditional formatting panel. Format by is A condition, the condition is Less than, the value is 10 and the fill is light red.">A rule for stock below 10.</Figure>
+
+For ordinary cells the conditions are **Greater than**, **Less than**, **Equal to**, **Contains**, **Is empty** and
+**Is not empty**.
+
+## Color scales
+
+Use a color scale to compare numbers with each other. The lowest gets one color, the highest another, and the
+numbers between them something between.
+
+1. Select the numbers and open the panel. If the sheet has rules already, press **Add another rule**.
+2. Under **Format by**, choose **A color scale**.
+3. Take a ready scale, or set the ends yourself: the lowest and highest number, a number, a percent or a
+   percentile. You can add a middle.
+4. Press **Add rule**.
+
+<Figure name="conditional-formatting/scale" alt="The settings of a color scale, with its colors, its lowest and its highest point.">The settings of a color scale.</Figure>
+
+## Data bars
+
+**Data bars** draw a bar in each cell, as long as its number. Numbers above zero get a green bar to the right, and
+numbers below zero a red bar to the left.
+
+Here are all three on one sheet:
+
+<Figure name="conditional-formatting/result" alt="A stock list. Stock below 10 has a light red fill. The column Sold goes from white to green. The column Change has green and red bars.">Low stock in red, a scale on **Sold** and bars on **Change**.</Figure>
+
+## Change and order rules
+
+The panel lists the rules of the sheet. Press one to change its cells, its condition or its color. The bin deletes
+it.
+
+If two rules color the same cell, the one higher in the list applies. A new rule goes to the top. The arrows move
+a rule up or down.
+
+<Figure name="conditional-formatting/rules" alt="The list of three rules, each with its cells, arrows to move it and a bin to delete it.">Three rules on one sheet.</Figure>
+
+## On a Table
+
+Select one cell of a column first. The rule then covers every row of that column, also the rows that a filter
+hides. It stays with the column when you rename it.
+
+A Table has more conditions: **Between**, **Duplicate values**, **Unique values**, **Top values**, **Bottom values**,
+**Above average**, **Below average** and **Where a formula is true**. A column of text has fewer of them than a column
+of numbers. For the top values, give a count such as `10` or a share such as `5%`.
+
+A formula can read the other columns of the row. This one colors amounts above the limit of their row:
+
+<Figure name="conditional-formatting/table-rule" alt="A rule on the column amount. The condition is Where a formula is true, with the formula =[@amount]>[@limit] and a light yellow fill.">The formula `=[@amount]>[@limit]` is worked out for each row.</Figure>
+
+<Figure name="conditional-formatting/table" alt="A Table with item, amount and limit. The amounts of Mug, 320, and Chair, 410, have a yellow fill.">The two amounts above their limit.</Figure>
+
+**Limits.** A Table takes at most 64 formatting rules. Highest, lowest, average and repeated values are those of
+the whole column. An XLSX file keeps the rules. A rule whose formula reads more than its own row shows only when
+the file is imported into Alephgrid again; the export says so.
+
+## Next
+
+- [Sort, filter and find](../sort-filter-find/): show only the rows of one color.
+- [Enter and check data](../enter-data/): refuse wrong values instead of coloring them.
+- [Charts and sparklines](../charts/): show the same numbers as a picture.

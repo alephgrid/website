@@ -96,6 +96,102 @@
     "script": "scripts/docs-captures/big-tables.mjs"
   },
   {
+    "file": "conditional-formatting/condition-dark.webp",
+    "page": "docs/tools/conditional-formatting",
+    "shows": "The Conditional formatting panel with a rule for numbers below 10",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/conditional-formatting.mjs"
+  },
+  {
+    "file": "conditional-formatting/condition-light.webp",
+    "page": "docs/tools/conditional-formatting",
+    "shows": "The Conditional formatting panel with a rule for numbers below 10",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/conditional-formatting.mjs"
+  },
+  {
+    "file": "conditional-formatting/result-dark.webp",
+    "page": "docs/tools/conditional-formatting",
+    "shows": "Low stock in red, a color scale on Sold and data bars on Change",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/conditional-formatting.mjs"
+  },
+  {
+    "file": "conditional-formatting/result-light.webp",
+    "page": "docs/tools/conditional-formatting",
+    "shows": "Low stock in red, a color scale on Sold and data bars on Change",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/conditional-formatting.mjs"
+  },
+  {
+    "file": "conditional-formatting/rules-dark.webp",
+    "page": "docs/tools/conditional-formatting",
+    "shows": "The list of rules on the sheet",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/conditional-formatting.mjs"
+  },
+  {
+    "file": "conditional-formatting/rules-light.webp",
+    "page": "docs/tools/conditional-formatting",
+    "shows": "The list of rules on the sheet",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/conditional-formatting.mjs"
+  },
+  {
+    "file": "conditional-formatting/scale-dark.webp",
+    "page": "docs/tools/conditional-formatting",
+    "shows": "The settings of a color scale",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/conditional-formatting.mjs"
+  },
+  {
+    "file": "conditional-formatting/scale-light.webp",
+    "page": "docs/tools/conditional-formatting",
+    "shows": "The settings of a color scale",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/conditional-formatting.mjs"
+  },
+  {
+    "file": "conditional-formatting/table-dark.webp",
+    "page": "docs/tools/conditional-formatting",
+    "shows": "Amounts above the limit of their row have a yellow fill",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/conditional-formatting.mjs"
+  },
+  {
+    "file": "conditional-formatting/table-light.webp",
+    "page": "docs/tools/conditional-formatting",
+    "shows": "Amounts above the limit of their row have a yellow fill",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/conditional-formatting.mjs"
+  },
+  {
+    "file": "conditional-formatting/table-rule-dark.webp",
+    "page": "docs/tools/conditional-formatting",
+    "shows": "A rule with a formula for the amount column of a Table",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/conditional-formatting.mjs"
+  },
+  {
+    "file": "conditional-formatting/table-rule-light.webp",
+    "page": "docs/tools/conditional-formatting",
+    "shows": "A rule with a formula for the amount column of a Table",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/conditional-formatting.mjs"
+  },
+  {
     "file": "enter-data/autosum-dark.webp",
     "page": "docs/tools/enter-data",
     "shows": "The formula that AutoSum writes in B5, with its cells outlined",
