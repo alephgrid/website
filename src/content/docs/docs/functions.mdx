@@ -1,0 +1,146 @@
+---
+title: Your own functions
+description: How to write reusable workbook functions as a formula, as SQL or in Python, test them, use them in cells and Tables, and go back to an earlier version.
+---
+
+import Figure from '../../../components/docs/Figure.astro';
+
+When you use the same calculation in many places, give it a name. Then you write `=MARGIN(B2,C2)` everywhere, and
+change the calculation in one place. The functions belong to the workbook, so everyone who opens it can use them.
+
+You can write a function in three languages:
+
+| Language | Use it for | In a cell | In a Table | In SQL |
+|---|---|---|---|---|
+| **Formula** | A calculation you would write in a cell | Yes | Yes | No |
+| **SQL** | Exact types, text and date functions of SQL | Yes | Yes | Yes |
+| **Python** | Rules that need loops, conditions or a package | Yes | Yes, as the whole formula | Only results that are already calculated |
+
+## Make a function
+
+1. Choose **Formulas → Custom functions**. A panel opens beside the grid. Choose **New function**.
+2. Give the name `MARGIN`, the language **Formula** and the arguments `revenue, cost`.
+3. Under **Calculation**, write the formula without an equals sign:
+
+   ```text
+   IF(revenue=0,0,(revenue-cost)/revenue)
+   ```
+
+4. Under **Try it**, type 100 and 60, and choose **Run**. The result is `0.4`. Nothing is saved yet.
+5. Choose **Save**.
+6. In a cell, type `=MARGIN(B2,C2)`.
+
+<Figure name="functions/margin" phone alt="The New function panel. The name is MARGIN, the language Formula, the arguments revenue and cost. The calculation divides revenue minus cost by revenue, and gives 0 when revenue is 0. Under Try it, 100 and 60 give 0.4.">**Keep as a test** saves the trial as a test of the function.</Figure>
+
+A workbook without functions also shows two examples: `WITH_TAX` in SQL and `CLEAN_CODE` in Python. Choose **Add**
+beside one to open it, then **Save**.
+
+The name can have letters, digits and `_`. The name and the language stay as first saved. The function's menu, the
+three dots, has rename, delete and **Make a copy**.
+
+## Arguments and types
+
+Write the names with commas between them. You can add a type after a name: `net: number, day: date`. The types are
+number, text, boolean and date.
+
+- For SQL and Python functions the type is applied. Text such as `4` becomes a number. A value that cannot be
+  converted gives `#VALUE!` in a cell and an empty cell in a Table.
+- For formula functions the type is only a note to the reader.
+
+A function sees only its arguments. It cannot read other cells or Tables, so pass what it needs. It cannot use the
+current time either: pass the date as an argument.
+
+## What a formula function can use
+
+Operators, its arguments, your other formula functions, and these:
+
+`IF`, `IFERROR`, `IFNA`, `SUM`, `AVERAGE`, `MIN`, `MAX`, `COUNT`, `COUNTA`, `ABS`, `ROUND`, `ROUNDUP`, `ROUNDDOWN`,
+`AND`, `OR`, `NOT`, `ISBLANK`, `ISNUMBER`, `ISTEXT`, `LEN`, `LOWER`, `UPPER`, `TRIM`, `LEFT`, `RIGHT`, `MID`, `DATE`,
+`YEAR`, `MONTH`, `DAY`, `SQRT`.
+
+## SQL functions
+
+Write one SQL expression over the arguments. State the types with `CAST`. This is `WITH_TAX(net, rate)`:
+
+```sql
+ROUND(
+  CAST(net AS DOUBLE)
+  * (1 + CAST(rate AS DOUBLE)), 2)
+```
+
+`=WITH_TAX(80, 0.25)` in a cell gives 100. In a calculated column, write `=WITH_TAX([@net], 0.25)`. In the
+[SQL workspace](../sql-workspace/), write `SELECT WITH_TAX(net, 0.25) FROM invoices`.
+
+In a cell a SQL function takes single values, not ranges: write `=WITH_TAX(SUM(A2:A9), 0.25)`. The cell shows `#CALC!`
+until the result is there. The expression cannot contain a query, name a Table, or read files. On a server where SQL is
+turned off, SQL functions do not run.
+
+## Python functions
+
+Write a Python function whose name is the same in small letters. This is `CLEAN_CODE(code)`, which returns text:
+
+```python
+def clean_code(code):
+    if code is None:
+        return None
+    return str(code).strip().replace("-", "").upper()
+```
+
+`=CLEAN_CODE(A2)` in a cell turns ` ab-12 ` into `AB12`.
+
+Python does not run until the server has a Python runtime. The code runs in a separate process that has no network,
+writes no files and starts no programs. [Python functions](../python-functions/) has the setup, more examples, packages,
+limits and errors.
+
+## Test a function
+
+On the **Tests** tab, choose **Add test** and give the arguments and the expected result, such as 100, 60 and 0.4. The
+tests run before every save, and a test that fails stops the save.
+
+Each value has a type under it. **As typed** reads it like a cell: `100` is a number, and nothing is an empty cell.
+Choose **Text**, **Blank** or **Error** to be exact. Add a test for an empty cell and one for zero: that is where most
+functions go wrong.
+
+## Change a function, and go back
+
+Each **Save** makes a new numbered version and puts it in use. Cells that call the function are calculated again.
+
+To go back, open **Versions** and choose **Use this** beside an older one. The panel first lists the cells and columns
+that would change.
+
+**When functions call each other**, a function keeps the version of the other one it was saved with. To change both
+`BASE` and `DERIVED`, which calls it:
+
+1. Save `BASE` as version 2.
+2. In `DERIVED`, open **Versions**. Under **Functions that call each other**, set the versions of the functions it calls
+   to `{"BASE":2}`, and save.
+3. Under the same heading, set the versions in use to `{"BASE":2,"DERIVED":2}`, and choose **Use these versions**.
+
+Both change together or not at all.
+
+A function in use cannot be renamed or deleted. The message counts the cells, columns and queries that use it.
+
+## Limits
+
+- 128 functions in a workbook, 100 versions of each, and 32 tests in a function.
+- 1 to 16 arguments.
+- 4 KiB of text for a formula or SQL, and 64 KiB for Python.
+- SQL functions cannot take ranges, and Python functions return one value.
+- A formula function and a SQL function cannot call each other. A cell can use both: `=ROUND(WITH_TAX(A2,B2),1)`.
+
+:::caution
+Formula and SQL functions run inside the server program. Their limits stop mistakes, not attacks. Give the right to
+publish functions only to people you trust.
+:::
+
+## In exported files
+
+An Excel file gets your formula functions as named `LAMBDA` functions, which only newer versions of Excel can
+calculate. Tests, versions, SQL functions and Python functions are not in the file. A cell that calls a Python function
+shows `#NAME?` in Excel unless you export values.
+
+## Next
+
+- [Python functions](../python-functions/), step by step
+- [Function reference](../reference/functions/): the functions that Alephgrid already has
+- [The functions guide](https://github.com/alephgrid/alephgrid/blob/main/docs/FUNCTIONS.md), with every rule

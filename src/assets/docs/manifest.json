@@ -1,210 +1,690 @@
 [
   {
+    "file": "analyze/analyze-dark.webp",
+    "page": "docs/analyze",
+    "shows": "The Analyze pane and its result: the sum of amount for each region",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/analyze.mjs"
+  },
+  {
+    "file": "analyze/analyze-light.webp",
+    "page": "docs/analyze",
+    "shows": "The Analyze pane and its result: the sum of amount for each region",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/analyze.mjs"
+  },
+  {
+    "file": "analyze/analyze-phone-dark.webp",
+    "page": "docs/analyze",
+    "shows": "The Analyze pane and its result: the sum of amount for each region",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/analyze.mjs"
+  },
+  {
+    "file": "analyze/analyze-phone-light.webp",
+    "page": "docs/analyze",
+    "shows": "The Analyze pane and its result: the sum of amount for each region",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/analyze.mjs"
+  },
+  {
+    "file": "analyze/summarize-dark.webp",
+    "page": "docs/analyze",
+    "shows": "The Summarize panel for orders",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/analyze.mjs"
+  },
+  {
+    "file": "analyze/summarize-light.webp",
+    "page": "docs/analyze",
+    "shows": "The Summarize panel for orders",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/analyze.mjs"
+  },
+  {
+    "file": "analyze/summarize-phone-dark.webp",
+    "page": "docs/analyze",
+    "shows": "The Summarize panel for orders",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/analyze.mjs"
+  },
+  {
+    "file": "analyze/summarize-phone-light.webp",
+    "page": "docs/analyze",
+    "shows": "The Summarize panel for orders",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/analyze.mjs"
+  },
+  {
+    "file": "big-tables/filter-dark.webp",
+    "page": "docs/big-tables",
+    "shows": "The filter of the region column: each value with the number of its rows",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/big-tables.mjs"
+  },
+  {
+    "file": "big-tables/filter-light.webp",
+    "page": "docs/big-tables",
+    "shows": "The filter of the region column: each value with the number of its rows",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/big-tables.mjs"
+  },
+  {
+    "file": "big-tables/filter-phone-dark.webp",
+    "page": "docs/big-tables",
+    "shows": "The filter of the region column: each value with the number of its rows",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/big-tables.mjs"
+  },
+  {
+    "file": "big-tables/filter-phone-light.webp",
+    "page": "docs/big-tables",
+    "shows": "The filter of the region column: each value with the number of its rows",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/big-tables.mjs"
+  },
+  {
+    "file": "functions/margin-dark.webp",
+    "page": "docs/functions",
+    "shows": "The function MARGIN in the editor, tried with 100 and 60",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/functions.mjs"
+  },
+  {
+    "file": "functions/margin-light.webp",
+    "page": "docs/functions",
+    "shows": "The function MARGIN in the editor, tried with 100 and 60",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/functions.mjs"
+  },
+  {
+    "file": "functions/margin-phone-dark.webp",
+    "page": "docs/functions",
+    "shows": "The function MARGIN in the editor, tried with 100 and 60",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/functions.mjs"
+  },
+  {
+    "file": "functions/margin-phone-light.webp",
+    "page": "docs/functions",
+    "shows": "The function MARGIN in the editor, tried with 100 and 60",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/functions.mjs"
+  },
+  {
     "file": "getting-started/export-dark.webp",
     "page": "docs/getting-started",
-    "shows": "The export formats in the File menu",
-    "app": "0.5.1",
-    "date": "2026-12-25",
+    "shows": "The Export list of the File menu, with the table open",
+    "app": "0.6.0",
+    "date": "2026-12-28",
     "script": "scripts/docs-captures/getting-started.mjs"
   },
   {
     "file": "getting-started/export-light.webp",
     "page": "docs/getting-started",
-    "shows": "The export formats in the File menu",
-    "app": "0.5.1",
-    "date": "2026-12-25",
+    "shows": "The Export list of the File menu, with the table open",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/getting-started.mjs"
+  },
+  {
+    "file": "getting-started/export-phone-dark.webp",
+    "page": "docs/getting-started",
+    "shows": "The Export list of the File menu, with the table open",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/getting-started.mjs"
+  },
+  {
+    "file": "getting-started/export-phone-light.webp",
+    "page": "docs/getting-started",
+    "shows": "The Export list of the File menu, with the table open",
+    "app": "0.6.0",
+    "date": "2026-12-28",
     "script": "scripts/docs-captures/getting-started.mjs"
   },
   {
     "file": "getting-started/formula-dark.mp4",
     "page": "docs/getting-started",
     "shows": "North and a SUMIFS formula typed in a sheet, then filled down for four regions",
-    "app": "0.5.1",
-    "date": "2026-12-25",
+    "app": "0.6.0",
+    "date": "2026-12-28",
     "script": "scripts/docs-captures/getting-started.mjs"
   },
   {
     "file": "getting-started/formula-dark.webm",
     "page": "docs/getting-started",
     "shows": "North and a SUMIFS formula typed in a sheet, then filled down for four regions",
-    "app": "0.5.1",
-    "date": "2026-12-25",
+    "app": "0.6.0",
+    "date": "2026-12-28",
     "script": "scripts/docs-captures/getting-started.mjs"
   },
   {
     "file": "getting-started/formula-dark.webp",
     "page": "docs/getting-started",
     "shows": "North and a SUMIFS formula typed in a sheet, then filled down for four regions: the final state",
-    "app": "0.5.1",
-    "date": "2026-12-25",
+    "app": "0.6.0",
+    "date": "2026-12-28",
     "script": "scripts/docs-captures/getting-started.mjs"
   },
   {
     "file": "getting-started/formula-light.mp4",
     "page": "docs/getting-started",
     "shows": "North and a SUMIFS formula typed in a sheet, then filled down for four regions",
-    "app": "0.5.1",
-    "date": "2026-12-25",
+    "app": "0.6.0",
+    "date": "2026-12-28",
     "script": "scripts/docs-captures/getting-started.mjs"
   },
   {
     "file": "getting-started/formula-light.webm",
     "page": "docs/getting-started",
     "shows": "North and a SUMIFS formula typed in a sheet, then filled down for four regions",
-    "app": "0.5.1",
-    "date": "2026-12-25",
+    "app": "0.6.0",
+    "date": "2026-12-28",
     "script": "scripts/docs-captures/getting-started.mjs"
   },
   {
     "file": "getting-started/formula-light.webp",
     "page": "docs/getting-started",
     "shows": "North and a SUMIFS formula typed in a sheet, then filled down for four regions: the final state",
-    "app": "0.5.1",
-    "date": "2026-12-25",
+    "app": "0.6.0",
+    "date": "2026-12-28",
     "script": "scripts/docs-captures/getting-started.mjs"
   },
   {
     "file": "getting-started/formula-phone-dark.mp4",
     "page": "docs/getting-started",
     "shows": "North and a SUMIFS formula typed in a sheet, then filled down for four regions",
-    "app": "0.5.1",
-    "date": "2026-12-25",
+    "app": "0.6.0",
+    "date": "2026-12-28",
     "script": "scripts/docs-captures/getting-started.mjs"
   },
   {
     "file": "getting-started/formula-phone-dark.webm",
     "page": "docs/getting-started",
     "shows": "North and a SUMIFS formula typed in a sheet, then filled down for four regions",
-    "app": "0.5.1",
-    "date": "2026-12-25",
+    "app": "0.6.0",
+    "date": "2026-12-28",
     "script": "scripts/docs-captures/getting-started.mjs"
   },
   {
     "file": "getting-started/formula-phone-dark.webp",
     "page": "docs/getting-started",
     "shows": "North and a SUMIFS formula typed in a sheet, then filled down for four regions: the final state",
-    "app": "0.5.1",
-    "date": "2026-12-25",
+    "app": "0.6.0",
+    "date": "2026-12-28",
     "script": "scripts/docs-captures/getting-started.mjs"
   },
   {
     "file": "getting-started/formula-phone-light.mp4",
     "page": "docs/getting-started",
     "shows": "North and a SUMIFS formula typed in a sheet, then filled down for four regions",
-    "app": "0.5.1",
-    "date": "2026-12-25",
+    "app": "0.6.0",
+    "date": "2026-12-28",
     "script": "scripts/docs-captures/getting-started.mjs"
   },
   {
     "file": "getting-started/formula-phone-light.webm",
     "page": "docs/getting-started",
     "shows": "North and a SUMIFS formula typed in a sheet, then filled down for four regions",
-    "app": "0.5.1",
-    "date": "2026-12-25",
+    "app": "0.6.0",
+    "date": "2026-12-28",
     "script": "scripts/docs-captures/getting-started.mjs"
   },
   {
     "file": "getting-started/formula-phone-light.webp",
     "page": "docs/getting-started",
     "shows": "North and a SUMIFS formula typed in a sheet, then filled down for four regions: the final state",
-    "app": "0.5.1",
-    "date": "2026-12-25",
+    "app": "0.6.0",
+    "date": "2026-12-28",
     "script": "scripts/docs-captures/getting-started.mjs"
   },
   {
     "file": "getting-started/launch-dark.webp",
     "page": "docs/getting-started",
     "shows": "The home screen after the first start",
-    "app": "0.5.1",
-    "date": "2026-12-25",
+    "app": "0.6.0",
+    "date": "2026-12-28",
     "script": "scripts/docs-captures/getting-started.mjs"
   },
   {
     "file": "getting-started/launch-light.webp",
     "page": "docs/getting-started",
     "shows": "The home screen after the first start",
-    "app": "0.5.1",
-    "date": "2026-12-25",
+    "app": "0.6.0",
+    "date": "2026-12-28",
     "script": "scripts/docs-captures/getting-started.mjs"
   },
   {
     "file": "getting-started/launch-phone-dark.webp",
     "page": "docs/getting-started",
     "shows": "The home screen after the first start",
-    "app": "0.5.1",
-    "date": "2026-12-25",
+    "app": "0.6.0",
+    "date": "2026-12-28",
     "script": "scripts/docs-captures/getting-started.mjs"
   },
   {
     "file": "getting-started/launch-phone-light.webp",
     "page": "docs/getting-started",
     "shows": "The home screen after the first start",
-    "app": "0.5.1",
-    "date": "2026-12-25",
+    "app": "0.6.0",
+    "date": "2026-12-28",
     "script": "scripts/docs-captures/getting-started.mjs"
   },
   {
     "file": "getting-started/review-dark.webp",
     "page": "docs/getting-started",
     "shows": "The Get data window with orders.csv: table name, column types and first rows",
-    "app": "0.5.1",
-    "date": "2026-12-25",
+    "app": "0.6.0",
+    "date": "2026-12-28",
     "script": "scripts/docs-captures/getting-started.mjs"
   },
   {
     "file": "getting-started/review-light.webp",
     "page": "docs/getting-started",
     "shows": "The Get data window with orders.csv: table name, column types and first rows",
-    "app": "0.5.1",
-    "date": "2026-12-25",
+    "app": "0.6.0",
+    "date": "2026-12-28",
     "script": "scripts/docs-captures/getting-started.mjs"
   },
   {
     "file": "getting-started/review-phone-dark.webp",
     "page": "docs/getting-started",
     "shows": "The Get data window with orders.csv: table name, column types and first rows",
-    "app": "0.5.1",
-    "date": "2026-12-25",
+    "app": "0.6.0",
+    "date": "2026-12-28",
     "script": "scripts/docs-captures/getting-started.mjs"
   },
   {
     "file": "getting-started/review-phone-light.webp",
     "page": "docs/getting-started",
     "shows": "The Get data window with orders.csv: table name, column types and first rows",
-    "app": "0.5.1",
-    "date": "2026-12-25",
+    "app": "0.6.0",
+    "date": "2026-12-28",
     "script": "scripts/docs-captures/getting-started.mjs"
   },
   {
     "file": "getting-started/table-dark.webp",
     "page": "docs/getting-started",
     "shows": "The orders table open in the grid",
-    "app": "0.5.1",
-    "date": "2026-12-25",
+    "app": "0.6.0",
+    "date": "2026-12-28",
     "script": "scripts/docs-captures/getting-started.mjs"
   },
   {
     "file": "getting-started/table-light.webp",
     "page": "docs/getting-started",
     "shows": "The orders table open in the grid",
-    "app": "0.5.1",
-    "date": "2026-12-25",
+    "app": "0.6.0",
+    "date": "2026-12-28",
     "script": "scripts/docs-captures/getting-started.mjs"
   },
   {
     "file": "getting-started/table-phone-dark.webp",
     "page": "docs/getting-started",
     "shows": "The orders table open in the grid",
-    "app": "0.5.1",
-    "date": "2026-12-25",
+    "app": "0.6.0",
+    "date": "2026-12-28",
     "script": "scripts/docs-captures/getting-started.mjs"
   },
   {
     "file": "getting-started/table-phone-light.webp",
     "page": "docs/getting-started",
     "shows": "The orders table open in the grid",
-    "app": "0.5.1",
-    "date": "2026-12-25",
+    "app": "0.6.0",
+    "date": "2026-12-28",
     "script": "scripts/docs-captures/getting-started.mjs"
+  },
+  {
+    "file": "importing-data/excel-dark.webp",
+    "page": "docs/importing-data",
+    "shows": "The Get data window with orders.xlsx: its two sheets, and that everything comes across",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/importing-data.mjs"
+  },
+  {
+    "file": "importing-data/excel-light.webp",
+    "page": "docs/importing-data",
+    "shows": "The Get data window with orders.xlsx: its two sheets, and that everything comes across",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/importing-data.mjs"
+  },
+  {
+    "file": "importing-data/excel-phone-dark.webp",
+    "page": "docs/importing-data",
+    "shows": "The Get data window with orders.xlsx: its two sheets, and that everything comes across",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/importing-data.mjs"
+  },
+  {
+    "file": "importing-data/excel-phone-light.webp",
+    "page": "docs/importing-data",
+    "shows": "The Get data window with orders.xlsx: its two sheets, and that everything comes across",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/importing-data.mjs"
+  },
+  {
+    "file": "importing-data/export-dark.webp",
+    "page": "docs/importing-data",
+    "shows": "The Export list of the File menu, with the orders table filtered to the region North",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/importing-data.mjs"
+  },
+  {
+    "file": "importing-data/export-light.webp",
+    "page": "docs/importing-data",
+    "shows": "The Export list of the File menu, with the orders table filtered to the region North",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/importing-data.mjs"
+  },
+  {
+    "file": "importing-data/export-phone-dark.webp",
+    "page": "docs/importing-data",
+    "shows": "The Export list of the File menu, with the orders table filtered to the region North",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/importing-data.mjs"
+  },
+  {
+    "file": "importing-data/export-phone-light.webp",
+    "page": "docs/importing-data",
+    "shows": "The Export list of the File menu, with the orders table filtered to the region North",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/importing-data.mjs"
+  },
+  {
+    "file": "importing-data/left-out-dark.webp",
+    "page": "docs/importing-data",
+    "shows": "The window of the Excel export: what the file leaves out, and the Include choice",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/importing-data.mjs"
+  },
+  {
+    "file": "importing-data/left-out-light.webp",
+    "page": "docs/importing-data",
+    "shows": "The window of the Excel export: what the file leaves out, and the Include choice",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/importing-data.mjs"
+  },
+  {
+    "file": "importing-data/left-out-phone-dark.webp",
+    "page": "docs/importing-data",
+    "shows": "The window of the Excel export: what the file leaves out, and the Include choice",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/importing-data.mjs"
+  },
+  {
+    "file": "importing-data/left-out-phone-light.webp",
+    "page": "docs/importing-data",
+    "shows": "The window of the Excel export: what the file leaves out, and the Include choice",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/importing-data.mjs"
+  },
+  {
+    "file": "importing-data/types-dark.webp",
+    "page": "docs/importing-data",
+    "shows": "The Get data window with orders.csv, after Decimal, 2 places was chosen for amount",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/importing-data.mjs"
+  },
+  {
+    "file": "importing-data/types-light.webp",
+    "page": "docs/importing-data",
+    "shows": "The Get data window with orders.csv, after Decimal, 2 places was chosen for amount",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/importing-data.mjs"
+  },
+  {
+    "file": "importing-data/types-phone-dark.webp",
+    "page": "docs/importing-data",
+    "shows": "The Get data window with orders.csv, after Decimal, 2 places was chosen for amount",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/importing-data.mjs"
+  },
+  {
+    "file": "importing-data/types-phone-light.webp",
+    "page": "docs/importing-data",
+    "shows": "The Get data window with orders.csv, after Decimal, 2 places was chosen for amount",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/importing-data.mjs"
+  },
+  {
+    "file": "spreadsheets/format-cells-dark.webp",
+    "page": "docs/spreadsheets",
+    "shows": "The Format cells window on its Number tab, for C4:C9",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/spreadsheets.mjs"
+  },
+  {
+    "file": "spreadsheets/format-cells-light.webp",
+    "page": "docs/spreadsheets",
+    "shows": "The Format cells window on its Number tab, for C4:C9",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/spreadsheets.mjs"
+  },
+  {
+    "file": "spreadsheets/pivot-dark.webp",
+    "page": "docs/spreadsheets",
+    "shows": "A pivot table with the sum of amount for each region, and its fields panel",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/spreadsheets.mjs"
+  },
+  {
+    "file": "spreadsheets/pivot-light.webp",
+    "page": "docs/spreadsheets",
+    "shows": "A pivot table with the sum of amount for each region, and its fields panel",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/spreadsheets.mjs"
+  },
+  {
+    "file": "spreadsheets/pivot-phone-dark.webp",
+    "page": "docs/spreadsheets",
+    "shows": "The Pivot table fields panel: region in Rows and Sum of amount in Values",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/spreadsheets.mjs"
+  },
+  {
+    "file": "spreadsheets/pivot-phone-light.webp",
+    "page": "docs/spreadsheets",
+    "shows": "The Pivot table fields panel: region in Rows and Sum of amount in Values",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/spreadsheets.mjs"
+  },
+  {
+    "file": "spreadsheets/print-dark.webp",
+    "page": "docs/spreadsheets",
+    "shows": "The print view of the Sales pipeline sheet, with the page setup beside it",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/spreadsheets.mjs"
+  },
+  {
+    "file": "spreadsheets/print-light.webp",
+    "page": "docs/spreadsheets",
+    "shows": "The print view of the Sales pipeline sheet, with the page setup beside it",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/spreadsheets.mjs"
+  },
+  {
+    "file": "spreadsheets/print-phone-dark.webp",
+    "page": "docs/spreadsheets",
+    "shows": "The print view of the Sales pipeline sheet, with the page setup beside it",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/spreadsheets.mjs"
+  },
+  {
+    "file": "spreadsheets/print-phone-light.webp",
+    "page": "docs/spreadsheets",
+    "shows": "The print view of the Sales pipeline sheet, with the page setup beside it",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/spreadsheets.mjs"
+  },
+  {
+    "file": "spreadsheets/template-dark.webp",
+    "page": "docs/spreadsheets",
+    "shows": "The Sales pipeline template: a list of deals, totals by stage and a chart",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/spreadsheets.mjs"
+  },
+  {
+    "file": "spreadsheets/template-light.webp",
+    "page": "docs/spreadsheets",
+    "shows": "The Sales pipeline template: a list of deals, totals by stage and a chart",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/spreadsheets.mjs"
+  },
+  {
+    "file": "spreadsheets/template-phone-dark.webp",
+    "page": "docs/spreadsheets",
+    "shows": "The Sales pipeline template: a list of deals, totals by stage and a chart",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/spreadsheets.mjs"
+  },
+  {
+    "file": "spreadsheets/template-phone-light.webp",
+    "page": "docs/spreadsheets",
+    "shows": "The Sales pipeline template: a list of deals, totals by stage and a chart",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/spreadsheets.mjs"
+  },
+  {
+    "file": "sql-workspace/query-dark.webp",
+    "page": "docs/sql-workspace",
+    "shows": "The SQL workspace with a query that has the parameter $region, and its result",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/sql-workspace.mjs"
+  },
+  {
+    "file": "sql-workspace/query-light.webp",
+    "page": "docs/sql-workspace",
+    "shows": "The SQL workspace with a query that has the parameter $region, and its result",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/sql-workspace.mjs"
+  },
+  {
+    "file": "sql-workspace/query-phone-dark.webp",
+    "page": "docs/sql-workspace",
+    "shows": "The SQL workspace with a query that has the parameter $region, and its result",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/sql-workspace.mjs"
+  },
+  {
+    "file": "sql-workspace/query-phone-light.webp",
+    "page": "docs/sql-workspace",
+    "shows": "The SQL workspace with a query that has the parameter $region, and its result",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/sql-workspace.mjs"
+  },
+  {
+    "file": "table-formulas/cells-dark.webp",
+    "page": "docs/table-formulas",
+    "shows": "Four cells beside the table, each with the sum of one region",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/table-formulas.mjs"
+  },
+  {
+    "file": "table-formulas/cells-light.webp",
+    "page": "docs/table-formulas",
+    "shows": "Four cells beside the table, each with the sum of one region",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/table-formulas.mjs"
+  },
+  {
+    "file": "table-formulas/cells-phone-dark.webp",
+    "page": "docs/table-formulas",
+    "shows": "Four cells beside the table, each with the sum of one region",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/table-formulas.mjs"
+  },
+  {
+    "file": "table-formulas/cells-phone-light.webp",
+    "page": "docs/table-formulas",
+    "shows": "Four cells beside the table, each with the sum of one region",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/table-formulas.mjs"
+  },
+  {
+    "file": "table-formulas/column-dark.webp",
+    "page": "docs/table-formulas",
+    "shows": "A formula typed in E2, beside the orders table, now fills a new column",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/table-formulas.mjs"
+  },
+  {
+    "file": "table-formulas/column-light.webp",
+    "page": "docs/table-formulas",
+    "shows": "A formula typed in E2, beside the orders table, now fills a new column",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/table-formulas.mjs"
+  },
+  {
+    "file": "table-formulas/column-phone-dark.webp",
+    "page": "docs/table-formulas",
+    "shows": "A formula typed in E2, beside the orders table, now fills a new column",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/table-formulas.mjs"
+  },
+  {
+    "file": "table-formulas/column-phone-light.webp",
+    "page": "docs/table-formulas",
+    "shows": "A formula typed in E2, beside the orders table, now fills a new column",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/table-formulas.mjs"
   }
 ]

@@ -1,95 +1,146 @@
 ---
 title: Keyboard shortcuts
-description: Every grid, editing and navigation shortcut, with browser conflict notes. Mod is ⌘ on macOS and Ctrl elsewhere.
+description: Every keyboard shortcut in Alephgrid 0.6.0, by task, with the keys that browsers also use. Mod is Cmd on macOS and Ctrl elsewhere.
 ---
 
-**Mod** means ⌘ on macOS and Ctrl elsewhere (either is accepted). All commands live in one
-registry; menus, the command palette (Mod+K) and the in-app shortcut help (Mod+/) are generated
-from it, and a test fails if two commands share a key in the same context. Keys are ignored
-while an input method is composing (IME), so composing Japanese, Chinese or Korean text never
-triggers a command. Letter shortcuts follow the letter printed on the key for Latin layouts;
-on layouts that type another script (Cyrillic, Greek, Hebrew) the physical key position is
-used, so Ctrl+C still copies when the key types `с`.
+**Mod** is Cmd (⌘) on macOS and Ctrl on Windows and Linux. **Alt** is Option on macOS. Where a table says Ctrl, it
+is Ctrl on macOS too.
 
-## Grid
+Two keys help you find the rest:
 
-Sheet unless noted.
+- **Mod+Shift+K** opens the command palette. Type what you want to do, such as "freeze" or "dropdown".
+- **Mod+/** lists all shortcuts inside the app.
 
-| Command | Keys | Notes |
-|---|---|---|
-| Undo / Redo | Mod+Z / Mod+Shift+Z, Mod+Y | Your own last change in the workbook; refused when later work is in the way |
-| Copy | Mod+C | Tables and sheets. Copies displayed values as text; the copied range is outlined until Escape |
-| Cut | Mod+X | Sheets |
-| Paste | Mod+V | Text copied from this workbook pastes the cells (formulas translated, formats kept); other text pastes as values |
-| Paste special… | Mod+Shift+V | A menu at the active cell: all / formulas / values / formats, and all or values transposed. Copied cells only |
-| Fill down / right | Mod+D / Mod+R | Replace the browser's bookmark and reload keys while the grid has focus |
-| Edit cell | F2, Enter | |
-| Clear cells | Delete, Backspace | |
-| Select all | Mod+A | Sheets: first the block of filled cells around the active cell, then the whole sheet; from an empty cell, the whole sheet. Tables: everything |
-| Select whole rows / columns | Shift+Space / Ctrl+Space | macOS uses Ctrl+Space for input sources by default; use the palette there |
-| Go to… | Mod+G | Sheets. Cell, range, other sheet or name |
-| Bold / Italic / Underline | Mod+B / Mod+I / Mod+U | Sheets |
-| Find… | Mod+F | Tables search every row on the server; sheets this sheet or all sheets |
-| Find and replace… | Mod+H, Mod+Shift+H | macOS keeps ⌘H for hiding the browser; use ⌘⇧H |
-| Link… | Mod+Shift+K | Ordinary cells. Mod+click opens a cell's link |
-| Open the list of allowed values | Alt+Down | On a cell that has a list |
-| Show formulas | Ctrl+` | Ctrl on macOS too. Changes this window only |
-| Group / ungroup rows or columns | Alt+Shift+Right / Alt+Shift+Left | Columns when whole columns are selected, else rows |
-| Fold / show the group | Alt+Shift+Up / Alt+Shift+Down | |
-| Formula help | Shift+F3 | |
-| Command palette | Mod+K | |
-| Keyboard shortcuts | Mod+/ | |
-| Move | Arrows, Tab, Home/End, PageUp/PageDown, Mod+arrows | |
+The shortcuts of the grid work while the grid has the focus. Click a cell first if a key does nothing.
 
-### Fill handle
+## Move and select
 
-Drag the square at the selection's bottom-right corner (sheets) — down, up, right or left.
-Two or more numbers continue their trend (1, 2 → 3, 4), one text cell ending in a number
-counts on (Week 1 → Week 2), anything else repeats with formulas shifted. One undo step.
-The keyboard alternative is Fill down / right.
-
-## While editing
-
-In the cell editor or the formula bar.
-
-| Command | Keys |
+| Do this | Keys |
 |---|---|
-| Save and move down | Enter |
-| Save and move right | Tab (accepts a function suggestion first) |
+| Move by a cell | Arrows, Tab, Shift+Tab |
+| Move to the edge of the filled cells | Mod+arrows |
+| Go to the first cell, or the last used one | Mod+Home, Mod+End |
+| Move by a screen | Page Up, Page Down |
+| Extend the selection | Shift with any of these |
+| Select all | Mod+A. On a sheet: first the block around the cell, then the whole sheet |
+| Select whole rows, or whole columns | Shift+Space, Ctrl+Space |
+| Go to a cell, a range or a name | Mod+G |
+| Go to the next part of the window, or back | F6, Shift+F6 |
+
+## Enter and edit
+
+| Do this | Keys |
+|---|---|
+| Edit the cell | F2 or Enter |
+| Clear the cells | Delete or Backspace |
+| Undo, redo | Mod+Z, Mod+Shift+Z or Mod+Y |
+| Copy, cut, paste | Mod+C, Mod+X, Mod+V |
+| Paste values only | Mod+Shift+V |
+| Paste special | Mod+Alt+V |
+| Fill down, fill right | Mod+D, Mod+R |
+| Flash fill | Ctrl+E. Enter accepts the result, Escape dismisses it |
+| Insert cells, delete cells | Mod+Shift+=, Mod+- |
+| Enter today's date, or the time now | Mod+;, Mod+Shift+; |
+| Open the list of a cell with a dropdown | Alt+Down |
+| Change a checkbox | Space |
+| Insert a link | Mod+K |
+| Open a cell's link | Mod+click |
+| Find, find and replace | Mod+F, Mod+H. On macOS use Cmd+Shift+H |
+
+## While you type in a cell
+
+| Do this | Keys |
+|---|---|
+| Save and move down, or up | Enter, Shift+Enter |
+| Save and move right, or left | Tab, Shift+Tab |
+| Start a new line in the cell | Alt+Enter |
 | Discard | Escape |
-| Cycle `$` anchors | F4 |
+| Accept a suggested function or name | Down and Up to choose, then Tab |
+| Pick cells for a formula | Arrows, after an operator, a bracket or a comma. Shift extends the range |
+| Switch between picking cells and moving in the text | F2 |
+| Change `A1` to `$A$1`, `A$1`, `$A1` | F4 |
+| Make the formula bar larger | Mod+Shift+U |
 
-## Browser and OS conflicts
+After a row typed with Tab, Enter goes to the next row, in the column where you began.
 
-Keys that browsers or the OS also use, and how Alephgrid handles each:
+## Format
 
-| Key | Browser / OS default | Decision |
+| Do this | Keys |
+|---|---|
+| Bold, italic, underline | Mod+B, Mod+I, Mod+U |
+| Format cells | Mod+1 |
+| Format as table | Ctrl+T on macOS, Ctrl+Alt+T on Windows and Linux. Cmd+Option+T works too |
+| Group, ungroup rows or columns | Alt+Shift+Right, Alt+Shift+Left |
+| Fold, show a group | Alt+Shift+Up, Alt+Shift+Down |
+
+## Formulas, data and files
+
+| Do this | Keys |
+|---|---|
+| AutoSum | Alt+= |
+| Function help | Shift+F3 |
+| Show formulas in place of values | Ctrl+` |
+| Calculate all sheets, or this sheet | F9, Shift+F9 |
+| Filter the column, or take the filter off | Mod+Shift+L |
+| Open the menu of a Table's column | Alt+Down on a cell of it |
+| Print | Mod+P |
+
+## Fill handle
+
+Drag the small square at the corner of the selection down, up, right or left. It continues what you selected:
+
+- Two or more numbers continue their trend: 1, 2, then 3, 4.
+- Text that ends in a number counts on: Week 1, then Week 2.
+- Days, months and quarters go on by name: Mon, then Tue.
+- A date counts on by day. Dates on the same day of the month go on by month.
+- Anything else repeats, with formulas shifted.
+
+Without the mouse, use fill down and fill right.
+
+## Charts, shapes and slicers
+
+Press Tab after the cells to reach them. Escape goes back to the cells.
+
+| Do this | Chart | Shape | Slicer |
+|---|---|---|---|
+| Move | Arrows | Arrows; Mod+arrows for small steps | Arrows |
+| Change the size | Shift+arrows | Shift+arrows | Shift+arrows |
+| Edit | Enter | Enter, to write in it | Tab goes to the values |
+| Open the menu | Shift+F10 | Shift+F10 | |
+| Duplicate | Mod+D | Mod+D | |
+| Delete | Delete | Delete | Delete |
+
+On a chart, Alt+arrows read the values one by one. On a shape, Alt+Left and Alt+Right turn it, Mod+G groups and
+Mod+Shift+G ungroups.
+
+## Keys that the browser also uses
+
+While the grid has the focus, these act on the workbook and not on the browser:
+
+| Key | In the browser | In the grid |
 |---|---|---|
-| Mod+D | Bookmark page | Fill down, only while the grid has focus |
-| Mod+R | Reload | Fill right, only while the grid has focus; reload with the browser button or F5 |
-| Mod+G | Find next | Go to, while the grid has focus |
-| Mod+K | Focus search (some browsers) | Command palette, while the grid has focus |
-| Mod+F | Find in page | Find bar, while the grid has focus |
-| Mod+H | Hide the browser (macOS), history (some browsers) | Find and replace; on macOS use Mod+Shift+H |
-| Mod+Shift+V | Paste as plain text | Paste special, while the grid has focus |
-| Ctrl+Space | macOS input source switch | Bound and documented; the OS may take it first |
-| Cmd+Space, Mod+T, Mod+W, Mod+N, Mod+Shift+N, Mod+Tab | Spotlight, tabs, windows | Never bound |
-| F5, F11, F12 | Reload, full screen, dev tools | Never bound |
+| Mod+D | Bookmark | Fill down |
+| Mod+R | Reload | Fill right. Reload with F5 or the browser's button |
+| Mod+P | Print the page | The print view of the sheet. It works everywhere in the app |
+| Mod+F, Mod+G | Find in the page | Find in the sheet, go to |
+| Mod+1 | First tab | Format cells |
+| Mod+-, Mod+Shift+= | Zoom | Delete cells, insert cells |
 
-## Browser differences
+Some keys stay with the browser or the system:
 
-The suite runs in Chrome, Firefox and WebKit (the engine of Safari). What users of those
-browsers should know:
+- **Cmd+H** hides the browser on macOS. Use Cmd+Shift+H to replace.
+- **Ctrl+Space** changes the keyboard language on many Macs. Use the command palette to select a column.
+- **Ctrl+T** opens a new tab in most browsers on Windows and Linux.
+- Mod+T, Mod+W, Mod+N, F5, F11 and F12 are never used by Alephgrid.
 
-| Browser | Behaviour | What to do |
-|---|---|---|
-| Safari | Tab moves only between text fields unless *Settings → Advanced → Press Tab to highlight each item* is on | Option+Tab reaches buttons, checkboxes and the schema tree |
-| Safari | Clicking a button does not focus it | Dialogs keep Escape and Tab working wherever focus is |
-| Safari, Firefox (macOS) | End and Home scroll a text field instead of moving the caret, as in native Mac apps | ⌘→ / ⌘← move to the end or start of the line; ⌘↓ to the end of the SQL editor |
+In Safari, Tab skips buttons unless **Press Tab to highlight each item** is on in its advanced settings. Option+Tab
+reaches them. In Safari and Firefox on macOS, use Cmd+Left and Cmd+Right for the start and the end of a line of text.
 
-:::note
-Not verified yet: screen-reader announcements (VoiceOver, NVDA, JAWS), Windows browsers, and
-physical non-US keyboards — layouts are simulated with synthetic key events in the test suite.
-The authoritative source is the repository's
-[keyboard reference](https://github.com/alephgrid/alephgrid/blob/main/docs/KEYBOARD.md).
+:::note[Known issues]
+In some cases the next thing you type goes nowhere: after you close a message with its x
+([#138](https://github.com/alephgrid/alephgrid/issues/138)), or after you close the **File** menu with Escape
+([#139](https://github.com/alephgrid/alephgrid/issues/139)). Click a cell and type again.
 :::
+
+Letter keys follow the letters printed on your keyboard. On keyboards with another script, such as Greek or Cyrillic,
+the position of the key counts. Screen readers and Windows browsers have not been tested yet.

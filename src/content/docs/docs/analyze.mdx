@@ -1,0 +1,128 @@
+---
+title: Analyze without SQL
+description: Summaries, pivots, joins, column profiles, charts, dashboards and clean-up tools for Tables that need no SQL, with their limits.
+---
+
+import Figure from '../../../components/docs/Figure.astro';
+
+There are three ways to add up a Table without writing SQL. All of them read every row.
+
+| Tool | Use it when | The result |
+|---|---|---|
+| **Insert → Pivot table…** | You want to drag fields and see the table change on a sheet | A pivot table. See [Spreadsheets](../spreadsheets/#pivot-tables) |
+| **Data → Summarize…** | You want totals per group as formulas you can change | A sheet of ordinary formulas that follow the Table |
+| **Data → Analyze…** | You want a quick look, a chart, a join or a profile, or a report to keep | A result under the grid, which you can save or turn into a Table |
+
+They also work on a server where SQL is turned off. The examples use the sample file
+<a href="../../samples/orders.csv" download>orders.csv</a>.
+
+## Summarize
+
+1. Select a cell of the Table and choose **Data → Summarize…**, or **Summarize** in the toolbar.
+2. Under **Group by**, choose the columns that make the groups. Under **Values**, choose what to calculate.
+3. Choose **Summarize**.
+
+<Figure name="analyze/summarize" phone alt="The Summarize orders panel. Group by is region. Values are Count of rows and Average of amount. The result goes on a new sheet, and the panel shows the first formula it will write, a COUNTIFS over orders.">The panel shows the formulas it will write.</Figure>
+
+The new sheet has one row for each region and a total. The cells hold formulas such as `COUNTIFS`, so the
+numbers change when `orders` changes, and you can edit them like any other formula.
+
+## Analyze
+
+1. Select a cell of the Table and choose **Data → Analyze…**.
+2. Choose the fields under **Rows** and what to calculate under **Values**.
+3. Choose **Run**.
+
+<Figure name="analyze/analyze" phone alt="The Analyze pane. Kind is Pivot table, Source is orders, Rows holds region and Values holds Sum of amount, named sum_amount.">**Run** shows the result under the grid, with a chart.</Figure>
+
+- **Values** can be a sum, count, count of different values, average, smallest or largest. Counts count rows. The
+  others leave out empty cells.
+- **Add calculated value** calculates with the values above it, by name: `=[@revenue]/[@orders]`.
+- **Columns (pivot)** makes a column for each value of a field. You pick up to 24 values from a list that shows
+  their counts. Values you do not pick are left out of the result. Calculated values and a pivot cannot be used
+  together.
+- **Filters** keep only some rows.
+- **Totals and subtotals** adds them to the result.
+- **Chart** draws the first value as columns, bars, a line, an area, points or a pie. It shows at most 100 groups
+  and says when there are more.
+
+**Show rows** beside a group filters the Table in the grid to the rows of that group.
+
+Limits: 4 fields in **Rows**, 8 values, 4 calculated values, 8 filters. The result shows at most 500 rows. The
+totals in it always come from the whole Table.
+
+## Join two Tables
+
+Set **Kind** to **Join two tables**. Choose the two Tables and the column in each that must be equal. Keep only the
+matching rows, or all rows of the left Table.
+
+Before you make a Table of the result, look at the check beside it: it counts keys that repeat on each side and the
+rows of the full join. A number far above your row count means that the keys repeat on both sides.
+
+- Both columns must have the same type. Convert one first if they do not.
+- Empty keys never match.
+- The result has at most 100 columns. Their names start with `left_` and `right_`.
+
+To bring in one column from another Table, a calculated column with `XLOOKUP` is simpler. See
+[Table formulas](../table-formulas/).
+
+## Profile columns
+
+Set **Kind** to **Profile columns** to check data you do not know yet. For up to 32 columns the result lists the
+type, the number of rows, the empty cells, the different values and the repeated values.
+
+In `orders`, for example, `region` has 4 different values in 24,000 rows, and no column has empty cells. A fifth
+region would point to a typing error.
+
+## Keep a result
+
+- **Save** keeps the settings under a name, not the result. Opening a saved analysis runs it on the data as it is
+  now. A workbook holds up to 128.
+- When the workbook changes, a result on the screen is marked as out of date. Choose **Run** to calculate again.
+- **Result as table** makes a new Table of up to 10,000 rows. It does not follow the source. The line above the
+  grid says **Snapshot of a query**, with **Refresh** beside it.
+
+## Dashboards
+
+**Tools → Dashboards** shows several saved analyses side by side.
+
+1. Save one or more analyses first.
+2. Choose **Tools → Dashboards**, give a name and tick the analyses.
+3. To filter all of them at once, choose a Table and a column under **Slicer table** and **Slicer column**, and tick
+   the values to keep.
+4. Choose **Save**.
+
+A slicer changes only the analyses of its own Table. A dashboard holds 12 tiles and 6 slicers, and a workbook 32
+dashboards.
+
+## Clean up a Table
+
+Two tools change the Table in place, and one **Undo** takes each back:
+
+- **Data → Remove duplicates…** keeps the first of each repeated row.
+- **Data → Split text to columns…** splits a column at a sign or a position. In a Table the parts are calculated
+  columns, so rows you add later are split too.
+
+**Data → Table → Data tools…** makes a **new Table** and leaves yours as it is. **Preview** shows the first 50 rows
+and how many rows would be dropped or changed.
+
+| Transform | What it does |
+|---|---|
+| `dedupe` | Keeps the first row for each value of the key columns you name |
+| `trim` | Removes spaces before and after the text |
+| `split` | Splits a column at a separator into up to 16 columns |
+| `convert` | Changes the type of a column. Values that do not convert become empty |
+
+The same window sets rules for a column, such as a list of allowed values. Typing, pasting and SQL that break a rule
+are refused.
+
+:::caution[Known issue]
+Converting text to dates can read `4/1/27` as the year 4. Look at the preview before you create the Table
+([#146](https://github.com/alephgrid/alephgrid/issues/146)).
+:::
+
+## Next
+
+- [The SQL workspace](../sql-workspace/), when you want to write the query yourself
+- [Big tables](../big-tables/)
+- [The analysis guide](https://github.com/alephgrid/alephgrid/blob/main/docs/ANALYSIS.md), with every limit

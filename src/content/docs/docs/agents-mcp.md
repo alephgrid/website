@@ -98,8 +98,8 @@ change does not count. A change applies at once only when:
 
 - it can be undone as one step;
 - it deletes nothing;
-- it overwrites at most 1,000 filled cells and fills at most 1,000,000 empty ones, counted for
-  each person and workbook over ten minutes;
+- it overwrites at most 1,000 filled cells, fills at most 1,000,000 empty ones and formats at most
+  500,000, counted for each person and workbook over ten minutes;
 - no approval rule or check of the workbook stands in the way.
 
 Everything else waits, and shows what it would change. On approval the server runs it again. It
@@ -153,6 +153,11 @@ when the workbook has changed since the result was issued.
 - Agent tokens work only at `/mcp`; session cookies and service tokens are refused
   there. Cell contents and query results are data: nothing in a cell can change what a
   connection may do.
+- Agents can read pivot tables, but not make or change them. They cannot open saved versions.
+- A connection may read 1,000,000 rows and 1 GB in a day, unless the owner sets another limit. After
+  that, reading is refused until 00:00 UTC.
+- A column can have a label: public, internal, confidential or restricted. An agent sees the values
+  of columns above its own label masked. It starts at internal.
 - At most 4 requests run at once per connection. Jobs live in the server process and are
   forgotten after an hour or on restart; stored results and their handles survive.
 - The tools that read were tested with MCP Inspector and Claude Code over both transports

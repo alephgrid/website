@@ -1,0 +1,144 @@
+---
+title: Importing and exporting data
+description: The file formats Alephgrid reads and writes, how to check column types before an import, and how to export a filtered table or a whole workbook.
+---
+
+import Figure from '../../../components/docs/Figure.astro';
+
+This page follows [Install and first workbook](../getting-started/) and uses the same sample file,
+<a href="../../samples/orders.csv" download>orders.csv</a>: 24,000 made-up orders.
+
+## What you can import
+
+| Format | Opens as | Notes |
+|---|---|---|
+| CSV, TSV | Table | The separator and the column types are found automatically |
+| Parquet | Table | |
+| JSON, JSON lines | Table | One table per file |
+| Arrow | Table | Feather version 1 files are refused |
+| gzip (`.gz`) | Table | A compressed CSV, TSV or JSON file |
+| Excel (`.xlsx`) | Sheets | With formulas and formats |
+| OpenDocument (`.ods`) | Sheets | With formulas and formats |
+
+There are four ways to bring a file in. All but the last open the **Get data** window, and nothing is
+added until you choose **Add to workbook** there.
+
+- **Drop it.** On the home screen, a file starts a new workbook. On the grid of an open workbook, it is
+  added to that workbook.
+- **Choose it.** Use **Open a file** on the home screen, or **Get data…** in the **File** menu.
+- **Paste it.** The **Paste** tab of the window takes cells copied from a spreadsheet, or lines of CSV,
+  with the column names first. Choose **Preview** to see them as a table named `pasted`.
+- **Name it when you start**: `alephgrid orders.csv`. This one imports at once, without the window.
+
+In an open workbook, the window also has the tabs **Postgres**, **MySQL** and **SQL query**.
+
+## Check the types before you import
+
+The window shows the first 20 rows as they will be added, with the type of each column under its name.
+A type that was read wrong is easier to change here than later.
+
+1. Drop `orders.csv` on the home screen.
+2. Under `amount`, open the list that reads **Number** and choose **Decimal, 2 places**, a type
+   for amounts of money.
+3. Choose **Add to workbook**.
+
+<Figure name="importing-data/types" phone alt="The Get data window with orders.csv, a CSV file of 4 columns. The table name is orders. Under each column name is its type: date is a date, region and product are text, and amount is Decimal, 2 places. The first rows follow, with amounts such as 252.00 and 77.00.">After step 2, the new type stands under `amount`.</Figure>
+
+The types are Text, Whole number, Number, Decimal with 2 or 10 places, True/false, Date, Date and time,
+Date and time with zone, and Time. A column of codes such as `007` is read as text, so the zeros stay.
+
+- **If the whole file was read wrong**, open **Reading options** at the bottom of the window. There you
+  set the separator, whether the first row holds the column names, the decimal mark and the text
+  encoding. Each one is found automatically until you choose.
+- **If a value does not fit the type you chose**, nothing is added. The window stays open and names the
+  line, the value and the column, and offers to read that column as text. Change the type and choose
+  **Add to workbook** again.
+
+## Export a filtered table
+
+A table exports the rows you see. To export only the orders of one region:
+
+1. With the `orders` table open, choose **Filter…** in the **Data** menu.
+2. Choose the column `region`, keep the condition **is equal to**, type `North` as the value, and
+   choose **Apply filter**. The bottom of the window now reads **5,969 of 24,000 rows**.
+3. In the **File** menu, choose **Export**.
+
+<Figure name="importing-data/export" phone alt="The Export list of the File menu. The first five formats are CSV, CSV for Excel or Sheets, Parquet, Arrow and JSON lines, each followed by the words sorted and filtered rows. Below a line are Excel workbook (.xlsx), all sheets, and OpenDocument (.ods), all sheets.">With a filter on, the first five formats say that they hold the sorted and filtered rows.</Figure>
+
+The CSV file then holds the 5,969 orders of North, under one line of column names. Parquet, Arrow and
+JSON lines hold the same rows. To export every row again, choose **Clear filter** at the bottom of the
+window first.
+
+An Excel file does not follow the filter. It holds every row of the table.
+
+## Export the whole workbook
+
+**Excel workbook (.xlsx)** and **OpenDocument (.ods)** hold every sheet of the workbook. To have a
+sheet in the file, add one beside the table first:
+
+1. Choose **+** at the bottom left, then **New sheet**.
+2. Type `Region` in A1 and `Target` in B1, `North` and `700000` in row 2, `South` and `650000` in
+   row 3, and `Both` and `=SUM(B2:B3)` in row 4.
+3. In the **File** menu, choose **Export**, then **Excel workbook (.xlsx), all sheets**.
+
+<Figure name="importing-data/left-out" phone alt="The window Export Excel workbook (.xlsx). At the top, Include is set to Sheets and tables (each table as a sheet). Under the heading Left out it says that change history, receipts, column labels, period locks and checks stay in the workbook. Under the heading Changed in Excel it says that the table becomes a sheet of its own, and a table again when the file is imported here. The buttons are Cancel and Export.">Read both lists before you export. They depend on what your workbook holds.</Figure>
+
+4. Under **Include**, keep **Sheets and tables (each table as a sheet)**, or choose **Sheets only**.
+5. Choose **Export**. Your browser downloads `orders.xlsx`.
+
+What to know about these files:
+
+- A table becomes a sheet of at most 500,000 cells, and all tables together at most 1,500,000. A
+  larger table is cut, and a note in the file says so.
+- Formulas that look up a table are exported as their values.
+- An Excel file also holds comment threads and most kinds of chart. The window names a chart that is left out.
+
+The [file compatibility](../reference/files/) page has the details.
+
+## Open an Excel file
+
+To see how an Excel file arrives, bring back the one you just exported.
+
+1. In the **File** menu, choose **All workbooks**.
+2. Drop `orders.xlsx` on the home screen.
+
+<Figure name="importing-data/excel" phone alt="The Get data window with orders.xlsx, a file of 2 sheets. Both are ticked: orders, with 24,001 rows and 4 columns, and Sheet1, with 4 rows and 2 columns. Below them the window says: Everything in this file comes across. The buttons are Cancel and Add to workbook.">The file has two sheets: the table, and Sheet1.</Figure>
+
+3. Choose **Add to workbook**.
+
+The window lists the sheets of the file, and says under the list whether everything comes across.
+`Sheet1` opens as a sheet, and B4 still holds `=SUM(B2:B3)`. The `orders` sheet becomes a table of
+24,000 rows again, as the export window said it would.
+
+## Connected Tables
+
+A Table from Postgres or MySQL stays connected to its source. It is read-only: you can sort, filter, add
+calculated columns and use it in formulas. Click the source's name at the right of the formula bar for
+the rest.
+
+- **Refresh** it when you ask, or on a schedule. Schedules run only while the server runs.
+- **Make an editable copy** to change values without the connection.
+- **Turn on write-back** to send changes to a Postgres source. An owner does this once for the Table.
+  What you type then waits in the workbook. **Review and send** writes all of it in one transaction, or
+  none.
+
+Write-back needs a primary key. Agents cannot send, and cannot change what waits. The limits are in the
+[sheet tools guide](https://github.com/alephgrid/alephgrid/blob/main/docs/SHEET_TOOLS.md#connected-tables),
+and the database setup in the
+[operations guide](https://github.com/alephgrid/alephgrid/blob/main/docs/OPERATIONS.md#linked-postgres-tables).
+
+**MySQL** is read only; see the [MySQL guide](https://github.com/alephgrid/alephgrid/blob/main/docs/MYSQL.md).
+**Amazon Redshift**, also read only, is experimental: it has not been tried with a real cluster, and
+shows only when the server runs with `--features warehouses`.
+
+## Where your data is kept
+
+Each workbook is a folder of plain files on your computer. The
+[file compatibility](../reference/files/#where-workbooks-are-stored) page shows the layout.
+
+## Next
+
+- [Connect your data](../connect/overview/): each source, step by step
+- [Analyze without SQL](../analyze/)
+- [The SQL workspace](../sql-workspace/): export the result of a query
+- [Big tables](../big-tables/)

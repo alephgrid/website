@@ -1,0 +1,103 @@
+---
+title: The SQL workspace
+description: How to query the Tables of a workbook with SQL. Parameters, saved and live queries, turning a result into a Table or a sheet, exports, and what SQL may touch.
+---
+
+import Figure from '../../../components/docs/Figure.astro';
+
+You never need SQL in Alephgrid: filters, pivot tables, joins and charts work without it. When you know SQL, the
+workspace is often the shortest way to an answer from a big Table.
+
+Choose **Tools → SQL workspace**. It opens under the grid. Drag its top edge to change its size, or use the buttons at
+the right to fill the window or close it.
+
+## Run a query
+
+The examples use the sample file <a href="../../samples/orders.csv" download>orders.csv</a>, opened as the Table
+`orders`.
+
+1. Type the query. Names of Tables and columns are suggested as you type. In a wide window they are also in the list at
+   the left, where a click inserts one.
+
+   ```sql
+   SELECT product, round(sum(amount), 2) AS total
+   FROM orders
+   WHERE region = $region
+   GROUP BY product
+   ORDER BY total DESC
+   ```
+
+2. `$region` is a **parameter**. A field for it appears under the query. Type `East`.
+3. Choose **Run**, or press Cmd+Enter (Ctrl+Enter).
+
+<Figure name="sql-workspace/query" phone alt="The SQL workspace with the query above. The parameter region is a text, East. The status says 9 rows. The results list Chair with 208349, Backpack with 143680, Blanket with 98826 and six more products.">The result, with the number of rows and the time it took.</Figure>
+
+- **Parameters** are values, never part of the SQL. Choose the type beside the field, or tick **NULL**.
+- **Results** shows at most 5,000 rows and says when there are more. Exports and Tables get all of them.
+- **Cancel** stops a query that takes too long.
+- **History** lists the queries you ran. Choose one to put it back in the editor.
+
+The SQL is that of [DuckDB](https://duckdb.org/docs/stable/sql/introduction).
+
+## Ask in your own words
+
+With an Anthropic API key of your own, you can describe what you want and get a query to read and change. Choose **Add
+your key…**. Nothing runs until you choose **Run**, and the query you get never changes data. The question and the names
+in your workbook go to the provider of the key. `--no-assistant` turns this off for a server.
+
+## Keep a query or its result
+
+| You want | Choose | What you get |
+|---|---|---|
+| To run it again later | **Save query** or **Save as…** | The text and its parameters, with earlier versions. Everyone who can open the workbook sees it |
+| To see current data each time you open it | **Save as…**, then **Live query** | A query that runs when you open it, and is marked when its Tables change |
+| Rows to work on, however many | **Save as table** | A new Table. It does not follow the source. **Refresh** beside its name runs the query again |
+| Rows for formulas in ordinary cells | **Open in sheet** | A new sheet with at most 100,000 rows |
+| A file | **Export…** | All rows as CSV, Parquet or JSON lines |
+
+A query you did not save is kept only in your browser.
+
+If a refresh finds other columns than before, it stops with a message and the Table stays as it was.
+
+## Change data with SQL
+
+`INSERT INTO`, `UPDATE … SET … WHERE` and `DELETE FROM … WHERE` work on the Tables of the workbook:
+
+```sql
+UPDATE orders SET product = 'Cup' WHERE product = 'Mug'
+```
+
+**Apply this change?** appears first. Choose **Apply change** to make it. It is one step of the history, and other people
+see it at once. A rule on a column still holds: a change that breaks it is refused.
+
+:::caution[Known issue]
+Write dates as `2027-01-04`. A date such as `4/1/27` in a SQL change can become the year 4
+([#147](https://github.com/alephgrid/alephgrid/issues/147)).
+:::
+
+## What SQL can read
+
+A query reads the Tables of its own workbook and nothing else: no files, no web addresses, no other workbooks and no
+ordinary cells. `SELECT * FROM read_csv('sales.csv')` is refused with "the table function read_csv() is not available in
+Alephgrid SQL". Import the file first, then query its Table.
+
+`CREATE`, `DROP` and other statements that change the structure are refused too. Use **Save as table** and the menus.
+
+## Turn SQL off
+
+On your own server you can refuse all SQL that people write:
+
+```sh
+alephgrid --disable-sql
+```
+
+This stops the workspace, saved queries, Tables from queries, SQL columns and SQL functions. Formulas,
+[Analyze](../analyze/), pivot tables and Python functions keep working.
+
+## Next
+
+- [Which tool for which job](../which-tool/): when SQL is the right choice
+- [Connect your data](../connect/overview/): databases and files to query
+- [Analyze without SQL](../analyze/)
+- [Your own functions](../functions/), which SQL queries can call
+- [Importing and exporting data](../importing-data/)

@@ -34,10 +34,11 @@ async function capture(browser, theme, { suffix, width, review, table, clip: fil
     page.setDefaultTimeout(15_000);
     const resize = async (w, height) => { await page.setViewportSize({ width: w, height }); await wait(500); };
     const press = async (...keys) => { for (const key of keys) { await page.keyboard.press(key); await wait(120); } };
-    const menu = async (name, item) => {
+    // A menu, then the items on the way: `menu('Format', /^Number/, /^Number: 1,234/)`. On a phone the menus are under Menu.
+    const menu = async (name, ...items) => {
       if (suffix) await page.getByRole('button', { name: 'Menu', exact: true }).click();
       await (suffix ? page.getByRole('menuitem', { name, exact: true }) : page.getByRole('navigation', { name: 'Workbook menus' }).getByRole('button', { name, exact: true })).click();
-      if (item) await page.getByRole('menuitem', { name: item }).click();
+      for (const item of items) await page.getByRole('menuitem', { name: item }).click();
       await wait(400);
     };
 
@@ -84,31 +85,38 @@ async function capture(browser, theme, { suffix, width, review, table, clip: fil
     await resize(suffix ? 446 : width, table);
     await save('table', 'The orders table open in the grid', await page.screenshot());
 
-    // 4. The export formats: the menu, and the menu bar above it. The same picture serves both widths.
-    if (!suffix) {
-      await resize(width, 560);
-      await menu('File');
-      const list = await page.getByRole('menu').boundingBox();
-      const bar = await page.getByRole('navigation', { name: 'Workbook menus' }).getByRole('button', { name: 'File', exact: true }).boundingBox();
-      const next = await page.getByRole('navigation', { name: 'Workbook menus' }).getByRole('button', { name: 'Data', exact: true }).boundingBox();
-      await save('export', 'The export formats in the File menu', await page.screenshot({
-        clip: { x: list.x + 1, y: bar.y - 4, width: Math.floor(next.x + 6 - list.x - 1), height: Math.floor(list.y + list.height - 1 - bar.y + 4) },
+    // 4. The export formats: the Export list of the File menu. On a wide page, with the menu it belongs to and the
+    // table behind, down to a whole row. On a phone the list opens over the menu, so the picture is the list alone.
+    await resize(width, 700);
+    await menu('File', /^Export/);
+    const list = await page.getByRole('menu').last().boundingBox();
+    const shows = 'The Export list of the File menu, with the table open';
+    if (suffix) {
+      const left = Math.ceil(list.x) + 1, top = Math.ceil(list.y) + 1;
+      await save('export', shows, await page.screenshot({
+        clip: { x: left, y: top, width: Math.floor(list.x + list.width) - 1 - left, height: Math.floor(list.y + list.height) - 1 - top },
       }));
-      await press('Escape');
+    } else {
+      const grid = await page.locator('.grid-host').boundingBox();
+      const first = grid.y + 27; // the column letters are 27 px high
+      const rows = Math.ceil((list.y + list.height + 8 - first) / 24);
+      await save('export', shows, await page.screenshot({ clip: { x: 0, y: 0, width, height: first + rows * 24 + 1 } }));
     }
+    await press('Escape', 'Escape');
 
     // 5. A sheet beside the table, with headings and number formats, before the clip starts.
     await resize(film.width, 700);
     await page.getByRole('button', { name: 'New sheet', exact: true }).click();
     await page.getByRole('menuitem', { name: /^New sheet/ }).click();
-    await page.getByRole('grid', { name: /Sheet 2/ }).waitFor();
+    await page.getByRole('grid', { name: /Sheet1/ }).waitFor();
     const grid = page.locator('.grid-host');
     await grid.focus();
     await page.keyboard.type('Region');
     await press('Tab');
     await page.keyboard.type('Total');
-    await press('Enter', 'Shift+ArrowDown', 'Shift+ArrowDown', 'Shift+ArrowDown');
-    await menu('Format', /^Number: 1,234\.56/);
+    // Enter after Tab goes to the column where the row of entries began.
+    await press('Enter', 'ArrowRight', 'Shift+ArrowDown', 'Shift+ArrowDown', 'Shift+ArrowDown');
+    await menu('Format', /^Number/, /^Number: 1,234\.56/);
     await grid.focus();
     await press('ArrowUp', 'ArrowUp', 'ArrowUp', 'ArrowUp');
     await page.getByRole('button', { name: 'More tools', exact: true }).click();
@@ -135,7 +143,6 @@ async function capture(browser, theme, { suffix, width, review, table, clip: fil
     await wait(350);
     await press('Enter');
     await wait(600);
-    await press('ArrowLeft');
     for (const region of regions.slice(1)) { await type(region, 45); await press('Enter'); }
     await press('ArrowUp', 'ArrowRight', 'Shift+ArrowUp', 'Shift+ArrowUp', 'Shift+ArrowUp');
     await wait(200);

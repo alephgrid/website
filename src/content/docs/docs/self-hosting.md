@@ -5,7 +5,7 @@ description: Run Alephgrid for a team with accounts, roles, SSO, quotas, audit a
 
 The same single binary that runs on your laptop runs on a server. With `--auth accounts`,
 people sign in with a password or single sign-on (OpenID Connect), and spaces grant them
-owner, editor or viewer roles.
+roles: owner, editor, commenter, viewer or auditor.
 
 :::note[Container image]
 `ghcr.io/alephgrid/alephgrid` (linux/amd64 and linux/arm64) starts with accounts sign-in:
@@ -16,7 +16,7 @@ then `docker logs alephgrid | grep setup` for the one-time setup code. A Helm ch
 ## The short version
 
 ```bash
-./target/release/alephgrid --auth accounts \
+alephgrid --auth accounts \
   --public-url https://grid.example.com
 ```
 
@@ -29,10 +29,14 @@ then `docker logs alephgrid | grep setup` for the one-time setup code. A Helm ch
 
 ## Operations
 
-Running it for others — backups, upgrades, restores, storage ownership — is covered by the
-repository's [operations guide](https://github.com/alephgrid/alephgrid/blob/main/docs/OPERATIONS.md).
-Teams, roles and identity-provider groups:
-[teams guide](https://github.com/alephgrid/alephgrid/blob/main/docs/TEAMS.md).
+[Operations](../operations/) has backups, restores, upgrades and the sizes of open workbooks.
+[Collaboration and teams](../teams/) has roles, links to share and service tokens. All flags are in
+[CLI and configuration](../reference/cli/). The repository has longer guides for
+[operations](https://github.com/alephgrid/alephgrid/blob/main/docs/OPERATIONS.md) and
+[teams](https://github.com/alephgrid/alephgrid/blob/main/docs/TEAMS.md).
+
+`TODAY()` and `NOW()` give the date and time in UTC on a server with accounts. Add
+`--time-zone Asia/Kolkata`, with your own zone, if people expect local dates.
 
 ## Agents (MCP)
 

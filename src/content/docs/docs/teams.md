@@ -45,8 +45,17 @@ covers Tables and cells. It keeps the last 200 steps, across restarts:
 - ⌘Z and ⌘⇧Z take back your own latest change and redo your latest undo. Your
   agent's changes count as yours.
 
-A change touching more than 1,000,000 rows is made but cannot be undone. Nor can making or
-deleting a table, or refreshing one from its source.
+Some changes are made but cannot be undone: one of more than 1,000,000 rows or 64 MB of cells,
+making or deleting a table, and refreshing one from its source. The history says why.
+
+To keep a state for longer, save a [version](../spreadsheets/) of the workbook. An old version opens
+read-only, and restoring one is a step that you can undo.
+
+## Comments
+
+Write a comment on a cell, reply, and resolve the thread when it is done. Type `@` and a name to
+tell someone, or choose **Assign** to say who a thread is for. On a server with accounts they get a
+notice, if they may open the workbook.
 
 ## Accounts mode
 
@@ -65,8 +74,9 @@ organizations, disable users, or use the administration APIs.
 ### Organizations, spaces and roles
 
 An **organization** holds members (`admin` or `member`) and **spaces**; a space holds
-workbooks and grants roles. A workbook inherits its space's roles — there are no
-per-workbook grants, so you share a workbook by putting it in a space. Your role in a
+workbooks and grants roles. A workbook inherits its space's roles. A person
+has no role in a single workbook: to share one with members, put it in a space they can open. To
+share one with others, [make a link](#share-by-link). Your role in a
 space is the highest of: owner (if you administer its organization), your direct role,
 and the roles the space grants to your identity-provider groups.
 
@@ -74,15 +84,45 @@ and the roles the space grants to your identity-provider groups.
 |---|---|---|---|
 | Open and read workbooks, run read-only SQL, export | ✓ | ✓ | ✓ |
 | Edit cells, tables, sheets, saved queries; import; publish functions | | ✓ | ✓ |
-| Create, duplicate, rename, move, delete and restore workbooks | | ✓ | ✓ |
+| Create, duplicate, rename, delete and restore workbooks | | ✓ | ✓ |
+| Protect sheets, share by link, move a workbook to another space | | | ✓ |
 | Purge the trash; manage members and service tokens; rename or delete the space | | | ✓ |
 
 Organization admins invite people (an invitation carries an organization role and
 optionally a space role, and expires after 1–30 days). Space owners grant roles to
 existing organization members and to groups. Any organization member may create a space
-and becomes its owner.
+and becomes its owner. Changing roles needs a sign-in from the last 60 minutes; an older one is
+asked for the password again.
 
-An **auditor** reads like a viewer and can also export evidence of changes and decisions.
+Two more roles read like a viewer:
+
+- A **commenter** also adds comments.
+- An **auditor** also exports evidence of changes and decisions.
+
+To move a workbook, you must own the space it is in, and be allowed to create workbooks in the other
+one. Both spaces must be in the same organization.
+
+### Share by link
+
+An owner of the space can make a link that opens one workbook for whoever has it, without an
+account.
+
+1. Open the workbook, choose **Share…** and find **Link for anyone**.
+2. Choose what people can do: view, view and comment, or edit. Choose how long it works: 1, 7, 30
+   or 90 days.
+3. Choose **Create link**, then **Copy**. The link is shown once.
+
+Whoever has the link can also export the workbook as an Excel or OpenDocument file. They cannot
+run SQL, and they do not see the history, the agents or the names of people. In comments, a name is
+"Someone else".
+
+The link stops at its end, when you choose **Turn off link**, when the workbook moves to another
+space or to the trash, and when the person who made it is disabled or no longer owns the space.
+Whoever has the workbook open is out at once.
+
+:::caution
+A link works for everyone it is passed on to. Choose viewing and few days unless you need more.
+:::
 
 ### Agents
 
@@ -93,7 +133,7 @@ workbook. The person an agent acts for cannot approve its changes, unless an own
 ### Service tokens
 
 A **service token** lets a script or integration read exactly one space, for at most 366
-days. It cannot change anything. It is sent as a header, never in a URL:
+days. It cannot change anything, and it stops working when the person who made it is disabled. It is sent as a header, never in a URL:
 
 ```sh
 curl -H "Authorization: Bearer agt_<id>_<secret>" \
@@ -128,6 +168,6 @@ with their memory, threads and jobs, live sessions, and instance-wide usage. Day
 procedures — backups, restores, upgrades — are on the [operations](../operations/) page.
 
 :::note[Not yet done]
-Per-user stars, per-workbook grants, identity-provider back-channel logout, and audit-log retention limits and export are not implemented yet. Roles are an
+Per-user stars, roles for a single workbook, identity-provider back-channel logout, and audit-log retention limits and export are not implemented yet. Roles are an
 authorization boundary, not a resource-isolation one: one process serves every space.
 :::

@@ -8,8 +8,9 @@ Alephgrid follows [Semantic Versioning](https://semver.org).
 ## Before 1.0
 
 - A **minor** version (0.x → 0.y) may change the workbook storage format. Such versions
-  migrate workbooks on open and keep the old file, so you can roll back. Details in the
-  [operations guide](https://github.com/alephgrid/alephgrid/blob/main/docs/OPERATIONS.md).
+  migrate workbooks on open and keep the old file, so you can roll back. 0.6.0 has the format of
+  0.5.1, but a workbook that uses its new features may not open in 0.5.1. Make a backup before you
+  upgrade, as [Operations](../../operations/#upgrades-and-rollback) says.
 - A **patch** version never changes the storage format.
 - Only the latest release receives fixes.
 

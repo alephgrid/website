@@ -40,10 +40,9 @@ results of P0 functions, and numerical precision at extremes.
 
 ## Table formulas
 
-54 functions compile in spreadsheet [table formulas](../../table-formulas/) over DuckDB
-tables, each with recorded modes (for example, exact-match `XLOOKUP`; whole columns for
-`SUMIFS`) and the differential or golden tests that exercise it. The catalog's table status
-refers to spreadsheet syntax over table references, not similarly named SQL functions.
+54 functions work in [Table formulas](../../table-formulas/), which calculate over the rows of a
+Table however many there are. Some have limits there: `SUMIFS` takes whole columns, for example.
+The tests compare them with the sheet engine or with results worked out by hand.
 
 ## Fixed by the local patch
 

@@ -1,0 +1,193 @@
+---
+title: Spreadsheets and formulas
+description: What you can do on a sheet in Alephgrid, where each tool is, and its main limits. Formulas, formats, charts, pivot tables, what-if tools, protection and printing.
+---
+
+import Figure from '../../../components/docs/Figure.astro';
+
+This page is a map of the tools on a sheet: what each one does and which menu it is in. Every tool is also
+in the command palette. Press Cmd+Shift+K, or Ctrl+Shift+K on Windows and Linux, and type its name.
+
+A **sheet** is a grid of cells that you fill as you like. A **Table** is made for many rows of data, with
+one type for each column. Most tools here work on both. For Tables, see
+[Big tables](../big-tables/).
+
+<Figure name="spreadsheets/template" phone alt="A sheet named Pipeline. Six deals have a stage, a value, a chance and a weighted value, with a total of 68,000. The stages are dropdowns, with Won on green and Lost on red. A column chart below shows the weighted value by stage.">The **Sales pipeline** template: formulas, dropdowns, color rules and a chart on one sheet.</Figure>
+
+## Start from a template
+
+Choose **From template…** on the home screen, or **File → New from template…**. The built-in templates are a
+monthly budget, an invoice, a project tracker, a sales pipeline, a timesheet, an inventory and a loan
+schedule. **File → Save as template…** keeps a copy of your own workbook, with its data. Only you see it.
+
+## Formulas
+
+Type `=` and a function name. Alephgrid suggests functions as you type and shows their arguments. The engine
+has 561 functions, among them `XLOOKUP`, `SUMIFS`, `FILTER`, `LET` and `LAMBDA`.
+[Formula compatibility](../reference/formulas/) lists what is there and what is not.
+
+| Do this | Where |
+|---|---|
+| Total the cells above or beside | **Σ** in the toolbar, or Alt+= |
+| Look a function up | **Formulas → Function help**, or Shift+F3 |
+| Give cells a name to use in formulas | **Formulas → Named ranges…** |
+| Read another sheet | `=Budget!B4*2`; the same cell on several sheets: `=SUM(Jan:Dec!B2)` |
+| Read a big Table | `=SUM(orders[amount])`. See [Table formulas](../table-formulas/) |
+| Write your own function | **Formulas → Custom functions**. See [Your own functions](../functions/) |
+
+When a result looks wrong, these tools in the **Formulas** menu help:
+
+- **Trace cells** lists what a cell reads and what reads it.
+- **Evaluate formula** works through a formula one part at a time.
+- **Possible mistakes** lists errors, numbers stored as text, and formulas that differ from their neighbors.
+- **Watch cells** keeps up to 50 cells in view while you work elsewhere.
+
+Formulas follow every change. For a heavy workbook, **Calculation options…** can switch to manual. Then F9
+calculates all sheets.
+
+## Enter and move data
+
+- **Fill.** Drag the small square at the corner of the selection. It continues series (1, 2, then 3, 4) and
+  repeats patterns. **Data → Flash fill** (Ctrl+E) fills a column from one or two examples and shows the
+  result first.
+- **Paste special…** in the **Edit** menu pastes only values, formulas or formats, or turns rows into columns.
+- **Insert cells…** and **Delete cells…** in the **Edit** menu move the other cells along. Formulas follow.
+- **Find and replace** works on a selection, a sheet or all sheets, and takes patterns with `*` and `?`.
+- **Go to special…** finds blanks, formulas, errors and more, and can fill or clear them.
+
+[Keyboard shortcuts](../reference/keyboard/) lists the keys.
+
+:::caution[Known issues with typed values]
+A cell with the **Text** format does not keep typed text: `007` becomes 7 ([#145](https://github.com/alephgrid/alephgrid/issues/145)).
+Type an apostrophe first, `'007`, to keep it. Dates such as `4/1/27` are read month first in cells without a
+date format ([#153](https://github.com/alephgrid/alephgrid/issues/153)). `2027-01-04` is always the same day.
+:::
+
+## Format cells
+
+Common formats are in the toolbar. **Format → Format cells…** (Cmd+1 or Ctrl+1) has all of them in one
+window: number, alignment, font, border and fill.
+
+<Figure name="spreadsheets/format-cells" alt="The Format cells window for C4:C9, on the Number tab. The categories are General, Number, Currency, Date, Time, Percent, Scientific, Text and Custom. Number is chosen, with 0 decimal places and a thousands separator. A preview shows 4,000.">The preview at the top shows the active cell with the new format.</Figure>
+
+- **Cell styles…** gives cells several formats under one name, such as a heading or a total.
+- **Conditional formatting…** colors cells by a condition, on a color scale, or with bars.
+- **Format painter**, the brush in the toolbar, copies a look to other cells. Double-click it to paint several times.
+- **Merge**, row heights, column widths, hiding and folding groups are in the **Format** menu.
+- **Format as table…** makes a Table of the selected cells.
+
+## Check what goes in
+
+**Data → Data validation…** says what cells may hold: a list, a range of numbers, dates or times, text of
+some length, or a formula that must be true. A list gives each cell a dropdown, and can show its values as
+colored chips. You choose what happens to other values: refuse them, warn, or only mark them. **Circle values
+that are not allowed** rings the ones that were there before.
+
+**Insert → Checkbox** puts checkboxes in cells. Formulas read them as `TRUE` and `FALSE`.
+
+## Sort, filter and clean up
+
+All of these are in the **Data** menu.
+
+| Tool | What it does |
+|---|---|
+| **Sort…** | Sorts by up to 64 levels: values, colors, or your own order such as Low, Medium, High |
+| **Filter…** | Shows the rows you choose, by value, condition or color |
+| **Advanced filter…** | Filters by conditions written in cells, or copies the rows that pass |
+| **Remove duplicates…** | Keeps the first of each repeated row. Upper and lower case count as different |
+| **Split text to columns…** | Splits at a comma, a space, another sign or a number of characters |
+| **Subtotals…** | Adds a total under each group of rows |
+| **Consolidate…** | Adds up several ranges into one |
+
+## Pivot tables
+
+A pivot table adds up a Table, or a range whose first row names the columns.
+
+1. Select a cell of the data and choose **Insert → Pivot table…**.
+2. Choose where it goes: a new sheet, or a cell on a sheet.
+3. In the panel, tick a field. Numbers go to **Values**, others to **Rows**. Or drag a field to a box.
+
+<Figure name="spreadsheets/pivot" phone alt="The Pivot table fields panel with region and amount ticked. Region is under Rows and Sum of amount under Values. The pivot table on the sheet lists East, North, South and West with their sums, and a grand total of 2,849,719.15.">The sum of `amount` for each region, from 24,000 orders.</Figure>
+
+- Values can be a sum, count, average, smallest, largest or a count of different values, also as a percent of a total.
+- Double-click a value to see the rows behind it.
+- Its cells are read-only, and it never writes over filled cells.
+- It follows its source. Above 1,000,000 rows it waits until you choose **Refresh**.
+- `=GETPIVOTDATA("amount", Pivot!A1, "region", "East")` reads one value into another cell.
+
+A pivot table holds at most 100,000 cells. An Excel file gets its values, not its fields. In a narrow
+column a heading can lose its first letter; widen the column
+([#155](https://github.com/alephgrid/alephgrid/issues/155)).
+
+**Data → Summarize…** and **Data → Analyze…** are two other ways to add up a Table. See
+[Analyze without SQL](../analyze/).
+
+## Charts and drawings
+
+Select cells and choose **Insert → Chart**. There are 19 types: column, stacked, bar, line, area, scatter,
+pie, combo, histogram, bubble, waterfall, funnel, pareto, box and whisker, stock, radar, treemap, sunburst
+and gauge. Click a chart and choose **Edit** for its settings, such as titles, axes, labels, trendlines and
+error bars. Its menu, the three dots, copies it as an image or downloads it as PNG or SVG.
+
+The **Insert** menu also has:
+
+- **Sparklines…**: small charts inside cells.
+- **Slicer…**: a panel of values that filters a Table and its pivot tables with a click.
+- **Picture**, **Shape** and **Symbol…**: pictures over cells or in a cell, shapes, text boxes and icons.
+- **Link…** (Cmd+K or Ctrl+K): a link to a web page, a place in the workbook or an email address.
+- **Note…** for a short text on a cell, and **Comment…** for a thread with replies.
+
+## Try out numbers
+
+These are under **Data → What-if analysis**.
+
+| Tool | What it answers |
+|---|---|
+| **Goal seek…** | Which value of one cell gives the result I want? |
+| **Solver…** | Which values of several cells give the best result, within limits? |
+| **Data table…** | What does a formula give for many values of one or two inputs? |
+| **Scenarios…** | How do several named sets of values compare? |
+| **Forecast sheet…** | How might a series of dates and values go on? |
+
+Goal seek and the solver change nothing until you accept the answer. For models that are not linear, the
+solver finds a good answer, which is not always the best one. A forecast is an estimate, with a lower and an
+upper bound.
+
+## Protect and go back
+
+- **Undo** takes back your last change. **Tools → Change history** lists the changes of the workbook.
+- **File → Save a version…** keeps a full copy under a name. **File → Versions** opens or restores it. A
+  workbook keeps 20 versions.
+- **Sheet → Lock cells…** keeps a range from being changed, by people and by agents.
+- **Sheet → Protect sheet…** locks the whole sheet, except the cells you leave open. It can also hide formulas
+  from people who only view.
+- **Sheet → Protect workbook…** keeps sheets from being added, deleted, renamed or moved.
+
+Only an owner of the workbook can lock and protect. Typing in a protected cell shows why it is refused. The
+password of a protected sheet is not a security boundary: whoever has the exported file can remove it.
+
+## Print
+
+Choose **File → Print…** (Cmd+P or Ctrl+P). You see the pages before you print them, with the paper, margins,
+scale, repeated rows, header and footer beside them.
+
+<Figure name="spreadsheets/print" phone alt="The print view of the Sales pipeline sheet. It says 2 pages at 100%, with a button to fit all columns on one page. The first page shows the deals and the chart. Settings for range, paper, orientation, margins and scale are beside it.">**Fit all columns on one page** turns these two pages into one.</Figure>
+
+**Print** opens the print window of your browser. To make a PDF, choose to save as PDF there. **Set print
+area** in the **File** menu prints only some cells, and **View → Page-break preview** shows where pages end.
+One print takes at most 50,000 rows.
+
+## Change your view
+
+The **View** menu has zoom, frozen rows and columns, split panes, gridlines, headings, **Show formulas**, and
+a second window on the same workbook. Gridlines and headings are saved for everyone. Zoom, split panes and
+**Show formulas** change only what you see.
+
+## Learn more
+
+- [Importing and exporting data](../importing-data/) and [File compatibility](../reference/files/): what an Excel or
+  OpenDocument file keeps.
+- [The sheet tools guide](https://github.com/alephgrid/alephgrid/blob/main/docs/SHEET_TOOLS.md): every tool with
+  its limits.
+- [The feature list](https://github.com/alephgrid/alephgrid/blob/main/docs/SPREADSHEET_FEATURES.md): what
+  works, what works in part and what is missing.

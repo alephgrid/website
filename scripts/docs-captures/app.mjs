@@ -1,8 +1,11 @@
 // Shared by the capture scripts: starts the released program on a throwaway folder and opens its real
 // page in a browser. Nothing here reads or writes your own workbooks.
 //
-//   ALEPHGRID_BIN     path to the alephgrid program to capture (required)
-//   PLAYWRIGHT_FROM   package.json of a project that has Playwright, as in scripts/make-og.mjs
+//   ALEPHGRID_BIN       path to the alephgrid program to capture (required)
+//   ALEPHGRID_WEB_DIR   folder of its screens, for a build that does not carry them (optional)
+//   ALEPHGRID_CAPTURE_AS  what the manifest records as the version, for a build made before its number
+//                         was raised, such as "0.6.0 (unreleased, 25 Dec 2026)" (optional)
+//   PLAYWRIGHT_FROM     package.json of a project that has Playwright, as in scripts/make-og.mjs
 import { execFileSync, spawn } from 'node:child_process';
 import { mkdirSync, mkdtempSync, rmSync } from 'node:fs';
 import { createRequire } from 'node:module';
@@ -15,13 +18,22 @@ const { chromium } = createRequire(resolve(process.env.PLAYWRIGHT_FROM ?? join(s
 
 export const bin = process.env.ALEPHGRID_BIN;
 if (!bin) throw new Error('Set ALEPHGRID_BIN to the alephgrid program to capture.');
-export const version = execFileSync(bin, ['--version'], { encoding: 'utf8' }).trim().split(' ').pop();
+const webDir = process.env.ALEPHGRID_WEB_DIR ? resolve(process.env.ALEPHGRID_WEB_DIR) : null;
+export const version = process.env.ALEPHGRID_CAPTURE_AS?.trim() || execFileSync(bin, ['--version'], { encoding: 'utf8' }).trim().split(' ').pop();
 export const wait = (ms) => new Promise((done) => setTimeout(done, ms));
 
-const freePort = () => new Promise((done) => {
-  const s = createServer();
-  s.listen(0, '127.0.0.1', () => { const { port } = s.address(); s.close(() => done(port)); });
-});
+// The first free port from 7901 to 7920, so a capture never meets a server on the usual port.
+async function freePort() {
+  for (let port = 7901; port <= 7920; port++) {
+    const free = await new Promise((done) => {
+      const s = createServer();
+      s.once('error', () => done(false));
+      s.listen(port, '127.0.0.1', () => s.close(() => done(true)));
+    });
+    if (free) return port;
+  }
+  throw new Error('No port from 7901 to 7920 is free.');
+}
 
 /** A throwaway folder with an empty `demo` folder in it, for sample files. */
 export function workspace() {
@@ -33,10 +45,9 @@ export function workspace() {
 
 /** Starts the program in the demo folder, as `alephgrid <files>` would. */
 export async function start({ demo, files = [] }) {
-  let port = await freePort();
-  while (port === 7878) port = await freePort();
+  const port = await freePort();
   // No personal settings: only PATH and an empty home. Loopback is trusted so the script's own browser may edit.
-  const child = spawn(bin, ['--port', String(port), '--no-browser', '--unsafe-trust-loopback', '--memory-budget', '1GB', ...files], {
+  const child = spawn(bin, ['--port', String(port), '--no-browser', '--unsafe-trust-loopback', '--memory-budget', '1GB', ...(webDir ? ['--web-dir', webDir] : []), ...files], {
     cwd: demo, env: { PATH: process.env.PATH, HOME: demo }, stdio: ['ignore', 'pipe', 'pipe'],
   });
   let log = '';
