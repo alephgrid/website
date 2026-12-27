@@ -752,6 +752,262 @@
     "script": "scripts/docs-captures/conditional-formatting.mjs"
   },
   {
+    "file": "database-to-report/choose-dark.webp",
+    "page": "docs/guides/database-to-report",
+    "shows": "The table sales.orders with its first rows",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/database-to-report.mjs"
+  },
+  {
+    "file": "database-to-report/choose-light.webp",
+    "page": "docs/guides/database-to-report",
+    "shows": "The table sales.orders with its first rows",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/database-to-report.mjs"
+  },
+  {
+    "file": "database-to-report/choose-phone-dark.webp",
+    "page": "docs/guides/database-to-report",
+    "shows": "The table sales.orders with its first rows",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/database-to-report.mjs"
+  },
+  {
+    "file": "database-to-report/choose-phone-light.webp",
+    "page": "docs/guides/database-to-report",
+    "shows": "The table sales.orders with its first rows",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/database-to-report.mjs"
+  },
+  {
+    "file": "database-to-report/connect-dark.webp",
+    "page": "docs/guides/database-to-report",
+    "shows": "The Get data window with the address of the database",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/database-to-report.mjs"
+  },
+  {
+    "file": "database-to-report/connect-light.webp",
+    "page": "docs/guides/database-to-report",
+    "shows": "The Get data window with the address of the database",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/database-to-report.mjs"
+  },
+  {
+    "file": "database-to-report/connect-phone-dark.webp",
+    "page": "docs/guides/database-to-report",
+    "shows": "The Get data window with the address of the database",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/database-to-report.mjs"
+  },
+  {
+    "file": "database-to-report/connect-phone-light.webp",
+    "page": "docs/guides/database-to-report",
+    "shows": "The Get data window with the address of the database",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/database-to-report.mjs"
+  },
+  {
+    "file": "database-to-report/pivot-dark.webp",
+    "page": "docs/guides/database-to-report",
+    "shows": "The fields of the pivot table",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/database-to-report.mjs"
+  },
+  {
+    "file": "database-to-report/pivot-light.webp",
+    "page": "docs/guides/database-to-report",
+    "shows": "The fields of the pivot table",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/database-to-report.mjs"
+  },
+  {
+    "file": "database-to-report/pivot-phone-dark.webp",
+    "page": "docs/guides/database-to-report",
+    "shows": "The fields of the pivot table",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/database-to-report.mjs"
+  },
+  {
+    "file": "database-to-report/pivot-phone-light.webp",
+    "page": "docs/guides/database-to-report",
+    "shows": "The fields of the pivot table",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/database-to-report.mjs"
+  },
+  {
+    "file": "database-to-report/print-dark.webp",
+    "page": "docs/guides/database-to-report",
+    "shows": "The print window with the report on one page",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/database-to-report.mjs"
+  },
+  {
+    "file": "database-to-report/print-light.webp",
+    "page": "docs/guides/database-to-report",
+    "shows": "The print window with the report on one page",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/database-to-report.mjs"
+  },
+  {
+    "file": "database-to-report/print-phone-dark.webp",
+    "page": "docs/guides/database-to-report",
+    "shows": "The print window with the report on one page",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/database-to-report.mjs"
+  },
+  {
+    "file": "database-to-report/print-phone-light.webp",
+    "page": "docs/guides/database-to-report",
+    "shows": "The print window with the report on one page",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/database-to-report.mjs"
+  },
+  {
+    "file": "database-to-report/refresh-dark.webp",
+    "page": "docs/guides/database-to-report",
+    "shows": "What the refresh brought in",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/database-to-report.mjs"
+  },
+  {
+    "file": "database-to-report/refresh-light.webp",
+    "page": "docs/guides/database-to-report",
+    "shows": "What the refresh brought in",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/database-to-report.mjs"
+  },
+  {
+    "file": "database-to-report/refresh-phone-dark.webp",
+    "page": "docs/guides/database-to-report",
+    "shows": "What the refresh brought in",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/database-to-report.mjs"
+  },
+  {
+    "file": "database-to-report/refresh-phone-light.webp",
+    "page": "docs/guides/database-to-report",
+    "shows": "What the refresh brought in",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/database-to-report.mjs"
+  },
+  {
+    "file": "database-to-report/report-dark.webp",
+    "page": "docs/guides/database-to-report",
+    "shows": "The report: a pivot table and a chart",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/database-to-report.mjs"
+  },
+  {
+    "file": "database-to-report/report-light.webp",
+    "page": "docs/guides/database-to-report",
+    "shows": "The report: a pivot table and a chart",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/database-to-report.mjs"
+  },
+  {
+    "file": "database-to-report/report-phone-dark.webp",
+    "page": "docs/guides/database-to-report",
+    "shows": "The report: a pivot table and a chart",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/database-to-report.mjs"
+  },
+  {
+    "file": "database-to-report/report-phone-light.webp",
+    "page": "docs/guides/database-to-report",
+    "shows": "The report: a pivot table and a chart",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/database-to-report.mjs"
+  },
+  {
+    "file": "database-to-report/source-dark.webp",
+    "page": "docs/guides/database-to-report",
+    "shows": "The connected table and what can be done with its source",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/database-to-report.mjs"
+  },
+  {
+    "file": "database-to-report/source-light.webp",
+    "page": "docs/guides/database-to-report",
+    "shows": "The connected table and what can be done with its source",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/database-to-report.mjs"
+  },
+  {
+    "file": "database-to-report/source-phone-dark.webp",
+    "page": "docs/guides/database-to-report",
+    "shows": "The connected table and what can be done with its source",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/database-to-report.mjs"
+  },
+  {
+    "file": "database-to-report/source-phone-light.webp",
+    "page": "docs/guides/database-to-report",
+    "shows": "The connected table and what can be done with its source",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/database-to-report.mjs"
+  },
+  {
+    "file": "database-to-report/versions-dark.webp",
+    "page": "docs/guides/database-to-report",
+    "shows": "The list of versions with December report",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/database-to-report.mjs"
+  },
+  {
+    "file": "database-to-report/versions-light.webp",
+    "page": "docs/guides/database-to-report",
+    "shows": "The list of versions with December report",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/database-to-report.mjs"
+  },
+  {
+    "file": "database-to-report/versions-phone-dark.webp",
+    "page": "docs/guides/database-to-report",
+    "shows": "The list of versions with December report",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/database-to-report.mjs"
+  },
+  {
+    "file": "database-to-report/versions-phone-light.webp",
+    "page": "docs/guides/database-to-report",
+    "shows": "The list of versions with December report",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/database-to-report.mjs"
+  },
+  {
     "file": "enter-data/autosum-dark.webp",
     "page": "docs/tools/enter-data",
     "shows": "The formula that AutoSum writes in B5, with its cells outlined",

@@ -172,6 +172,7 @@ These can come from any database. Each source's page lists its own.
 
 ## Next
 
+- [Guide: from a database to a report](../../guides/database-to-report/): connect, refresh, print
 - [Files](../files/)
 - [Postgres](../postgres/)
 - [Which tool for which job](../../which-tool/)

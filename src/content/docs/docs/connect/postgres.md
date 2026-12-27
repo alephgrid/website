@@ -187,6 +187,7 @@ A refresh keeps what waits. If the space has an approval rule, another person ma
 
 ## Next
 
+- [Guide: from a database to a report](../../guides/database-to-report/), with a sample database
 - [Connect your data](../overview/): copies, refreshes and schedules
 - [Table formulas](../../table-formulas/): formulas that read a connected table
 - [Agents over MCP](../../agents-mcp/)

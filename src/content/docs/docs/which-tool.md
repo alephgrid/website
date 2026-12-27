@@ -158,6 +158,7 @@ See [Agents over MCP](../agents-mcp/).
 
 ## Next
 
+- [Guide: from a database to a report](../guides/database-to-report/)
 - [Guide: clean a big file](../guides/clean-a-big-file/)
 - [Connect your data](../connect/overview/)
 - [Python functions](../python-functions/)
