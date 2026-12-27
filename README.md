@@ -18,7 +18,7 @@ npm run preview
 
 ## Deployment and the custom domain
 
-Hosting is **Cloudflare Workers static assets** (`wrangler.jsonc`).
+Hosting is **Cloudflare Workers static assets** (`wrangler.jsonc`), with one small Worker script for `/mcp`.
 
 - **By hand:** `npm ci && npm run build && npx wrangler deploy`. This uploads `dist/` to the Worker
   `alephgrid-site`, which serves <https://alephgrid.dev> (the domain is set on the Worker in the
@@ -84,6 +84,19 @@ the share picture). Every picture is made again in each run. Look at each one be
   `releases.json`. `starlight-llms-txt` writes the file, and `llms-full.txt` and `llms-small.txt`.
 - `markdown-twins.mjs` also writes `dist/_headers`, so Cloudflare serves the twins as
   Markdown and names the HTML page as canonical. Cloudflare reads at most 100 rules.
+- `/mcp` is a public, read-only MCP server that searches and reads the site's text. `src/worker/` is its
+  code, and the only code that runs on Cloudflare: every other address is a static file.
+  `src/integrations/docs-index.mjs` writes the text it answers from, `dist/docs-index.json`, from the twins.
+  `/docs/docs-mcp/` explains it to readers, and `public/.well-known/mcp/docs-server.json` describes it in
+  the registry's format. `server.json` beside it describes the product's own MCP server, which is another thing.
+- After a change to the server, `wrangler.jsonc` or the twins, run its test. It starts the built site twice
+  on this computer, with and without the server, sends what a client sends, and checks that every other
+  address answers the same in both. It needs no account; `npx` fetches Wrangler the first time.
+
+  ```bash
+  npm run build && npm run test:mcp
+  npx wrangler deploy --dry-run
+  ```
 - `src/lib/json-ld.ts` holds the structured data of the home page. Facts only. `starlight-blog` writes
   that of the posts.
 
