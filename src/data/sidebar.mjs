@@ -48,6 +48,7 @@ export const sidebar = [
       { label: 'Pivot tables', slug: 'docs/tools/pivot-tables' },
       { label: 'Charts and sparklines', slug: 'docs/tools/charts' },
       { label: 'Subtotals and groups', slug: 'docs/tools/subtotals-groups' },
+      { label: 'What-if tools', slug: 'docs/tools/what-if' },
     ],
   },
   {

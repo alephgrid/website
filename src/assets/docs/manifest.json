@@ -1470,5 +1470,181 @@
     "app": "0.6.0",
     "date": "2026-12-28",
     "script": "scripts/docs-captures/tables.mjs"
+  },
+  {
+    "file": "what-if/data-table-dark.webp",
+    "page": "docs/tools/what-if",
+    "shows": "The Data table dialog: years in the top row, loans in the left column",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/what-if.mjs"
+  },
+  {
+    "file": "what-if/data-table-light.webp",
+    "page": "docs/tools/what-if",
+    "shows": "The Data table dialog: years in the top row, loans in the left column",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/what-if.mjs"
+  },
+  {
+    "file": "what-if/data-table-result-dark.webp",
+    "page": "docs/tools/what-if",
+    "shows": "The payment for three loans over three, four and five years",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/what-if.mjs"
+  },
+  {
+    "file": "what-if/data-table-result-light.webp",
+    "page": "docs/tools/what-if",
+    "shows": "The payment for three loans over three, four and five years",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/what-if.mjs"
+  },
+  {
+    "file": "what-if/forecast-chart-dark.webp",
+    "page": "docs/tools/what-if",
+    "shows": "The chart of the forecast",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/what-if.mjs"
+  },
+  {
+    "file": "what-if/forecast-chart-light.webp",
+    "page": "docs/tools/what-if",
+    "shows": "The chart of the forecast",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/what-if.mjs"
+  },
+  {
+    "file": "what-if/forecast-dark.webp",
+    "page": "docs/tools/what-if",
+    "shows": "The last known months, then the forecast with its lower and upper bound",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/what-if.mjs"
+  },
+  {
+    "file": "what-if/forecast-dialog-dark.webp",
+    "page": "docs/tools/what-if",
+    "shows": "The Forecast sheet dialog",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/what-if.mjs"
+  },
+  {
+    "file": "what-if/forecast-dialog-light.webp",
+    "page": "docs/tools/what-if",
+    "shows": "The Forecast sheet dialog",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/what-if.mjs"
+  },
+  {
+    "file": "what-if/forecast-light.webp",
+    "page": "docs/tools/what-if",
+    "shows": "The last known months, then the forecast with its lower and upper bound",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/what-if.mjs"
+  },
+  {
+    "file": "what-if/goal-seek-dark.webp",
+    "page": "docs/tools/what-if",
+    "shows": "Goal seek found the loan that gives a payment of 450",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/what-if.mjs"
+  },
+  {
+    "file": "what-if/goal-seek-light.webp",
+    "page": "docs/tools/what-if",
+    "shows": "Goal seek found the loan that gives a payment of 450",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/what-if.mjs"
+  },
+  {
+    "file": "what-if/report-dark.webp",
+    "page": "docs/tools/what-if",
+    "shows": "The report: the current values and both scenarios side by side",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/what-if.mjs"
+  },
+  {
+    "file": "what-if/report-light.webp",
+    "page": "docs/tools/what-if",
+    "shows": "The report: the current values and both scenarios side by side",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/what-if.mjs"
+  },
+  {
+    "file": "what-if/scenario-dark.webp",
+    "page": "docs/tools/what-if",
+    "shows": "A scenario with a name, two changing cells and their values",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/what-if.mjs"
+  },
+  {
+    "file": "what-if/scenario-light.webp",
+    "page": "docs/tools/what-if",
+    "shows": "A scenario with a name, two changing cells and their values",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/what-if.mjs"
+  },
+  {
+    "file": "what-if/scenarios-dark.webp",
+    "page": "docs/tools/what-if",
+    "shows": "The list of two scenarios, each with Show, Edit and Delete",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/what-if.mjs"
+  },
+  {
+    "file": "what-if/scenarios-light.webp",
+    "page": "docs/tools/what-if",
+    "shows": "The list of two scenarios, each with Show, Edit and Delete",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/what-if.mjs"
+  },
+  {
+    "file": "what-if/solver-dark.webp",
+    "page": "docs/tools/what-if",
+    "shows": "The Solver with a target cell, two changing cells and a limit",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/what-if.mjs"
+  },
+  {
+    "file": "what-if/solver-light.webp",
+    "page": "docs/tools/what-if",
+    "shows": "The Solver with a target cell, two changing cells and a limit",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/what-if.mjs"
+  },
+  {
+    "file": "what-if/solver-result-dark.webp",
+    "page": "docs/tools/what-if",
+    "shows": "The Solver has found the best answer",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/what-if.mjs"
+  },
+  {
+    "file": "what-if/solver-result-light.webp",
+    "page": "docs/tools/what-if",
+    "shows": "The Solver has found the best answer",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/what-if.mjs"
   }
 ]
