@@ -1,0 +1,83 @@
+---
+title: Views and panes
+description: Freeze rows, split a sheet into panes, open a second window, zoom, hide gridlines and headings, and show R1C1 references.
+---
+
+import Figure from '../../../../components/docs/Figure.astro';
+
+These tools change what you see. Most are in the **View** menu.
+
+| Change | Who sees it |
+|---|---|
+| Zoom, full screen, split panes, show formulas, R1C1 references | Only you |
+| Gridlines, row and column headings | Everyone, and the Excel file |
+
+## Freeze rows and columns
+
+Freeze the row with the column names, and it stays in view while you scroll.
+
+1. Select a cell in the last row to keep, here row 1.
+2. Choose **View → Freeze → Freeze rows 1–1**. The menu names the rows up to your cell.
+
+<Figure name="views/freeze" alt="Row 1 with the names Item, Jan, Feb and Mar stays at the top. Under it are the rows from 14 on.">The names stay while the list scrolls.</Figure>
+
+**Freeze columns** does the same for the columns up to your cell. **Unfreeze rows** and **Unfreeze columns** end it.
+
+## Split into panes
+
+Use a split to compare two parts of a long sheet. Each pane scrolls by itself.
+
+1. Select a cell, here `C8`.
+2. Choose **View → Split → Split into four panes**. The sheet is split above and left of the cell. **Split left and right**
+   and **Split top and bottom** make two panes.
+3. Drag a bar to move it. Double-click it, or choose **Remove split**, to take it away.
+
+<Figure name="views/split" alt="A sheet in four panes. One bar stands between the columns B and C, another lies between the rows 7 and 8.">Four panes, split at `C8`.</Figure>
+
+**Limits.** A sheet has a split or frozen rows and columns, not both. A split stays in this browser and is not in an Excel
+file. Charts and pictures show in the pane you work in.
+
+## Two windows
+
+**View → New window** opens the same workbook again. A change in one window shows in the other. **View side by side** opens
+it on the right half of the screen; move the first window to the left half yourself.
+
+## Zoom and full screen
+
+- **View → Zoom** makes cells larger or smaller. **Zoom to selection** makes the selected cells as large as fits, from 50%
+  to 200%. The status bar shows the zoom; press it to change it.
+- **View → Full screen** hides the menus and the toolbar. The formula bar and the tabs stay. Escape returns.
+
+## Gridlines and headings
+
+Turn off **View → Gridlines** and **View → Row and column headings** for a sheet that people only read, such as a report.
+This belongs to the sheet, so everyone sees it.
+
+<Figure name="views/no-gridlines" alt="The same list without lines between the cells, without column letters and without row numbers.">A calmer page for readers.</Figure>
+
+For the printed page, the print view has [settings of its own](../print/#the-settings).
+
+## R1C1 references
+
+**Formulas → R1C1 references** shows columns by number, and formulas by distance: `RC[-1]*2` is the cell to the left times
+two. In this form, a formula that you filled down looks the same in every row, so a different one stands out.
+
+<Figure name="views/r1c1" alt="The columns have the numbers 1 to 5. The name box says R2C5, and the formula bar =SUM(RC[-3]:RC[-1]).">The sum of the three cells to the left.</Figure>
+
+You also type formulas and addresses this way while it is on. F4 does not change a reference then, and some panels, such as
+**Evaluate formula**, still write addresses with letters.
+
+## Keyboard shortcuts
+
+| Do this | Keys |
+|---|---|
+| Leave full screen | Escape |
+| Move a split bar | Tab to reach it, then the arrows |
+| Take a split bar away | Delete, while it has the focus |
+| Next part of the window | F6 |
+
+## Next
+
+- [Print and page setup](../print/): the same sheet on paper.
+- [Check formulas](../check-formulas/): show formulas and watch cells.
+- [Keyboard shortcuts](../../reference/keyboard/): all keys.

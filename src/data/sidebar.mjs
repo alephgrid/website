@@ -54,6 +54,7 @@ export const sidebar = [
       { label: 'Versions and templates', slug: 'docs/tools/versions-templates' },
       { label: 'Notes, links and pictures', slug: 'docs/tools/notes-links-pictures' },
       { label: 'Print and page setup', slug: 'docs/tools/print' },
+      { label: 'Views and panes', slug: 'docs/tools/views' },
     ],
   },
   {

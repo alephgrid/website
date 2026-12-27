@@ -1936,6 +1936,70 @@
     "script": "scripts/docs-captures/versions-templates.mjs"
   },
   {
+    "file": "views/freeze-dark.webp",
+    "page": "docs/tools/views",
+    "shows": "Row 1 stays at the top while the rows below scroll",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/views.mjs"
+  },
+  {
+    "file": "views/freeze-light.webp",
+    "page": "docs/tools/views",
+    "shows": "Row 1 stays at the top while the rows below scroll",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/views.mjs"
+  },
+  {
+    "file": "views/no-gridlines-dark.webp",
+    "page": "docs/tools/views",
+    "shows": "The sheet without gridlines and without row and column headings",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/views.mjs"
+  },
+  {
+    "file": "views/no-gridlines-light.webp",
+    "page": "docs/tools/views",
+    "shows": "The sheet without gridlines and without row and column headings",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/views.mjs"
+  },
+  {
+    "file": "views/r1c1-dark.webp",
+    "page": "docs/tools/views",
+    "shows": "With R1C1 references the columns have numbers",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/views.mjs"
+  },
+  {
+    "file": "views/r1c1-light.webp",
+    "page": "docs/tools/views",
+    "shows": "With R1C1 references the columns have numbers",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/views.mjs"
+  },
+  {
+    "file": "views/split-dark.webp",
+    "page": "docs/tools/views",
+    "shows": "Four panes, split above and left of C8",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/views.mjs"
+  },
+  {
+    "file": "views/split-light.webp",
+    "page": "docs/tools/views",
+    "shows": "Four panes, split above and left of C8",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/views.mjs"
+  },
+  {
     "file": "what-if/data-table-dark.webp",
     "page": "docs/tools/what-if",
     "shows": "The Data table dialog: years in the top row, loans in the left column",
