@@ -1,0 +1,190 @@
+---
+title: Let an agent fix a column, safely
+description: Give an AI agent a job in a workbook. Small corrections happen at once, big ones wait for you. Approve, refuse, undo, and read the record of what it did.
+---
+
+import Figure from '../../../../components/docs/Figure.astro';
+
+A list of 6,000 customers has "Germny", "france" and a few test customers in it. An AI agent can clean that up. In this
+guide you give it the job and stay in charge: small corrections happen at once, large ones wait for you, and everything
+can be undone.
+
+## What you will have
+
+A corrected column, and a list of every change the agent made, with **Undo** beside each one.
+
+<Figure name="agent-fixes-a-column/record" phone alt="The Agent panel, Changes. Write countries with a capital letter: overwrote 1,879 cells, you approved, undone. Correct Germny to Germany: overwrote 238 cells, with the buttons Show and Undo.">Two changes. The first in the list was approved by you and then undone.</Figure>
+
+## What you need
+
+- Alephgrid on your computer: see [Install and first workbook](../../getting-started/).
+- The sample file <a href="../../../samples/customers.csv" download>customers.csv</a> (180 KB). All names are invented.
+- An agent that speaks MCP, for example Claude Code. **Or no agent at all:** you can use our
+  <a href="../../../samples/example-agent.mjs" download>example-agent.mjs</a>, a small script that needs only
+  [Node.js](https://nodejs.org) 18 or later.
+
+:::note
+The "agent" in the pictures is that script. It speaks MCP as an AI agent does, but there is no AI in it: it always does the
+same three tasks. A real agent finds its own way and uses its own words. The rules of Alephgrid are the same for both.
+:::
+
+:::caution
+What a real agent reads goes to the provider of its AI model. Use the sample file for your first try, not your customers.
+:::
+
+## 1. Open the file
+
+Make a new workbook, choose **Data → Get data…**, choose `customers.csv` and press **Add to workbook**.
+
+## 2. Make a key
+
+1. Choose **Connect agent**, at the top right. In a narrow window it is the plug.
+2. Leave **Read and edit** selected. With **Read only** an agent can look, but never change anything.
+3. Choose your agent. For the script, choose **Other**.
+4. Press **Create key**.
+
+<Figure name="agent-fixes-a-column/connect" phone alt="The window Connect your agent. Read and edit is selected. The agent is Other. It shows the address to use, ending in /mcp, and a header with YOUR_KEY. A button says Create key.">For Claude Code, the window shows a command to run once in a terminal.</Figure>
+
+5. Copy the command or the address now. The key starts with `agc_`, is shown only once, and works for 90 days. Whoever has it can
+   do what the agent can do, so treat it like a password.
+
+A key made here opens all your workbooks in the same space. If you use the script, it works on the newest workbook that has a
+Table `customers`.
+
+## 3. A small correction applies at once
+
+Ask your agent:
+
+```text
+In my Alephgrid workbook, the Table customers has the country "Germny". Correct it to "Germany".
+```
+
+Or run the script. Use the address of your Alephgrid, without `/mcp`, and your key:
+
+```sh
+node example-agent.mjs http://127.0.0.1:7878 agc_your_key typo
+```
+
+It answers `applied`. The 238 cells are correct already.
+
+<Figure name="agent-fixes-a-column/small" phone alt="The Table customers. The column country now says Germany where it said Germny. Small blue corners stand in the column.">Blue corners show where an agent wrote.</Figure>
+
+The marks cover the whole stretch from the first changed cell to the last one, so a cell between them may have a mark and still
+be unchanged. **Clear marks**, at the bottom, takes them away.
+
+## 4. A large correction waits for you
+
+Many countries start with a small letter. Ask:
+
+```text
+Write every country in customers with a capital letter.
+```
+
+```sh
+node example-agent.mjs http://127.0.0.1:7878 agc_your_key capitals
+```
+
+Now the answer is `waiting it overwrites 1879 filled cells; up to 1000 apply at once`. Nothing has changed. At the top right the
+agent "needs you". Click it.
+
+<Figure name="agent-fixes-a-column/waiting" phone alt="The Agent panel with a card Needs your decision: Overwrites 1,879 cells in customers!C3:C6000. Agent says: Write countries with a capital letter. A table shows cells before and after, such as poland to Poland. Buttons: Keep cells, and Overwrite 1,879 cells.">The card shows what would change, before it changes.</Figure>
+
+Read the card from top to bottom:
+
+- **What it does**, counted by Alephgrid: 1,879 cells, and where.
+- **What the agent says** about it. This is only its own word.
+- **Why it waits.**
+- **The first five cells**, before and after. **Show in sheet** marks the place in the Table.
+
+Press **Overwrite 1,879 cells** to approve, or **Keep cells** to refuse.
+
+## 5. A deletion always waits
+
+The last 12 customers are called "Test Test". Ask:
+
+```text
+Delete the customers called "Test Test" from customers.
+```
+
+```sh
+node example-agent.mjs http://127.0.0.1:7878 agc_your_key tests
+```
+
+<Figure name="agent-fixes-a-column/delete" phone alt="A card in the Agent panel: Deletes 12 rows. Agent says: Delete the test customers. Deletions always wait for you. Rows 5,990 to 6,001. Buttons: Keep rows, and Delete 12 rows.">Even one row would wait.</Figure>
+
+Before you decide, look at the rows: **Show in sheet**. For this guide, press **Keep rows**. The message says "Rows kept.", and the
+agent can see that you refused.
+
+## 6. Undo, and the record
+
+The panel lists every change that was made: the time, the words of the agent, what it did, and "You approved" when it had to ask.
+
+- **Show** marks the cells.
+- **Undo** takes back that one change. Try it on "Write countries with a capital letter": the countries are small again, and
+  the change stays in the list, crossed out.
+- **Redo**, in the message that appears, brings it back.
+
+A change that you refused is not in this list, because it was never made.
+
+## 7. Stop it, or make the rules stricter
+
+- **Stop**, beside an agent that is working, ends its changes in this workbook. It can still read. **Resume** lets it go on.
+- **Change** opens the rules of this workbook. You can lower the number of 1,000 cells, or choose **Everything waits**. Nobody can
+  raise the number.
+
+<Figure name="agent-fixes-a-column/setting" phone alt="What agents may do here: Edits apply at once, with the number 1000 for filled cells that agents may overwrite in ten minutes, or Everything waits. Buttons Cancel and Save.">The rules are for the workbook, not for one agent.</Figure>
+
+- In the menu **…** of the panel are **Make read only** and **Remove its key**. Alephgrid asks you to confirm, and then it counts
+  at once, in every workbook that the key opens. Remove the key when you are done.
+
+## What applies, what waits, what never happens
+
+The server runs each change, measures it and then decides. What the agent says about it does not count.
+
+**At once**, when it can be undone in one step:
+
+- up to 1,000 filled cells overwritten in ten minutes, by all agents of one person together;
+- up to 1,000,000 empty cells filled, new columns, new sheets and charts.
+
+**Waits for you:**
+
+- every deletion, even of one row;
+- larger overwrites, new names and new types for columns;
+- a formula that could carry data out of the workbook, such as `HYPERLINK`, `IMAGE` or `WEBSERVICE`;
+- anything that a rule or a check of the workbook stops;
+- on a server for a team: every change, until an owner allows direct ones.
+
+**Never:**
+
+- approve its own change, or choose how a change is treated;
+- raise the limits;
+- change anything with a **Read only** key, or after you pressed **Stop**;
+- see a workbook that its key does not cover, or the password of a database.
+
+Every task on this page took less than a second on a laptop with an Apple M2 and 8 GB of memory. A real agent needs longer,
+because its model has to think.
+
+## When something goes wrong
+
+| What you see | What to do |
+|---|---|
+| **Not applied.** "The data changed after Agent prepared this. Nothing was changed. Ask it to try again." | Somebody edited the same cells before you approved. **Copy request** copies the words for the agent |
+| "a person stopped this agent in this workbook; it can read, and it can change things again when they resume it" | Press **Resume** in the panel |
+| `401` and "an agent connection token is required" | The key is wrong, was removed, or is older than 90 days. Make a new one |
+| `403` and "this connection lacks the "propose" scope" | The key only reads. Make a new one with **Read and edit** |
+| `connect ECONNREFUSED` | Alephgrid is not running, or it has another address. Copy the address from **Connect agent** |
+| "Not connected yet" stays in the window | The agent has not called yet. Give it its first task |
+
+## Limits and known issues
+
+- Approve and refuse are for the whole card. You cannot approve half of it.
+- The card shows the first five cells. To check more, refuse, and ask the agent for a new column beside the old one with a formula.
+  That applies at once, and you can compare the two.
+- A model can be wrong. For numbers that matter, ask for formulas, not for values: a formula you can read.
+- The address `127.0.0.1` works only for an agent on the same computer as Alephgrid.
+
+## Next
+
+- [Agents over MCP](../../agents-mcp/): every tool, and the setup for other agents
+- [Which tool for which job](../../which-tool/#let-an-agent-work): when an agent is worth it
+- [Clean a big file](../clean-a-big-file/): the same kind of job, by hand

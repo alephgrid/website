@@ -1,5 +1,197 @@
 [
   {
+    "file": "agent-fixes-a-column/connect-dark.webp",
+    "page": "docs/guides/agent-fixes-a-column",
+    "shows": "The Connect your agent window, before a key is made",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/agent-fixes-a-column.mjs"
+  },
+  {
+    "file": "agent-fixes-a-column/connect-light.webp",
+    "page": "docs/guides/agent-fixes-a-column",
+    "shows": "The Connect your agent window, before a key is made",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/agent-fixes-a-column.mjs"
+  },
+  {
+    "file": "agent-fixes-a-column/connect-phone-dark.webp",
+    "page": "docs/guides/agent-fixes-a-column",
+    "shows": "The Connect your agent window, before a key is made",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/agent-fixes-a-column.mjs"
+  },
+  {
+    "file": "agent-fixes-a-column/connect-phone-light.webp",
+    "page": "docs/guides/agent-fixes-a-column",
+    "shows": "The Connect your agent window, before a key is made",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/agent-fixes-a-column.mjs"
+  },
+  {
+    "file": "agent-fixes-a-column/delete-dark.webp",
+    "page": "docs/guides/agent-fixes-a-column",
+    "shows": "The deletion that waits",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/agent-fixes-a-column.mjs"
+  },
+  {
+    "file": "agent-fixes-a-column/delete-light.webp",
+    "page": "docs/guides/agent-fixes-a-column",
+    "shows": "The deletion that waits",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/agent-fixes-a-column.mjs"
+  },
+  {
+    "file": "agent-fixes-a-column/delete-phone-dark.webp",
+    "page": "docs/guides/agent-fixes-a-column",
+    "shows": "The deletion that waits",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/agent-fixes-a-column.mjs"
+  },
+  {
+    "file": "agent-fixes-a-column/delete-phone-light.webp",
+    "page": "docs/guides/agent-fixes-a-column",
+    "shows": "The deletion that waits",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/agent-fixes-a-column.mjs"
+  },
+  {
+    "file": "agent-fixes-a-column/record-dark.webp",
+    "page": "docs/guides/agent-fixes-a-column",
+    "shows": "The list of changes; one of them is undone",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/agent-fixes-a-column.mjs"
+  },
+  {
+    "file": "agent-fixes-a-column/record-light.webp",
+    "page": "docs/guides/agent-fixes-a-column",
+    "shows": "The list of changes; one of them is undone",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/agent-fixes-a-column.mjs"
+  },
+  {
+    "file": "agent-fixes-a-column/record-phone-dark.webp",
+    "page": "docs/guides/agent-fixes-a-column",
+    "shows": "The list of changes; one of them is undone",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/agent-fixes-a-column.mjs"
+  },
+  {
+    "file": "agent-fixes-a-column/record-phone-light.webp",
+    "page": "docs/guides/agent-fixes-a-column",
+    "shows": "The list of changes; one of them is undone",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/agent-fixes-a-column.mjs"
+  },
+  {
+    "file": "agent-fixes-a-column/setting-dark.webp",
+    "page": "docs/guides/agent-fixes-a-column",
+    "shows": "What agents may do in this workbook",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/agent-fixes-a-column.mjs"
+  },
+  {
+    "file": "agent-fixes-a-column/setting-light.webp",
+    "page": "docs/guides/agent-fixes-a-column",
+    "shows": "What agents may do in this workbook",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/agent-fixes-a-column.mjs"
+  },
+  {
+    "file": "agent-fixes-a-column/setting-phone-dark.webp",
+    "page": "docs/guides/agent-fixes-a-column",
+    "shows": "What agents may do in this workbook",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/agent-fixes-a-column.mjs"
+  },
+  {
+    "file": "agent-fixes-a-column/setting-phone-light.webp",
+    "page": "docs/guides/agent-fixes-a-column",
+    "shows": "What agents may do in this workbook",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/agent-fixes-a-column.mjs"
+  },
+  {
+    "file": "agent-fixes-a-column/small-dark.webp",
+    "page": "docs/guides/agent-fixes-a-column",
+    "shows": "The corrected column with the marks of the agent",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/agent-fixes-a-column.mjs"
+  },
+  {
+    "file": "agent-fixes-a-column/small-light.webp",
+    "page": "docs/guides/agent-fixes-a-column",
+    "shows": "The corrected column with the marks of the agent",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/agent-fixes-a-column.mjs"
+  },
+  {
+    "file": "agent-fixes-a-column/small-phone-dark.webp",
+    "page": "docs/guides/agent-fixes-a-column",
+    "shows": "The corrected column with the marks of the agent",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/agent-fixes-a-column.mjs"
+  },
+  {
+    "file": "agent-fixes-a-column/small-phone-light.webp",
+    "page": "docs/guides/agent-fixes-a-column",
+    "shows": "The corrected column with the marks of the agent",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/agent-fixes-a-column.mjs"
+  },
+  {
+    "file": "agent-fixes-a-column/waiting-dark.webp",
+    "page": "docs/guides/agent-fixes-a-column",
+    "shows": "The change that waits, with the first cells before and after",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/agent-fixes-a-column.mjs"
+  },
+  {
+    "file": "agent-fixes-a-column/waiting-light.webp",
+    "page": "docs/guides/agent-fixes-a-column",
+    "shows": "The change that waits, with the first cells before and after",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/agent-fixes-a-column.mjs"
+  },
+  {
+    "file": "agent-fixes-a-column/waiting-phone-dark.webp",
+    "page": "docs/guides/agent-fixes-a-column",
+    "shows": "The change that waits, with the first cells before and after",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/agent-fixes-a-column.mjs"
+  },
+  {
+    "file": "agent-fixes-a-column/waiting-phone-light.webp",
+    "page": "docs/guides/agent-fixes-a-column",
+    "shows": "The change that waits, with the first cells before and after",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/agent-fixes-a-column.mjs"
+  },
+  {
     "file": "analyze/analyze-dark.webp",
     "page": "docs/analyze",
     "shows": "The Analyze pane and its result: the sum of amount for each region",
