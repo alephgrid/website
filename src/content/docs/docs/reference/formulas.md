@@ -7,7 +7,8 @@ Alephgrid's sheet engine is [IronCalc](https://github.com/ironcalc/IronCalc) (pi
 with a small local compatibility patch). Full Excel parity is a long-term target, not a launch
 claim: this page says exactly what is verified today, what is partial, and what is a known
 gap. The in-app **Formula help** (Shift+F3) searches the same inventory, with availability
-filters and per-function evidence.
+filters and per-function evidence. The [function reference](../functions/) has the same
+inventory by category, with a page for each reviewed function.
 
 ## The catalog
 
@@ -30,7 +31,7 @@ official function references:
   criteria, error handling and lazy `IF` branches, text and Unicode cases, signed rounding,
   and leap days. Expected values are derived independently (the documented Excel rule),
   never copied from the engine's own output.
-- The **526 entries without a reviewed signature** are explicitly marked "Signature not yet reviewed" in
+- The **522 entries without a reviewed signature** are explicitly marked "Signature not yet reviewed" in
   the help and are excluded from autocomplete. A registered name is not a parity claim.
 
 A passing case certifies that input only. Not yet covered: locale-specific parsing, the 1904
@@ -60,8 +61,8 @@ Six differences from the documented Excel rule were found and fixed in the local
 
 The `TEXTJOIN` scalar empty-string behavior is an Alephgrid contract pending independent
 Excel comparison. The `XLOOKUP` fix covers one-dimensional inline lookup arrays with equally
-shaped results; multi-column result spills remain outside the patch. The patch has not yet
-been sent upstream.
+shaped results. `XLOOKUP` also returns whole rows or columns of the return range. The patch has
+not yet been sent upstream.
 
 ## Known gaps
 
