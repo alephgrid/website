@@ -1,11 +1,12 @@
 ---
 import SiteLayout from '../components/SiteLayout.astro';
 import { url, repo } from '../data/nav';
+import releases from '../data/releases.json';
 
 const rows = [
   ['Install', '/install/', 'One command, or a download'],
   ['Getting started', '/docs/getting-started/', 'Install, import a file, write a formula'],
-  ['Releases', '/releases/', 'What is in 0.5.1, and what came before'],
+  ['Releases', '/releases/', `What is in ${releases.current.version}, and what came before`],
   ['Blog', '/blog/', 'Notes from the project'],
 ];
 ---
