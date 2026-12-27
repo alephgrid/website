@@ -1,27 +1,41 @@
-// The documentation the server answers from, and its three tools. Everything comes from docs-index.json, which
-// src/integrations/docs-index.mjs writes at build time. No tool fetches an address that a caller sent.
+import { wordFile } from '../lib/word-file.mjs';
+
+// The documentation the server answers from, and its three tools. Everything comes from files of this site: those
+// in docs-index/, which src/integrations/docs-index.mjs writes at build time and describes, and the Markdown twins.
+// No tool fetches an address that a caller sent.
+//
+// A request may use little computing time (10 ms on Cloudflare's free plan), so the long files stay text and
+// only the lines that a request needs are parsed.
 
 /** [level, id, words, position in the text, whether the page has that id] */
 type Heading = [level: number, id: string, words: string, start: number, linked: boolean];
-type Page = { path: string; title: string; description: string; group: string; headings: Heading[]; text: string };
-export type Index = { site: string; version: string; groups: string[]; pages: Page[] };
+type Page = [path: string, title: string, description: string, group: string, headings: Heading[]];
+export type About = { site: string; version: string; groups: string[] };
+/** Reads a text file of this site, by its path. */
+export type Read = (path: string) => Promise<string>;
 
 type Result = { content: { type: 'text'; text: string }[]; isError: boolean };
 type Args = Record<string, unknown>;
 
 const MAX_QUERY = 200;
 const MAX_TERMS = 12;
+/** How many of them count. The rarest do: the others say least and take the most time. */
+const SCORED_TERMS = 6;
 const MAX_RESULTS = 20;
 const MAX_PATH = 300;
 /** Characters of a page in one answer. */
 const PART = 15_000;
 const EXCERPT = 280;
 
+export const FOLDER = '/docs-index/';
+export const ABOUT = `${FOLDER}about.json`;
+const PAGES = `${FOLDER}pages.txt`;
+
 const answer = (text: string): Result => ({ content: [{ type: 'text', text }], isError: false });
 /** A mistake that the caller can correct. The text never repeats what was sent. */
 const mistake = (text: string): Result => ({ content: [{ type: 'text', text }], isError: true });
 
-export const tools = (index: Index) => {
+export const tools = (about: About) => {
   const annotations = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false };
   return [
     {
@@ -51,7 +65,7 @@ export const tools = (index: Index) => {
             type: 'string',
             minLength: 1,
             maxLength: MAX_PATH,
-            description: `A path from search_docs or list_pages, such as /docs/teams/, or the full address of a page on ${index.site}.`,
+            description: `A path from search_docs or list_pages, such as /docs/teams/, or the full address of a page on ${about.site}.`,
           },
           section: { type: 'string', minLength: 1, maxLength: MAX_PATH, description: 'A heading of the page, or its id, such as history-and-undo.' },
           offset: { type: 'integer', minimum: 0, default: 0, description: 'The character to start from, within the page or the section.' },
@@ -67,7 +81,7 @@ export const tools = (index: Index) => {
       description: 'Lists every page with its path, title and description, in the groups of the documentation sidebar.',
       inputSchema: {
         type: 'object',
-        properties: { section: { type: 'string', enum: index.groups, description: 'Only this group.' } },
+        properties: { section: { type: 'string', enum: about.groups, description: 'Only this group.' } },
         additionalProperties: false,
       },
       annotations,
@@ -76,14 +90,14 @@ export const tools = (index: Index) => {
 };
 
 /** Runs a tool. Undefined when there is no tool of that name. */
-export function callTool(index: Index, name: string, args: Args): Result | undefined {
-  const tool = tools(index).find((known) => known.name === name);
+export async function callTool(about: About, read: Read, name: string, args: Args): Promise<Result | undefined> {
+  const tool = tools(about).find((known) => known.name === name);
   if (!tool) return undefined;
   const known = Object.keys(tool.inputSchema.properties);
   if (Object.keys(args).some((key) => !known.includes(key))) return mistake(`Unknown argument. ${name} takes: ${known.join(', ')}.`);
-  if (name === 'search_docs') return searchDocs(index, args);
-  if (name === 'read_page') return readPage(index, args);
-  return listPages(index, args);
+  if (name === 'search_docs') return searchDocs(about, read, args);
+  if (name === 'read_page') return readPage(about, read, args);
+  return listPages(about, read, args);
 }
 
 const isText = (value: unknown, max: number): value is string => typeof value === 'string' && value.trim() !== '' && value.length <= max;
@@ -98,150 +112,178 @@ const isWord = (text: string, at: number) => {
   return (code >= 97 && code <= 122) || (code >= 48 && code <= 57) || code === 95 || (code >= 0xc0 && code < 0x2000);
 };
 
-/** The words to look for, with simple endings cut, so that "imports" finds "import" and "importing". */
-function terms(query: string): string[] {
-  const words = query.toLowerCase().match(/[\p{L}\p{N}_]+/gu) ?? [];
+type Term = { word: string; stem: string };
+
+/** The words to look for, and each without a simple ending, so that "imports" finds "import" and "importing". */
+function terms(query: string): Term[] {
+  const words = [...new Set(query.toLowerCase().match(/[\p{L}\p{N}_]+/gu) ?? [])];
   const telling = words.filter((word) => !common.has(word));
-  const cut = (telling.length ? telling : words).map((word) => {
-    if (word.length > 6) return word.replace(/(?:ing|ed|es|s)$/, '');
-    return word.length > 3 ? word.replace(/([^s])s$/, '$1') : word;
+  return (telling.length ? telling : words).slice(0, MAX_TERMS).map((word) => {
+    if (word.length > 6) return { word, stem: word.replace(/(?:ing|ed|es|s)$/, '') };
+    return { word, stem: word.length > 3 ? word.replace(/([^s])s$/, '$1') : word };
   });
-  return [...new Set(cut)].slice(0, MAX_TERMS);
 }
 
-/** How often a word stands in a text. Words that only start with it count half. */
-function count(text: string, term: string): number {
-  let total = 0;
-  for (let at = text.indexOf(term); at >= 0; at = text.indexOf(term, at + term.length)) {
-    if (isWord(text, at - 1)) continue;
-    if (!isWord(text, at + term.length)) total += 1;
-    else if (term.length > 2) total += 0.5;
+/** What one page has of the words: points for the title and description, and for each section, by word. */
+type Found = { about: number[]; sections: Map<number, { head: number; count: number }[]> };
+
+/** The places of a word, as text, from its file. Other words with its stem count half. The lines are sorted. */
+function places(words: string, { word, stem }: Term): { share: number; text: string }[] {
+  const start = stem.length > 2 ? stem : `${word}\t`;
+  const lines = [];
+  let at = words.startsWith(start) ? 0 : words.indexOf(`\n${start}`) + 1;
+  while (words.startsWith(start, at)) {
+    const tab = words.indexOf('\t', at);
+    const end = words.indexOf('\n', tab);
+    lines.push({ share: words.slice(at, tab) === word ? 1 : 0.5, text: words.slice(tab + 1, end) });
+    at = end + 1;
   }
-  return total;
+  return lines;
 }
 
-type Section = { heading?: Heading; words: string; start: number; text: string };
-type Prepared = { page: Page; title: string; description: string; sections: Section[] };
-const prepared = new WeakMap<Index, Prepared[]>();
-
-/** Every page cut at its headings, in lower case. Made once for each index. */
-function prepare(index: Index): Prepared[] {
-  let pages = prepared.get(index);
-  if (!pages) {
-    pages = index.pages.map((page) => {
-      const starts: (Heading | undefined)[] = [undefined, ...page.headings];
-      return {
-        page,
-        title: page.title.toLowerCase(),
-        description: page.description.toLowerCase(),
-        sections: starts.map((heading, i) => {
-          const start = heading?.[3] ?? 0;
-          return { heading, words: heading?.[2].toLowerCase() ?? '', start, text: page.text.slice(start, starts[i + 1]?.[3]).toLowerCase() };
-        }),
-      };
-    });
-    prepared.set(index, pages);
+/** Adds the places of the word with number i to `found`, and returns how many pages have it. */
+function add(lines: ReturnType<typeof places>, i: number, found: Map<number, Found>): number {
+  const pages = new Set<number>();
+  for (const { share, text } of lines) {
+    const numbers = JSON.parse(`[${text}]`) as number[];
+    for (let at = 0; at < numbers.length; ) {
+      const page = numbers[at]!;
+      const flags = numbers[at + 1]!;
+      const end = at + 3 + 2 * numbers[at + 2]!;
+      pages.add(page);
+      let here = found.get(page);
+      if (!here) found.set(page, (here = { about: [], sections: new Map() }));
+      here.about[i] = Math.max(here.about[i] ?? 0, share * ((flags & 1 ? 10 : 0) + (flags & 2 ? 3 : 0)));
+      for (at += 3; at < end; at += 2) {
+        const number = numbers[at]! >> 1;
+        let section = here.sections.get(number);
+        if (!section) here.sections.set(number, (section = []));
+        const sum = (section[i] ??= { head: 0, count: 0 });
+        if (numbers[at]! & 1) sum.head = Math.max(sum.head, share);
+        sum.count += share * numbers[at + 1]!;
+      }
+    }
   }
-  return pages;
+  return pages.size;
 }
 
-function searchDocs(index: Index, { query, limit = 5 }: Args): Result {
+/** The line of the page whose address ends in the words of the query: /docs/reference/functions/date/ for "DATE function". */
+function namedPage(query: string, lines: string[]): number {
+  const words = query.toLowerCase().match(/[\p{L}\p{N}_]+/gu) ?? [];
+  const name = (some: string[]) => (some.length ? lines.findIndex((line) => line.startsWith(`/${some.join('-')}/",`, line.indexOf('/",') - some.join('-').length - 1)) : -1);
+  const whole = name(words);
+  return whole >= 0 ? whole : name(words.filter((word) => !['excel', 'formula', 'function'].includes(word)));
+}
+
+async function searchDocs(about: About, read: Read, { query, limit = 5 }: Args): Promise<Result> {
   if (!isText(query, MAX_QUERY)) return mistake(`query must be text of 1 to ${MAX_QUERY} characters.`);
   if (!isCount(limit, 1, MAX_RESULTS)) return mistake(`limit must be a whole number from 1 to ${MAX_RESULTS}.`);
   const wanted = terms(query);
   if (!wanted.length) return mistake('query must contain at least one letter or number.');
 
-  const pages = prepare(index);
+  const [list, ...files] = await Promise.all([read(PAGES), ...wanted.map(({ word }) => read(FOLDER + wordFile(word)))]);
+  const lines = list.split('\n');
+  const size = (found: ReturnType<typeof places>) => found.reduce((sum, { text }) => sum + text.length, 0);
+  // A word that no page has counts too: it lowers every page alike.
+  const scored = wanted.map((term, i) => places(files[i]!, term)).sort((a, b) => size(a) - size(b)).slice(0, SCORED_TERMS);
+  const found = new Map<number, Found>();
   // A word that few pages use says more than one that all of them use.
-  const weights = wanted.map((term) => {
-    const used = pages.filter(({ title, sections }) => count(title, term) || sections.some(({ text }) => count(text, term))).length;
-    return Math.log(1 + pages.length / (1 + used));
-  });
+  const weights = scored.map((places, i) => Math.log(1 + lines.length / (1 + add(places, i, found))));
 
-  const hits = pages.flatMap(({ page, title, description, sections }) => {
-    const about = wanted.map((term) => 10 * Math.min(1, count(title, term)) + 3 * Math.min(1, count(description, term)));
-    let best: { score: number; section: Section } | undefined;
-    for (const section of sections) {
+  const named = namedPage(query, lines);
+
+  const hits = [...found].map(([number, { about: points, sections }]) => {
+    let best = { score: 0, section: 0 };
+    for (const section of new Set([0, ...sections.keys()])) {
+      const has = sections.get(section);
       let score = 0;
-      let found = 0;
-      wanted.forEach((term, i) => {
-        const here = 8 * Math.min(1, count(section.words, term)) + 2 * Math.log2(1 + count(section.text, term));
-        if (here || about[i]) found += 1;
-        score += weights[i]! * (here + about[i]!);
+      let matched = 0;
+      weights.forEach((weight, i) => {
+        const here = 8 * (has?.[i]?.head ?? 0) + 2 * Math.log2(1 + (has?.[i]?.count ?? 0)) + (points[i] ?? 0);
+        if (here) matched += 1;
+        score += weight * here;
       });
       // Sections with all the words come before those that repeat one of them.
-      score *= (found / wanted.length) ** 2;
-      if (score > 0 && (!best || score > best.score)) best = { score, section };
+      score *= (matched / scored.length) ** 2;
+      if (score > best.score) best = { score, section };
     }
-    return best ? [{ page, ...best }] : [];
+    return { number, section: best.section, score: number === named ? Infinity : best.score };
   });
-  hits.sort((a, b) => b.score - a.score || (a.page.path < b.page.path ? -1 : 1));
-
+  hits.sort((a, b) => (a.score === b.score ? a.number - b.number : b.score - a.score));
   if (!hits.length) return answer('Nothing found. Try other or fewer words, or call list_pages to see every page.');
-  const list = hits.slice(0, limit).map(({ page, section }, i) => {
-    const { heading } = section;
+
+  const results = hits.slice(0, limit).map(async ({ number, section }, i) => {
+    const page = JSON.parse(lines[number]!) as Page;
+    const [path, title, , , headings] = page;
+    const heading = headings[section - 1];
+    const text = (await readTwin(read, page)).slice(heading?.[3] ?? 0, headings[section]?.[3]);
     return [
-      `${i + 1}. ${page.title}`,
-      `   path: ${page.path}`,
+      `${i + 1}. ${title}`,
+      `   path: ${path}`,
       ...(heading ? [`   section: ${heading[2]} (${heading[1]})`] : []),
-      `   url: ${address(index, page, heading)}`,
-      `   excerpt: ${excerpt(page, section, wanted)}`,
+      `   url: ${address(about, page, heading)}`,
+      `   excerpt: ${excerpt(heading ? text.slice(text.indexOf('\n') + 1) : text, wanted)}`,
     ].join('\n');
   });
-  return answer(list.join('\n\n'));
+  return answer((await Promise.all(results)).join('\n\n'));
 }
 
-const address = (index: Index, page: Page, heading?: Heading) => `${index.site}${page.path}${heading?.[4] ? `#${heading[1]}` : ''}`;
+const address = (about: About, [path]: Page, heading?: Heading) => `${about.site}${path}${heading?.[4] ? `#${heading[1]}` : ''}`;
 
 /** The words around the first match in a section, on one line. */
-function excerpt(page: Page, section: Section, wanted: string[]): string {
-  const bodyStart = section.heading ? Math.max(0, section.text.indexOf('\n')) : 0;
-  const body = section.text.slice(bodyStart);
-  const first = Math.min(...wanted.map((term) => body.indexOf(term)).filter((at) => at >= 0), body.length);
-  const from = first === body.length ? 0 : Math.max(0, first - 80);
-  const start = section.start + bodyStart + from;
-  const end = Math.min(start + EXCERPT, section.start + section.text.length);
-  let text = page.text.slice(start, end);
+function excerpt(section: string, wanted: Term[]): string {
+  const lower = section.toLowerCase();
+  const first = Math.min(...wanted.map(({ stem }) => lower.indexOf(stem)).filter((at) => at >= 0), section.length);
+  const from = first === section.length ? 0 : Math.max(0, first - 80);
+  let text = section.slice(from, from + EXCERPT);
   if (from > 0) text = text.replace(/^\S*\s/, '… ');
-  if (end < section.start + section.text.length) text = text.replace(/\s\S*$/, ' …');
+  if (from + EXCERPT < section.length) text = text.replace(/\s\S*$/, ' …');
   return text.replace(/\s+/g, ' ').trim();
 }
 
 // Reading
 
+/** The Markdown twin of a page, whose address src/lib/markdown-path.mjs describes. The headings count from its start. */
+const readTwin = async (read: Read, [path]: Page) => (await read(path === '/' ? '/index.md' : `${path.slice(0, -1)}.md`)).trim();
+
 /** The page a path or an address of this site names. Only compared with the known pages, never fetched. */
-function findPage(index: Index, given: string): { page: Page; id: string } | undefined {
+function findPage(about: About, list: string, given: string): { page: Page; id: string } | undefined {
   let url: URL;
   try {
-    url = new URL(given.trim(), `${index.site}/`);
+    url = new URL(given.trim(), `${about.site}/`);
   } catch {
     return undefined;
   }
-  const own = new URL(index.site).hostname;
+  const own = new URL(about.site).hostname;
   if (!/^https?:$/.test(url.protocol) || (url.hostname !== own && url.hostname !== `www.${own}`)) return undefined;
   const path = `${url.pathname.replace(/(?:\/index)?(?:\.md|\.html)$/, '').replace(/\/+$/, '')}/`;
-  const page = index.pages.find((known) => known.path === path);
-  return page && { page, id: url.hash.slice(1) };
+  const start = `[${JSON.stringify(path)},`;
+  const at = list.startsWith(start) ? 0 : list.indexOf(`\n${start}`) + 1;
+  if (!list.startsWith(start, at)) return undefined;
+  const end = list.indexOf('\n', at);
+  return { page: JSON.parse(list.slice(at, end < 0 ? undefined : end)) as Page, id: url.hash.slice(1) };
 }
 
-function readPage(index: Index, { path, section, offset = 0 }: Args): Result {
+async function readPage(about: About, read: Read, { path, section, offset = 0 }: Args): Promise<Result> {
   if (!isText(path, MAX_PATH)) return mistake(`path must be text of 1 to ${MAX_PATH} characters, such as /docs/teams/.`);
   if (section !== undefined && !isText(section, MAX_PATH)) return mistake(`section must be text of 1 to ${MAX_PATH} characters.`);
   if (!isCount(offset, 0, Number.MAX_SAFE_INTEGER)) return mistake('offset must be a whole number, 0 or more.');
-  const found = findPage(index, path);
-  if (!found) return mistake(`There is no such page on ${index.site}. Call list_pages for every path, or search_docs to find one.`);
+  const found = findPage(about, await read(PAGES), path);
+  if (!found) return mistake(`There is no such page on ${about.site}. Call list_pages for every path, or search_docs to find one.`);
 
   const { page } = found;
+  const [, title, , , headings] = page;
   const wanted = (section ?? found.id).trim().replace(/^#+\s*/, '').toLowerCase();
-  const at = wanted ? page.headings.findIndex(([, id, words]) => id === wanted || words.toLowerCase() === wanted) : -1;
+  const at = wanted ? headings.findIndex(([, id, words]) => id === wanted || words.toLowerCase() === wanted) : -1;
   if (section !== undefined && at < 0) {
-    const names = page.headings.map(([, id, words]) => `- ${words} (${id})`);
+    const names = headings.map(([, id, words]) => `- ${words} (${id})`);
     return mistake(names.length ? `This page has no such section. Its sections:\n${names.join('\n')}` : 'This page has no sections. Leave section out.');
   }
 
-  const heading = page.headings[at];
-  const next = heading && page.headings.slice(at + 1).find(([level]) => level <= heading[0]);
-  const text = heading ? page.text.slice(heading[3], next?.[3]).trim() : page.text;
+  const heading = headings[at];
+  const next = heading && headings.slice(at + 1).find(([level]) => level <= heading[0]);
+  const whole = await readTwin(read, page);
+  const text = heading ? whole.slice(heading[3], next?.[3]).trim() : whole;
   if (offset > 0 && offset >= text.length) return mistake(`offset is past the end: there are ${text.length} characters.`);
 
   let end = Math.min(offset + PART, text.length);
@@ -249,21 +291,22 @@ function readPage(index: Index, { path, section, offset = 0 }: Args): Result {
     const line = text.lastIndexOf('\n', end);
     if (line > offset + PART / 2) end = line + 1;
   }
-  const about = [
-    `Title: ${page.title}`,
-    `URL: ${address(index, page, heading)}`,
+  const head = [
+    `Title: ${title}`,
+    `URL: ${address(about, page, heading)}`,
     ...(offset > 0 || end < text.length ? [`Characters: ${offset} to ${end} of ${text.length}`] : []),
     ...(end < text.length ? [`More: call read_page again with the same path${heading ? ' and section' : ''} and offset ${end}`] : []),
   ];
-  return answer(`${about.join('\n')}\n\n---\n\n${text.slice(offset, end)}`);
+  return answer(`${head.join('\n')}\n\n---\n\n${text.slice(offset, end)}`);
 }
 
-function listPages(index: Index, { section }: Args): Result {
-  if (section !== undefined && !index.groups.includes(section as string)) return mistake(`section must be one of: ${index.groups.join(', ')}.`);
-  const groups = section === undefined ? index.groups : [section as string];
+async function listPages(about: About, read: Read, { section }: Args): Promise<Result> {
+  if (section !== undefined && !about.groups.includes(section as string)) return mistake(`section must be one of: ${about.groups.join(', ')}.`);
+  const groups = section === undefined ? about.groups : [section as string];
+  const all = (await read(PAGES)).split('\n').map((line) => JSON.parse(line) as Page);
   const lists = groups.map((group) => {
-    const pages = index.pages.filter((page) => page.group === group);
-    return `## ${group}\n\n${pages.map(({ path, title, description }) => `- ${path}: ${title}. ${description}`).join('\n')}`;
+    const pages = all.filter((page) => page[3] === group);
+    return `## ${group}\n\n${pages.map(([path, title, description]) => `- ${path}: ${title}. ${description}`).join('\n')}`;
   });
   return answer(lists.join('\n\n'));
 }

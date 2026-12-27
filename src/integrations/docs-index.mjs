@@ -1,12 +1,22 @@
-// Runs after the build, on the files in dist. Writes docs-index.json: the text of every docs page, blog post
-// and marketing page, for the documentation MCP server (src/worker/). The text is that of the Markdown twins,
-// so markdown-twins.mjs must run first.
-import { readdir, readFile, writeFile } from 'node:fs/promises';
+// Runs after the build, on the files in dist. Writes what the documentation MCP server (src/worker/) searches,
+// for every docs page, blog post and marketing page. The words are those of the Markdown twins, so
+// markdown-twins.mjs must run first. The page text is not repeated: the server reads the twins.
+//
+// Cloudflare gives a request little computing time, so the work is done here. The .txt files have one entry on
+// each line, and the server reads only the files, and parses only the lines, that it needs:
+//   docs-index/about.json  the site, the version and the groups of pages
+//   docs-index/pages.txt   a page: [path, title, description, group, headings]
+//   docs-index/a.txt       the words that start with a; 0.txt has those with a digit and _.txt the rest.
+//                          A word, a tab, and where it stands: for each page its number (its line in pages.txt),
+//                          1 if in the title plus 2 if in the description, how many sections follow, and for each
+//                          section twice its number, plus 1 if in the heading, and how often it stands in the text
+import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
 import GithubSlugger from 'github-slugger'; // comes with Astro, which makes the ids of the docs headings with it
 import { pages } from '../data/pages.mjs';
 import releases from '../data/releases.json' with { type: 'json' };
 import { sidebar } from '../data/sidebar.mjs';
 import { markdownPath } from '../lib/markdown-path.mjs';
+import { wordFile } from '../lib/word-file.mjs';
 
 /** The words of a heading, without Markdown signs. */
 const plain = (/** @type {string} */ text) =>
@@ -40,6 +50,47 @@ function headings(text, html) {
     position += line.length + 1;
   }
   return found;
+}
+
+const wordsOf = (/** @type {string} */ text) => text.toLowerCase().match(/[\p{L}\p{N}_]+/gu) ?? [];
+
+/**
+ * The files of words, by name.
+ * @param {{ title: string, description: string, headings: ReturnType<typeof headings>, text: string }[]} all
+ */
+function words(all) {
+  /** @type {Map<string, Map<number, { about: number, sections: Map<number, { head: number, count: number }> }>>} */
+  const found = new Map();
+  all.forEach(({ title, description, headings, text }, number) => {
+    const at = (/** @type {string} */ word) => {
+      if (!found.has(word)) found.set(word, new Map());
+      const pages = /** @type {NonNullable<ReturnType<typeof found.get>>} */ (found.get(word));
+      if (!pages.has(number)) pages.set(number, { about: 0, sections: new Map() });
+      return /** @type {NonNullable<ReturnType<typeof pages.get>>} */ (pages.get(number));
+    };
+    for (const word of wordsOf(title)) at(word).about |= 1;
+    for (const word of wordsOf(description)) at(word).about |= 2;
+    // Section 0 is what stands before the first heading.
+    const starts = [0, ...headings.map(([, , , start]) => start)];
+    starts.forEach((start, i) => {
+      const section = (/** @type {string} */ word) => {
+        const { sections } = at(word);
+        if (!sections.has(i)) sections.set(i, { head: 0, count: 0 });
+        return /** @type {{ head: number, count: number }} */ (sections.get(i));
+      };
+      for (const word of wordsOf(text.slice(start, starts[i + 1]))) section(word).count += 1;
+      if (i > 0) for (const word of wordsOf(headings[i - 1][2])) section(word).head = 1;
+    });
+  });
+  /** @type {Record<string, string>} */
+  const files = Object.fromEntries([...'abcdefghijklmnopqrstuvwxyz0_'].map((sign) => [wordFile(sign), '']));
+  for (const [word, pages] of [...found].sort(([a], [b]) => (a < b ? -1 : 1))) {
+    const places = [...pages].flatMap(([number, { about, sections }]) => [
+      number, about, sections.size, ...[...sections].flatMap(([i, { head, count }]) => [i * 2 + head, count]),
+    ]);
+    files[wordFile(word)] += `${word}\t${places}\n`;
+  }
+  return files;
 }
 
 /**
@@ -81,19 +132,21 @@ export default function docsIndex({ site }) {
           }
         };
         for (const { label, items } of sidebar) walk(items, label, false);
-        const index = {
-          site: new URL(site).origin,
-          version: releases.current.version,
-          groups: [...groups, 'Blog', 'Website'],
-          pages: await Promise.all([
-            ...listed.map(({ group, slug }) => page(group, `/${slug}/`)),
-            ...posts.map((file) => page('Blog', `/blog/${file.slice(0, -3)}/`)),
-            ...Object.values(pages).map((about) => page('Website', about.path, about)),
-          ]),
+        const about = { site: new URL(site).origin, version: releases.current.version, groups: [...groups, 'Blog', 'Website'] };
+        const all = await Promise.all([
+          ...listed.map(({ group, slug }) => page(group, `/${slug}/`)),
+          ...posts.map((file) => page('Blog', `/blog/${file.slice(0, -3)}/`)),
+          ...Object.values(pages).map((known) => page('Website', known.path, known)),
+        ]);
+        const files = {
+          'about.json': JSON.stringify(about),
+          'pages.txt': all.map(({ path, title, description, group, headings }) => JSON.stringify([path, title, description, group, headings])).join('\n'),
+          ...words(all),
         };
-        const json = JSON.stringify(index);
-        await writeFile(new URL('docs-index.json', dir), json);
-        logger.info(`docs-index.json: ${index.pages.length} pages, ${Math.round(Buffer.byteLength(json) / 1024)} KB`);
+        await mkdir(new URL('docs-index/', dir), { recursive: true });
+        for (const [name, text] of Object.entries(files)) await writeFile(new URL(`docs-index/${name}`, dir), text);
+        const size = Object.values(files).reduce((sum, text) => sum + Buffer.byteLength(text), 0);
+        logger.info(`docs-index: ${all.length} pages, ${Object.keys(files).length} files, ${Math.round(size / 1024)} KB`);
       },
     },
   };

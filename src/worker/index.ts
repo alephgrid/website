@@ -6,7 +6,7 @@
 //   https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/streamable-http
 // - 2025-03-26 to 2025-11-25, where a client starts with initialize. No session id is given out,
 //   which those versions allow, so each request is answered on its own here too.
-import { callTool, tools, type Index } from './docs';
+import { ABOUT, callTool, FOLDER, tools, type About, type Read } from './docs';
 
 type Env = {
   ASSETS: { fetch(request: Request | string): Promise<Response> };
@@ -38,7 +38,7 @@ const serverInfo = {
   version: '1.0.0', // of this server; also in public/.well-known/mcp/docs-server.json
   websiteUrl: 'https://alephgrid.dev/docs/docs-mcp/',
 };
-const instructions = ({ version }: Index) =>
+const instructions = ({ version }: About) =>
   `The public documentation of Alephgrid, an open-source spreadsheet for large data. It covers the docs, the blog and the web pages of alephgrid.dev, and describes version ${version}. Start with search_docs, then read_page. This server only reads documentation: it cannot see or change any workbook. To work with workbooks, connect to the MCP server inside a running Alephgrid; /docs/agents-mcp/ explains how.`;
 
 // Any website may call this server: it holds only public text, asks for no credentials and never varies its
@@ -110,9 +110,10 @@ async function serve(request: Request, env: Env): Promise<Response> {
     return send(400, failure(PARSE_ERROR, 'The body is not valid JSON'));
   }
 
-  const index = await loadIndex(env);
+  const read = reader(env);
+  const about = JSON.parse(await read(ABOUT)) as About;
   if (!Array.isArray(message)) {
-    const { status, body } = handle(message, request.headers, index);
+    const { status, body } = await handle(message, request.headers, about, read);
     return send(status, body);
   }
   if ((request.headers.get('MCP-Protocol-Version') ?? BATCHES) !== BATCHES) {
@@ -121,11 +122,12 @@ async function serve(request: Request, env: Env): Promise<Response> {
   if (message.length < 1 || message.length > MAX_BATCH) {
     return send(400, failure(INVALID_REQUEST, `A batch may have 1 to ${MAX_BATCH} messages`));
   }
-  const replies = message.flatMap((item) => {
+  const replies: Fields[] = [];
+  for (const item of message) {
     const alone = isObject(item) && item.method === 'initialize';
-    const { body } = alone ? { body: failure(INVALID_REQUEST, 'initialize cannot be part of a batch', item.id) } : handle(item, request.headers, index);
-    return body ? [body] : [];
-  });
+    const { body } = alone ? { body: failure(INVALID_REQUEST, 'initialize cannot be part of a batch', item.id) } : await handle(item, request.headers, about, read);
+    if (body) replies.push(body);
+  }
   return replies.length ? send(200, replies) : send(202);
 }
 
@@ -149,20 +151,21 @@ async function readBody(request: Request): Promise<string | undefined> {
   }
 }
 
-/** Kept while the Worker stays in memory. A new deployment starts new Workers with their own index. */
-let loaded: Index | undefined;
+/** The files of docs-index/, kept while the Worker stays in memory. A new deployment starts new Workers with their own. */
+const kept = new Map<string, string>();
 
-async function loadIndex(env: Env): Promise<Index> {
-  if (!loaded) {
-    const response = await env.ASSETS.fetch('https://assets.local/docs-index.json');
-    if (!response.ok) throw new Error('docs-index.json is missing');
-    loaded = (await response.json()) as Index;
-  }
-  return loaded;
-}
+const reader = (env: Env): Read => async (path) => {
+  const known = kept.get(path);
+  if (known !== undefined) return known;
+  const response = await env.ASSETS.fetch(`https://assets.local${path}`);
+  if (!response.ok) throw new Error('A file of the site is missing');
+  const text = await response.text();
+  if (path.startsWith(FOLDER)) kept.set(path, text);
+  return text;
+};
 
 /** Answers one message. A reply without a body is an accepted notification. */
-function handle(message: unknown, headers: Headers, index: Index): Reply {
+async function handle(message: unknown, headers: Headers, about: About, read: Read): Promise<Reply> {
   if (!isObject(message) || message.jsonrpc !== '2.0' || typeof message.method !== 'string') {
     return { status: 400, body: failure(INVALID_REQUEST, 'Not a JSON-RPC 2.0 request', isObject(message) ? message.id : undefined) };
   }
@@ -183,7 +186,7 @@ function handle(message: unknown, headers: Headers, index: Index): Reply {
       protocolVersion: LEGACY.includes(asked) ? asked : LEGACY[0],
       capabilities: { tools: {} },
       serverInfo,
-      instructions: instructions(index),
+      instructions: instructions(about),
     });
   }
 
@@ -218,17 +221,17 @@ function handle(message: unknown, headers: Headers, index: Index): Reply {
     );
 
   if (method === 'server/discover' && modern) {
-    return complete({ supportedVersions: [MODERN, ...LEGACY], capabilities: { tools: {} }, instructions: instructions(index) }, true);
+    return complete({ supportedVersions: [MODERN, ...LEGACY], capabilities: { tools: {} }, instructions: instructions(about) }, true);
   }
   if (method === 'ping' && !modern) return complete({});
   if (method === 'tools/list') {
     if (params.cursor !== undefined) return fail(modern ? 400 : 200, INVALID_PARAMS, 'Invalid cursor: the list has one page');
-    return complete({ tools: tools(index) }, true);
+    return complete({ tools: tools(about) }, true);
   }
   if (method === 'tools/call') {
     const args = params.arguments ?? {};
     if (typeof params.name !== 'string' || !isObject(args)) return fail(modern ? 400 : 200, INVALID_PARAMS, 'name must be a string and arguments an object');
-    const called = callTool(index, params.name, args);
+    const called = await callTool(about, read, params.name, args);
     return called ? complete(called) : fail(modern ? 400 : 200, INVALID_PARAMS, 'Unknown tool. Call tools/list for the names.');
   }
   return fail(modern ? 404 : 200, METHOD_NOT_FOUND, 'Method not found');
