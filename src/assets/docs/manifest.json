@@ -208,6 +208,70 @@
     "script": "scripts/docs-captures/enter-data.mjs"
   },
   {
+    "file": "format-cells/border-dark.webp",
+    "page": "docs/tools/format-cells",
+    "shows": "The Border tab of Format cells, with a double line on the top edge",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/format-cells.mjs"
+  },
+  {
+    "file": "format-cells/border-light.webp",
+    "page": "docs/tools/format-cells",
+    "shows": "The Border tab of Format cells, with a double line on the top edge",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/format-cells.mjs"
+  },
+  {
+    "file": "format-cells/number-dark.webp",
+    "page": "docs/tools/format-cells",
+    "shows": "The Number tab of Format cells, with a preview of the active cell",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/format-cells.mjs"
+  },
+  {
+    "file": "format-cells/number-light.webp",
+    "page": "docs/tools/format-cells",
+    "shows": "The Number tab of Format cells, with a preview of the active cell",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/format-cells.mjs"
+  },
+  {
+    "file": "format-cells/result-dark.webp",
+    "page": "docs/tools/format-cells",
+    "shows": "The budget with a filled header, currency and a double line over the total",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/format-cells.mjs"
+  },
+  {
+    "file": "format-cells/result-light.webp",
+    "page": "docs/tools/format-cells",
+    "shows": "The budget with a filled header, currency and a double line over the total",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/format-cells.mjs"
+  },
+  {
+    "file": "format-cells/styles-dark.webp",
+    "page": "docs/tools/format-cells",
+    "shows": "The Cell styles dialog",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/format-cells.mjs"
+  },
+  {
+    "file": "format-cells/styles-light.webp",
+    "page": "docs/tools/format-cells",
+    "shows": "The Cell styles dialog",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/format-cells.mjs"
+  },
+  {
     "file": "functions/margin-dark.webp",
     "page": "docs/functions",
     "shows": "The function MARGIN in the editor, tried with 100 and 60",

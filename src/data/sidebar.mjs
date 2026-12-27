@@ -40,6 +40,7 @@ export const sidebar = [
     label: 'Everyday tools',
     items: [
       { label: 'Enter and check data', slug: 'docs/tools/enter-data' },
+      { label: 'Format cells', slug: 'docs/tools/format-cells' },
     ],
   },
   {
