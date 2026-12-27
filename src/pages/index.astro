@@ -96,12 +96,15 @@ const sum = [
   ] },
 ];
 
-// README, "Measured": a debug build on an 8-core laptop with 8 GB of memory.
-const times = [
-  ['Sort every row by a number column', 950, 95, '0.95 s'],
-  ['Filter on two columns', 34, 3.4, '34 ms'],
-  ['Sum a column', 28, 2.8, '28 ms'],
-  ['Fetch 100 rows from the start, middle or end', 11, 1.1, '3–11 ms'],
+// /performance/: 25 December 2026, a development build of 0.6.0 on two Google Cloud machines.
+const measured = [
+  ['Show a page of rows', '14–18 ms', '14–96 ms', '23–25 ms'],
+  ['Change one cell', '137 ms', '148 ms', '263 ms'],
+  ['Filter to 5% of the rows', '0.28 s', '2.5 s', '23.7 s'],
+  ['Sort every row by a number', '3.7 s', '18.5 s', '110 s'],
+  ['One formula over the whole table', '0.35 s', '0.88 s', '2.8 s'],
+  ['Import a Parquet file', '37 s', '171 s', '25 min'],
+  ['Workbook on disk', '0.65 GB', '3.1 GB', '30 GB'],
 ] as const;
 
 const seasons = [['Garden', '165.54', '77.92', '112.4'], ['Storage', '69.59', '60.99', '14.1'], ['Textiles', '79.29', '69.49', '14.1'], ['Office', '218.15', '191.34', '14.0'], ['Kitchen', '91.14', '79.94', '14.0'], ['Lighting', '124.90', '199.02', '-37.2']];
@@ -112,7 +115,7 @@ const reviewed = new Set(functions.reviewed);
   <section class="hero" aria-labelledby="t1">
     <div class="head">
       <h1 class="h1" id="t1">The spreadsheet that opens 20&nbsp;million rows</h1>
-      <p class="lead">Alephgrid is an open-source spreadsheet that runs on your own computer. It has cells, formulas and charts, and opens tables of tens of millions of rows.</p>
+      <p class="lead">Alephgrid is an open-source spreadsheet that runs on your own computer. It has cells, formulas and charts. It opens 100&nbsp;million rows on a 16&nbsp;GB machine, and is tested to 1&nbsp;billion on a server.</p>
       <div class="act">
         <a class="btn solid" href={url('/install/')}>Install {v}</a>
         <a class="btn" href={repo}>View on GitHub</a>
@@ -135,7 +138,7 @@ const reviewed = new Set(functions.reviewed);
     <dl class="facts">
       <div><dt>Apache-2.0</dt><dd>Open source, with every feature included</dd></div>
       <div><dt>Your computer</dt><dd>One program for macOS and Linux. No account</dd></div>
-      <div><dt>0.95 s</dt><dd>To sort 20 million rows. Debug build, 8&nbsp;GB laptop</dd></div>
+      <div><dt>1 billion rows</dt><dd>Tested on one server. 100 million on a 16&nbsp;GB machine</dd></div>
       <div><dt>546 functions</dt><dd>In the formula engine. 536 pass every checked case</dd></div>
     </dl>
   </section>
@@ -207,12 +210,13 @@ const reviewed = new Set(functions.reviewed);
   </section>
 
   <section class="sec times pad" aria-labelledby="t4">
-    <div class="timehead"><h2 class="h2" id="t4">20 million rows on an 8&nbsp;GB laptop</h2><button class="btn sm replay" type="button">Replay at real speed</button></div>
-    <div class="chart" data-sel="out">
-      <ol class="bars">{times.map(([what, ms, w, shown]) => <li><span class="what">{what}</span><span class="plot"><i style={`--w:${w}%`} data-ms={ms}></i></span><span class="val">{shown}</span></li>)}</ol>
-      <div class="axis" aria-hidden="true"><div><span>0</span><span>0.5 s</span><span>1 s</span></div></div>
-    </div>
-    <p class="note">Measured on an 8-core laptop with 8 GB of memory: 20 million rows, 9 columns, a debug build not tuned for speed. This is one machine, so read the numbers as a guide. Repeat it with <code>alephgrid --demo-rows 20000000</code> and the <a href={`${repo}/blob/main/docs/bench.mjs`}>benchmark script</a>.</p>
+    <div class="timehead"><h2 class="h2" id="t4">Measured at 20&nbsp;million, 100&nbsp;million and 1&nbsp;billion rows</h2><a class="btn sm" href={url('/performance/')}>All results and limits</a></div>
+    <table class="tbl num" role="table" data-sel="out">
+      <caption class="sr">Measured times at 20 million, 100 million and 1 billion rows</caption>
+      <thead><tr role="row"><th scope="col">Step</th><th scope="col">20M rows<small>16&nbsp;GB</small></th><th scope="col">100M rows<small>16&nbsp;GB</small></th><th scope="col">1B rows<small>128&nbsp;GB</small></th></tr></thead>
+      <tbody>{measured.map(([what, ...cells]) => <tr role="row"><th scope="row">{what}</th>{cells.map((c) => <td role="cell">{c}</td>)}</tr>)}</tbody>
+    </table>
+    <p class="note">Measured on 25 December 2026 with a development build of 0.6.0 on two Google Cloud machines: a laptop-class machine (4 processors, 16 GB, default settings) for 20 and 100 million rows, and a server (12 processors, 128 GB) for 1 billion. Each number is the middle of 3 runs, with no network time. Many formulas over a very big table are slow: read <a href={`${url('/performance/')}#limits`}>the limits</a>. Try it yourself with <code>alephgrid --demo-rows 20000000</code>.</p>
   </section>
 
   <section class="sec quiet field" aria-labelledby="t12">
