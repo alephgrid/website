@@ -37,6 +37,12 @@ export const sidebar = [
     ],
   },
   {
+    label: 'Everyday tools',
+    items: [
+      { label: 'Enter and check data', slug: 'docs/tools/enter-data' },
+    ],
+  },
+  {
     label: 'Data',
     items: [
       { label: 'Big tables', slug: 'docs/big-tables' },

@@ -96,6 +96,118 @@
     "script": "scripts/docs-captures/big-tables.mjs"
   },
   {
+    "file": "enter-data/autosum-dark.webp",
+    "page": "docs/tools/enter-data",
+    "shows": "The formula that AutoSum writes in B5, with its cells outlined",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/enter-data.mjs"
+  },
+  {
+    "file": "enter-data/autosum-light.webp",
+    "page": "docs/tools/enter-data",
+    "shows": "The formula that AutoSum writes in B5, with its cells outlined",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/enter-data.mjs"
+  },
+  {
+    "file": "enter-data/checkbox-dark.webp",
+    "page": "docs/tools/enter-data",
+    "shows": "Checkboxes in B2 to B5, two of them ticked, and their count",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/enter-data.mjs"
+  },
+  {
+    "file": "enter-data/checkbox-light.webp",
+    "page": "docs/tools/enter-data",
+    "shows": "Checkboxes in B2 to B5, two of them ticked, and their count",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/enter-data.mjs"
+  },
+  {
+    "file": "enter-data/circles-dark.webp",
+    "page": "docs/tools/enter-data",
+    "shows": "Red rings around two values that break a rule",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/enter-data.mjs"
+  },
+  {
+    "file": "enter-data/circles-light.webp",
+    "page": "docs/tools/enter-data",
+    "shows": "Red rings around two values that break a rule",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/enter-data.mjs"
+  },
+  {
+    "file": "enter-data/dropdown-dark.webp",
+    "page": "docs/tools/enter-data",
+    "shows": "The list of allowed values open in a cell",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/enter-data.mjs"
+  },
+  {
+    "file": "enter-data/dropdown-light.webp",
+    "page": "docs/tools/enter-data",
+    "shows": "The list of allowed values open in a cell",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/enter-data.mjs"
+  },
+  {
+    "file": "enter-data/insert-dark.webp",
+    "page": "docs/tools/enter-data",
+    "shows": "The Insert cells dialog",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/enter-data.mjs"
+  },
+  {
+    "file": "enter-data/insert-light.webp",
+    "page": "docs/tools/enter-data",
+    "shows": "The Insert cells dialog",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/enter-data.mjs"
+  },
+  {
+    "file": "enter-data/list-dark.webp",
+    "page": "docs/tools/enter-data",
+    "shows": "The Data validation panel with a list of three values, shown as chips",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/enter-data.mjs"
+  },
+  {
+    "file": "enter-data/list-light.webp",
+    "page": "docs/tools/enter-data",
+    "shows": "The Data validation panel with a list of three values, shown as chips",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/enter-data.mjs"
+  },
+  {
+    "file": "enter-data/warn-dark.webp",
+    "page": "docs/tools/enter-data",
+    "shows": "The question Keep this value?",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/enter-data.mjs"
+  },
+  {
+    "file": "enter-data/warn-light.webp",
+    "page": "docs/tools/enter-data",
+    "shows": "The question Keep this value?",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/enter-data.mjs"
+  },
+  {
     "file": "functions/margin-dark.webp",
     "page": "docs/functions",
     "shows": "The function MARGIN in the editor, tried with 100 and 60",
