@@ -1,0 +1,76 @@
+---
+title: Clean up data
+description: Remove repeated rows, split one column of text into several, and fill a column from an example with flash fill.
+---
+
+import Figure from '../../../../components/docs/Figure.astro';
+
+Data from other places often has repeated rows, several facts in one column, or names in the wrong order. These
+three tools fix that. Each one shows you what it will do first, and each is one step to undo.
+
+## Remove duplicates
+
+This keeps the first of each repeated row and deletes the later ones.
+
+1. Select a cell of the data, or the rows you mean.
+2. Choose **Data → Remove duplicates…**.
+3. Tick the columns that make two rows the same. For a list of customers that may be only the email address.
+4. The dialog lists the rows that will go. Press **Remove 1 row**; the button names the number.
+
+<Figure name="clean-data/duplicates" alt="The Remove duplicates dialog. Name, City and Code are ticked. It says 1 of 4 rows will be removed and shows the row Ada Hill, Oslo, A-100.">One of four rows is a repeat.</Figure>
+
+In ordinary cells the rows below move up. Cells outside the selection stay where they are. On a Table it works on
+all rows.
+
+**Limits.** Values must match exactly, so `Oslo` and `oslo` are different. A formula counts by the value it shows.
+Ordinary cells: at most 1,000,000 at a time.
+
+## Split text to columns
+
+Use this when one column holds several things, such as `OSL-2026-014` or `Hill, Ada`.
+
+1. Select the cells and choose **Data → Split text to columns…**.
+2. Under **Split at**, choose the sign: **Comma**, **Semicolon**, **Space**, **Tab**, **Bar**, **Hyphen**, or **Other text…**.
+   **Fixed widths…** splits after a number of characters.
+3. Check the preview, then press **Split**.
+
+<Figure name="clean-data/split" alt="The Split text to columns dialog. Split at is Hyphen, and the preview shows three columns: OSL, 2026 and 014, and the same for two more codes.">Codes in three parts.</Figure>
+
+The first part stays in its column and the others go to the right. If there are filled cells in the way, you have
+to allow writing over them.
+
+A part that looks like a number becomes a number. In the example, `014` becomes `14` in the sheet, although the
+preview shows `014`. To keep the zeros, do not split. Take the part with a formula, such as `=RIGHT(A2,3)`.
+
+On a Table the column stays as it is. New calculated columns hold the parts, so rows that you add later are
+split too.
+
+**Limits.** At most 50 columns.
+
+:::caution[Known issue]
+After you undo a split, an empty cell may keep a date format ([#149](https://github.com/alephgrid/alephgrid/issues/149)).
+:::
+
+## Flash fill
+
+Flash fill sees the pattern in your example and does the rest of the column.
+
+1. Beside your data, type the result for the first row. For `Ada Hill`, type `Hill, Ada`.
+2. Go to the cell below and press Ctrl+E, also on a Mac. Or choose **Data → Flash fill**.
+3. The other results show in the sheet. A bar says in words what it will do.
+4. Press **Fill** or Enter to write them, or **Dismiss** or Escape to leave them.
+
+<Figure name="clean-data/flash" alt="Names in column A and Hill, Ada in B2. Flash fill shows Fox, Ben and two more results. The bar says: Fill 3 cells: the last word of A, then a comma, then the first word of A.">The rule in words, before anything is written.</Figure>
+
+It can take parts of texts, join columns with text between them, change capitals, and write numbers and dates in
+another way. It works by fixed rules inside the app. No text is sent anywhere.
+
+**Limits.** The results are plain values and do not follow later changes. Cells that do not fit the pattern stay
+empty, and the message counts them. One example can fit more than one pattern: if the preview is wrong, type a
+second example.
+
+## Next
+
+- [Enter and check data](../enter-data/): stop wrong values before they come in.
+- [Sort, filter and find](../sort-filter-find/): replace text and fill blanks.
+- [Importing and exporting](../../importing-data/): set the types of columns while you import.

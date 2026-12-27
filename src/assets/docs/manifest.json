@@ -96,6 +96,54 @@
     "script": "scripts/docs-captures/big-tables.mjs"
   },
   {
+    "file": "clean-data/duplicates-dark.webp",
+    "page": "docs/tools/clean-data",
+    "shows": "The Remove duplicates dialog: one row will go",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/clean-data.mjs"
+  },
+  {
+    "file": "clean-data/duplicates-light.webp",
+    "page": "docs/tools/clean-data",
+    "shows": "The Remove duplicates dialog: one row will go",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/clean-data.mjs"
+  },
+  {
+    "file": "clean-data/flash-dark.webp",
+    "page": "docs/tools/clean-data",
+    "shows": "Flash fill shows three names before it writes them",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/clean-data.mjs"
+  },
+  {
+    "file": "clean-data/flash-light.webp",
+    "page": "docs/tools/clean-data",
+    "shows": "Flash fill shows three names before it writes them",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/clean-data.mjs"
+  },
+  {
+    "file": "clean-data/split-dark.webp",
+    "page": "docs/tools/clean-data",
+    "shows": "The Split text to columns dialog with a preview of three parts",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/clean-data.mjs"
+  },
+  {
+    "file": "clean-data/split-light.webp",
+    "page": "docs/tools/clean-data",
+    "shows": "The Split text to columns dialog with a preview of three parts",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/clean-data.mjs"
+  },
+  {
     "file": "conditional-formatting/condition-dark.webp",
     "page": "docs/tools/conditional-formatting",
     "shows": "The Conditional formatting panel with a rule for numbers below 10",

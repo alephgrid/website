@@ -43,6 +43,7 @@ export const sidebar = [
       { label: 'Format cells', slug: 'docs/tools/format-cells' },
       { label: 'Conditional formatting', slug: 'docs/tools/conditional-formatting' },
       { label: 'Sort, filter and find', slug: 'docs/tools/sort-filter-find' },
+      { label: 'Clean up data', slug: 'docs/tools/clean-data' },
     ],
   },
   {
