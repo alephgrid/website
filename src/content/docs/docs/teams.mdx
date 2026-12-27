@@ -1,0 +1,264 @@
+---
+title: Collaboration and teams
+description: Work in one workbook at the same time, take changes back, leave comments, and run a server for a team with accounts, spaces, roles, links, limits and an activity log.
+---
+
+import Figure from '../../../components/docs/Figure.astro';
+
+Several people can work in one workbook at the same time. The first half of this page is for everyone who does. The
+second half, from [Start a server for a team](#start-a-server-for-a-team), is for the person who sets it up.
+
+## Editing together
+
+Open the same workbook in two windows and type in one. The other shows the change by itself. In our test on one Mac that
+took about 50 milliseconds. A network adds its own time.
+
+You do not see who else has the workbook open, or which cell they are in.
+
+### When two people type in the same cell
+
+Nobody's work is replaced without a word. Say that `B3` holds 400, and Ana and Ben both start to type in it:
+
+1. Ana types 450 and presses Enter. It is saved.
+2. Ben types 500 and presses Enter. Nothing is saved. Ben sees 450 and a message.
+3. Ben can leave it, or press **Overwrite** to save 500.
+
+<Figure name="teams/conflict" alt="Ben's window. B3 shows 450. The message says that someone else changed B3 and nothing was changed. It has the button Overwrite." phone>Ben was second. Ana's 450 stays until Ben presses **Overwrite**.</Figure>
+
+This holds for cells of a sheet and for cells of a Table. Two different cells never get in each other's way, also in the
+same row. An edit in a Table stays with its row when someone sorts, adds or deletes rows meanwhile.
+
+Paste, fill, find and replace, and SQL `UPDATE` and `DELETE` do not ask. They replace what is in their area. You can take
+them back.
+
+### When the connection breaks
+
+Go on typing. The page connects again by itself and then sends what was not saved yet. It says "Connected again. Your
+changes are saved." Each change is saved once, not twice.
+
+## History and undo
+
+Choose **Tools → Change history**. It lists the changes of everyone, the newest first, with the time and who made them.
+
+<Figure name="teams/history" alt="The window Change history. Each line says what was changed, when and by whom. Lines have a button Undo. The newest line has a button Redo and says that a change was undone.">Take any change back that has **Undo** beside it.</Figure>
+
+- **⌘Z** (Ctrl+Z) takes back your own last change, never one of someone else. **⌘⇧Z** brings it back. Changes that your
+  AI agent made count as yours.
+- **Undo** in the list takes back that one change, also an older one, and also one of another person. You need to be
+  allowed to edit.
+- An undo is a new change in the list. Nothing disappears from the history.
+- If someone changed the same cell later, the undo is refused, so their work is safe. The message says which cell.
+- Undo still works after the server was restarted.
+
+**Limits.** You can undo the last 200 steps of a workbook. Some changes show "Cannot be undone": making or deleting a
+Table, refreshing one from its source, and one change of more than 1,000,000 rows or 64 MB of cells. The changes that can be
+undone also share room for 5,000,000 Table rows and 500,000 sheet cells. When that is full, the oldest go first.
+
+To keep a state for longer, [save a version](../tools/versions-templates/).
+
+## Comments
+
+1. Select a cell and choose **Insert → Comment…**.
+2. Write. Type `@` to name someone who can open the workbook.
+3. Press **Comment**.
+
+**View → Show comments** lists all of them. There you can reply, **Resolve** a thread when it is done, **Assign** it to
+someone, or delete it.
+
+<Figure name="teams/comments" alt="Cell C4 has a small mark for its comment. The Comments panel is open. Dana asks on C4: Is this final? @Ben. The answer is: Yes, the last ticket is paid. Under it are Reply, Resolve, Assign and Delete." phone>A question, and its answer.</Figure>
+
+Whoever is named or assigned finds it under **Mentions** on the home page. No mail is sent.
+
+A commenter can write and reply. Resolving, assigning and deleting need the role editor, also for your own comment.
+
+## Start a server for a team
+
+On your own computer there is no sign-in. For a team, start the server with accounts:
+
+```bash
+alephgrid --auth accounts --data-dir /srv/alephgrid --no-browser
+```
+
+The first start prints where to begin:
+
+```
+First start: open http://127.0.0.1:7878/setup and enter the setup code …
+```
+
+1. Open that address. Enter the setup code, your name, your email and a password of 10 characters or more.
+2. Press **Create administrator**. You are now the server's **instance admin**, and the admin of its first organization,
+   "Default organization". It has one space, "General".
+
+To do it without a browser, set `ALEPHGRID_BOOTSTRAP_EMAIL` and
+`ALEPHGRID_BOOTSTRAP_PASSWORD` for the first start.
+
+Other people reach the server through HTTPS. [Self-hosting](../self-hosting/) shows how.
+
+### Organizations and spaces
+
+- An **organization** is a company or a team. Its people are **admins** or **members**. Most servers need one.
+- A **space** is a shared folder of workbooks. People get a role in a space, and it counts for every workbook in it.
+
+Any member can make a space: press **+** beside **Spaces** on the home page. They become its owner. People who have no
+role in a space do not see it.
+
+There are no roles for one workbook. To share one with a few members, put it in a space for them.
+
+### Invite people
+
+Only an admin of the organization can do this.
+
+1. Open the menu with your name and choose **People…**.
+2. Enter the email. Choose **Member** or **Admin**, and a space and a role in it.
+3. Press **Invite**.
+4. Copy the link and send it yourself. The server does not mail it.
+
+<Figure name="teams/invite" alt="The People window. At the top is the new invitation link for ben@example.com. It works once, within 7 days." phone>The link is shown once.</Figure>
+
+The other person opens the link, enters a name and a password, and presses **Create account and accept**. The link works
+once and for 7 days. You can take an open invitation back in the same window.
+
+**When someone leaves,** the instance admin presses **Disable** beside them in **People…**. A workbook they have open closes
+at once, and they cannot sign in again.
+
+### Roles
+
+To change who is in a space, right-click the space on the home page and choose **Members…**. In an open workbook, press
+**Share**, then **Manage members…**. Only owners can change roles.
+
+<Figure name="teams/members" alt="The Members window of the space Sales. Ana is owner, Ben editor, Carl viewer and Dana commenter. Each has a list for the role and a Remove button." phone>One role for each person in the space.</Figure>
+
+We tried each of these as each person:
+
+| In the workbooks of a space | Who can |
+|---|---|
+| Open, run read-only SQL, export, see the history | Everyone: **viewer**, **commenter**, **auditor**, **editor**, **owner** |
+| Add comments and reply | Commenter, editor, owner |
+| Resolve and delete comments | Editor, owner |
+| Change cells, Tables, sheets and saved queries | Editor, owner |
+| Make, copy, rename, delete and restore workbooks | Editor, owner |
+| Export evidence of changes and decisions | Auditor, owner |
+| Protect sheets, share by link | Owner |
+| Move a workbook to another space | Owner |
+| Delete workbooks forever | Owner |
+| Manage members and service tokens, rename the space | Owner |
+
+A new role counts at once, also in a workbook that is open. Someone who becomes a viewer reads "You can now only view this
+workbook." Someone who is removed is taken to the home page.
+
+Two roles are above the spaces:
+
+| | Organization admin | Instance admin |
+|---|---|---|
+| Is owner of every space of the organization | ✓ | |
+| Invite people, set limits, read the organization's activity | ✓ | |
+| Make organizations, disable people | | ✓ |
+| Backups, open workbooks, sessions, the whole audit log | | ✓ |
+
+The owner of a space is not an admin. They can add people who are in the organization, but not invite new ones.
+
+To move a workbook, you must own the space it is in and be allowed to make workbooks in the other one. Both must be in the
+same organization.
+
+AI agents have rules of their own. On a team server every change of an agent waits for a person, until an owner of the
+space allows small changes in that workbook. See [What applies at once](../agents-mcp/#what-applies-at-once).
+
+### Share by link
+
+A link opens one workbook for whoever has it, without an account. Only an owner of the space can make one.
+
+1. Open the workbook and press **Share**.
+2. Under **Link for anyone**, choose **Can view**, **Can view and comment** or **Can edit**.
+3. Choose how long it works: 1, 7, 30 or 90 days.
+4. Press **Create link**, then **Copy**. The link is shown once.
+
+<Figure name="teams/share" alt="The Share window of Budget 2027. It lists the people with access and a new link that anyone can use to view for 7 days, with the buttons Copy and Turn off link." phone>The window also says until when a link works, and how often it was opened.</Figure>
+
+People with the link can export the workbook as XLSX or ODS. They cannot run SQL and cannot see the history. The writer of
+a comment is shown as "Someone else", but a name inside the text of a comment stays readable.
+
+**Turn off link** stops it at once, also for people who have the workbook open. A link also ends when the workbook moves to
+another space or to the trash, and when the person who made it is disabled or no longer owns the space.
+
+:::caution
+A link works for everyone it is passed on to. Choose **Can view** and few days unless you need more.
+:::
+
+### Service tokens
+
+A token lets a script read one space. It cannot change anything.
+
+1. Right-click the space and choose **Service tokens…**.
+2. Enter a name and the number of days, at most 366. Create the token and copy it. It is shown once.
+3. Send it as a header, never in an address:
+
+```bash
+curl -H "Authorization: Bearer $ALEPHGRID_TOKEN" \
+  https://grid.example.com/api/workbooks
+```
+
+It stops working when you revoke it, and when the person who made it is disabled.
+
+### Limits for a space
+
+An organization admin opens the menu with their name, chooses **Usage and limits…** and then **Limits…**. Each space can
+have five: storage, workbooks, workbooks open at once, bulk jobs at once, and compute memory. Options such as [`--space-storage`](../reference/options/#--space-storage-space_storage) set a limit for every space
+that has none of its own.
+
+A space that is over its storage limit still takes small edits, so people can delete things and get out of it.
+
+### Who did what
+
+| Where | Who can read it | What is in it |
+|---|---|---|
+| **Tools → Change history** | Everyone in the workbook | Its changes |
+| Your name → **Activity…** | Organization admins | Sign-ins, roles, invitations, tokens, imports, exports and changes in the organization |
+| **Administration → Audit log** | The instance admin | The same for the whole server, with failed sign-ins and disabled people |
+
+### Signing in
+
+- **Password.** After 5 wrong passwords, that email has to wait 15 minutes. The right password does not help earlier.
+- **How long it lasts.** 12 hours, and it ends sooner when it is not used for 2 hours. Change this with
+  [`--session-hours`](../reference/options/#--session-hours-session_hours) and
+  [`--session-idle-minutes`](../reference/options/#--session-idle-minutes-session_idle_minutes). Set 10 minutes or more: with 5,
+  people are signed out while they work.
+- **Important steps ask again.** Changing roles or inviting an admin asks for the password when the last sign-in is more
+  than 60 minutes old. [`--step-up-minutes`](../reference/options/#--step-up-minutes-step_up_minutes) changes the time.
+- **Your devices.** Your name → **Devices…** lists where you are signed in. You can sign out everywhere else.
+- **A lost password.** There is no mail to reset it. See
+  [Set a new password for someone](../operations/#set-a-new-password-for-someone).
+- **Passkeys** confirm decisions about changes of agents. They are not a way to sign in.
+
+**Single sign-on** works over OpenID Connect. Set
+[`--public-url`](../reference/options/#--public-url-public_url),
+[`--oidc-issuer`](../reference/options/#--oidc-issuer-oidc_issuer) and
+[`--oidc-client-id`](../reference/options/#--oidc-client-id-oidc_client_id). A new person needs a verified email and an open
+invitation, or [`--oidc-join any`](../reference/options/#--oidc-join-oidc_join). Groups of the sign-in service can get roles in
+a space. We did not test single sign-on for this page.
+
+## When something goes wrong
+
+| You see | Why, and what to do |
+|---|---|
+| "someone else changed B3 since you started editing; nothing was changed. Refreshed to show their change." | Look at the new value. Press **Overwrite** only if yours is right. |
+| "… cannot be undone: C2 changed since; nothing was changed." | Someone changed the cell after you. Type the value you want. |
+| "This invitation was already used, revoked or has expired; ask for a new one" | A link works once and for 7 days. Ask an admin for another. |
+| "There is no user `nobody@example.com`; invite them to the organization first" | Members can only be people with an account. An organization admin invites them. |
+| "The email or password is wrong" | It says the same for a person who was disabled. |
+| "Too many failed sign-ins; try again in 15 minutes" | Wait. The right password is refused too. |
+| "This space already holds 11 workbooks, its limit; delete one or ask an admin to raise it" | Delete a workbook, or ask an organization admin. Workbooks in the trash do not count here, but they do use storage. |
+| "This workbook can't be opened right now" with "Sign in to continue" | You are not signed in. Press **Back to workbooks**, sign in, and open the link again. |
+
+## Limits and known issues
+
+- The history, **Activity…** and **Audit log** show a person as an id such as `user:1a2b…`, not by name.
+- An open home page counts as use. A computer left with it open stays signed in for up to 12 hours.
+- A commenter cannot correct or delete their own comment. An editor can delete it.
+- The audit log is kept without an end, and there is no export of it yet.
+
+## Next
+
+- [Self-hosting](../self-hosting/): Docker, HTTPS and the address people use.
+- [Operations](../operations/): backups, upgrades and memory.
+- [Locks and protection](../tools/protect/): keep finished cells as they are.
+- [Agents over MCP](../agents-mcp/): what an AI agent may do on a team server.

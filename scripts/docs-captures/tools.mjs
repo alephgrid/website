@@ -3,7 +3,7 @@
 //
 //   ALEPHGRID_BIN=/path/to/alephgrid node scripts/docs-captures/<page>.mjs
 //
-// The program listens on a port from 7941 to 7970. CAPTURE_TO=/some/folder writes PNG files there, and leaves
+// The program listens on a port from 7941 to 7970, or on CAPTURE_PORT. CAPTURE_TO=/some/folder writes PNG files there, and leaves
 // the pictures and the manifest of the site alone.
 import { spawn } from 'node:child_process';
 import { mkdirSync, writeFileSync } from 'node:fs';
@@ -20,7 +20,8 @@ const isFree = (port) => new Promise((done) => {
 
 /** Starts the program on a throwaway folder. `args` are added to its command line. */
 export async function startOnPort(folder, args = []) {
-  let port = 7941;
+  let port = Number(process.env.CAPTURE_PORT) || 7941;
+  if (process.env.CAPTURE_PORT && !(await isFree(port))) throw new Error(`Port ${port} is not free.`);
   while (!(await isFree(port))) if (++port > 7970) throw new Error('No free port from 7941 to 7970.');
   const child = spawn(bin, ['--port', String(port), '--no-browser', '--unsafe-trust-loopback', '--memory-budget', '1GB', ...args], {
     cwd: folder, env: { PATH: process.env.PATH, HOME: folder }, stdio: ['ignore', 'pipe', 'pipe'],
