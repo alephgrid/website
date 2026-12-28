@@ -3040,6 +3040,182 @@
     "script": "scripts/docs-captures/tables.mjs"
   },
   {
+    "file": "teams/comments-dark.webp",
+    "page": "docs/teams",
+    "shows": "A cell with a comment, and the Comments panel with a question and its answer",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/teams.mjs"
+  },
+  {
+    "file": "teams/comments-light.webp",
+    "page": "docs/teams",
+    "shows": "A cell with a comment, and the Comments panel with a question and its answer",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/teams.mjs"
+  },
+  {
+    "file": "teams/comments-phone-dark.webp",
+    "page": "docs/teams",
+    "shows": "The Comments panel with a question and its answer",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/teams.mjs"
+  },
+  {
+    "file": "teams/comments-phone-light.webp",
+    "page": "docs/teams",
+    "shows": "The Comments panel with a question and its answer",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/teams.mjs"
+  },
+  {
+    "file": "teams/conflict-dark.webp",
+    "page": "docs/teams",
+    "shows": "The window of Ben: Ana was faster, her value stands, and Overwrite is offered",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/teams.mjs"
+  },
+  {
+    "file": "teams/conflict-light.webp",
+    "page": "docs/teams",
+    "shows": "The window of Ben: Ana was faster, her value stands, and Overwrite is offered",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/teams.mjs"
+  },
+  {
+    "file": "teams/conflict-phone-dark.webp",
+    "page": "docs/teams",
+    "shows": "The window of Ben: Ana was faster, her value stands, and Overwrite is offered",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/teams.mjs"
+  },
+  {
+    "file": "teams/conflict-phone-light.webp",
+    "page": "docs/teams",
+    "shows": "The window of Ben: Ana was faster, her value stands, and Overwrite is offered",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/teams.mjs"
+  },
+  {
+    "file": "teams/history-dark.webp",
+    "page": "docs/teams",
+    "shows": "Change history: every change, who made it, and Undo or Redo beside it",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/teams.mjs"
+  },
+  {
+    "file": "teams/history-light.webp",
+    "page": "docs/teams",
+    "shows": "Change history: every change, who made it, and Undo or Redo beside it",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/teams.mjs"
+  },
+  {
+    "file": "teams/invite-dark.webp",
+    "page": "docs/teams",
+    "shows": "The People window after an invitation, with the link to send",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/teams.mjs"
+  },
+  {
+    "file": "teams/invite-light.webp",
+    "page": "docs/teams",
+    "shows": "The People window after an invitation, with the link to send",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/teams.mjs"
+  },
+  {
+    "file": "teams/invite-phone-dark.webp",
+    "page": "docs/teams",
+    "shows": "The People window after an invitation, with the link to send",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/teams.mjs"
+  },
+  {
+    "file": "teams/invite-phone-light.webp",
+    "page": "docs/teams",
+    "shows": "The People window after an invitation, with the link to send",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/teams.mjs"
+  },
+  {
+    "file": "teams/members-dark.webp",
+    "page": "docs/teams",
+    "shows": "The Members window of a space, with a role for each person",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/teams.mjs"
+  },
+  {
+    "file": "teams/members-light.webp",
+    "page": "docs/teams",
+    "shows": "The Members window of a space, with a role for each person",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/teams.mjs"
+  },
+  {
+    "file": "teams/members-phone-dark.webp",
+    "page": "docs/teams",
+    "shows": "The Members window of a space, with a role for each person",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/teams.mjs"
+  },
+  {
+    "file": "teams/members-phone-light.webp",
+    "page": "docs/teams",
+    "shows": "The Members window of a space, with a role for each person",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/teams.mjs"
+  },
+  {
+    "file": "teams/share-dark.webp",
+    "page": "docs/teams",
+    "shows": "The Share window: the people who have access, and a new link for anyone",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/teams.mjs"
+  },
+  {
+    "file": "teams/share-light.webp",
+    "page": "docs/teams",
+    "shows": "The Share window: the people who have access, and a new link for anyone",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/teams.mjs"
+  },
+  {
+    "file": "teams/share-phone-dark.webp",
+    "page": "docs/teams",
+    "shows": "The Share window: the people who have access, and a new link for anyone",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/teams.mjs"
+  },
+  {
+    "file": "teams/share-phone-light.webp",
+    "page": "docs/teams",
+    "shows": "The Share window: the people who have access, and a new link for anyone",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/teams.mjs"
+  },
+  {
     "file": "versions-templates/save-version-dark.webp",
     "page": "docs/tools/versions-templates",
     "shows": "The dialog that saves a version, with the name Before the new prices",
