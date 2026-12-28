@@ -12,6 +12,11 @@ https://alephgrid.dev/mcp
 
 It is public and free to use. There is no account and no key.
 
+## Copy a ready prompt
+
+Every documentation page has a **For agents** button beside its title. It copies a prompt with this address
+and the page you are on. Paste it into your agent and add your question.
+
 ## What it can do
 
 | Tool | What it does |

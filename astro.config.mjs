@@ -63,6 +63,7 @@ export default defineConfig({
         MobileMenuFooter: './src/components/docs/MobileMenuFooter.astro',
         MobileMenuToggle: './src/components/docs/MobileMenuToggle.astro',
         TableOfContents: './src/components/docs/TableOfContents.astro',
+        PageTitle: './src/components/docs/PageTitle.astro',
       },
       // Code boxes match the marketing pages: one panel tone, hairlines, and a black and white
       // syntax theme whose only colour is the accent on strings.
