@@ -122,7 +122,7 @@ Any reverse proxy will do if it does this:
 |---|---|
 | Pass WebSockets. The path is `/ws/…`. | The home page works, but every workbook says "could not connect to workbook". |
 | Keep the `Host` header | "This server does not answer to that host name", when it sends another name |
-| Add `X-Forwarded-For` | With a proxy on the same computer, agent keys (`agc_…`) work from everywhere. They are meant only for the server's own computer. |
+| Add `X-Forwarded-For` | Without it, and with the proxy on the same computer, agent keys (`agc_…`) work from everywhere. They are meant only for the server's own computer. |
 | Not limit the size of a request | "upload failed (413)" when someone opens a bigger file |
 | Wait for long requests, up to an hour | A big import can end with an error. An import is one request that lasts until all rows are in. |
 | Not add names of people, such as `X-Forwarded-User` | Every page is refused with "This request carries the identity header…" |
@@ -426,7 +426,7 @@ More messages of a running server are on [Operations](../operations/#when-someth
   `--temp-budget`.
 - The server sends no invitations or lost passwords by mail. You pass the links on yourself.
 - One server uses one folder. Do not start a second one on it, and do not keep it on a network disk.
-- There is no program for Windows. Use Docker or WSL there.
+- There is no program for Windows yet. The project's advice there is the container image. We did not try it.
 
 ## Next
 

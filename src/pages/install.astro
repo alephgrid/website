@@ -43,8 +43,8 @@ const image = releases.channels.find((c) => c.id === 'docker')?.image;
     <div class="side"><h2 id="team">Run it for a team</h2><p>The same program on your own server.</p></div>
     <div class="body">
       <p class="txt">The Docker image starts with sign-in turned on. The log prints a one-time code that creates the first administrator. Everyone else signs in with a password or single sign-on.</p>
-      <div data-sel="out"><Code label="Docker commands for a team" lines={['$ docker run -d --name alephgrid \\', '    --restart unless-stopped -p 7878:7878 \\', '    -v alephgrid-data:/data \\', `    ${image}`, '$ docker logs alephgrid | grep setup']} /></div>
-      <p class="txt">Then open <code class="nb">http://localhost:7878/setup</code> and enter the code. Roles, single sign-on, backups and upgrades are covered in <a href={url('/docs/self-hosting/')}>self-hosting</a> and <a href={url('/docs/operations/')}>operations</a>.</p>
+      <div data-sel="out"><Code label="Docker commands for a team" lines={['$ docker run -d --name alephgrid \\', '    --restart unless-stopped -p 127.0.0.1:7878:7878 \\', '    -v alephgrid-data:/data \\', `    ${image}`, '$ docker logs alephgrid | grep setup']} /></div>
+      <p class="txt">Then open <code class="nb">http://127.0.0.1:7878/setup</code> on that computer and enter the code. With <code class="nb">127.0.0.1:</code> in front of the port, only that computer can reach it. To let a team in, put HTTPS in front: <a href={url('/docs/self-hosting/')}>self-hosting</a> shows how. Backups and upgrades are in <a href={url('/docs/operations/')}>operations</a>.</p>
     </div>
   </section>
 
