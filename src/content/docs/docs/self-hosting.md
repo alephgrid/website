@@ -21,7 +21,8 @@ alephgrid --auth accounts \
 ```
 
 - `--auth local` (the default) means no sign-in and loopback only — for your own machine.
-- `--auth accounts` enables sign-in, spaces, roles, invitations, quotas, audit log and backups.
+- `--auth accounts` enables sign-in, spaces, roles, invitations, quotas, the audit log and backups while
+  the server runs. A stopped server can be backed up in either mode: see [Operations](../operations/#back-up-a-stopped-server).
 - `--public-url` is how people reach the server; an `https` URL makes cookies Secure. Put a
   TLS-terminating reverse proxy in front.
 - Single sign-on: `--oidc-issuer` and `--oidc-client-id` (secret via

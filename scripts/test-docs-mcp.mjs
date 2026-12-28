@@ -296,7 +296,9 @@ async function theTools() {
   });
   await check('read_page: every page, by path, Markdown address and full address', async () => {
     const teams = await good('read_page', { path: '/docs/teams/' });
-    assert.ok(teams.endsWith(readFileSync(join(dist, 'docs/teams.md'), 'utf8').trim()));
+    // A page longer than one part comes in parts (checked below), so compare its start then.
+    const twin = readFileSync(join(dist, 'docs/teams.md'), 'utf8').trim();
+    assert.ok(twin.length > 15_000 ? teams.includes(twin.slice(0, 2_000)) : teams.endsWith(twin));
     for (const path of ['docs/teams', '/docs/teams.md', 'https://alephgrid.dev/docs/teams/', 'https://www.alephgrid.dev/docs/teams?x=1']) {
       assert.equal(await good('read_page', { path }), teams, path);
     }
