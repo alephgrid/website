@@ -1,0 +1,93 @@
+---
+title: "Alephgrid 0.6.0: 561 functions and the everyday spreadsheet tools"
+date: 2026-12-28
+authors: alephgrid
+excerpt: Version 0.6.0 calculates 561 functions and adds pivot tables on the sheet, printing, more charts, a solver, sheet protection and named versions. Here is what is in it, how we checked the functions, and what is still missing.
+---
+
+import Figure from '../../../components/docs/Figure.astro';
+
+Alephgrid 0.6.0 came out on 27 December 2026. With it you can do more of your everyday spreadsheet work in the
+same place as your big tables: add up data in a pivot table, print it, protect it, and go back to an earlier
+version.
+
+If you are new here: Alephgrid is an open-source (Apache-2.0) spreadsheet that runs on your own computer. A large
+CSV or Parquet file becomes a table on a sheet, with ordinary cells beside it. One formula can read the whole
+table. AI agents can work in the workbook too. On your own computer, small changes apply at once, and everything
+else waits for you.
+
+## 561 functions, and how we checked them
+
+The formula engine now calculates 561 functions, up from 546. Among them are `XLOOKUP`, `SUMIFS`, `FILTER`, `LET`
+and `LAMBDA`.
+
+We have 2,479 test cases that compare the engine with the public function reference or with an independent
+calculation. All of them pass. In detail:
+
+- 555 of the 561 functions pass every case.
+- 5 functions change on every calculation, so we check only the range and the shape of the result.
+- 1 function has only disputed cases. There are 31 disputed cases in all, and they never count.
+
+A passing case says that this input gives the right answer. It does not say that every input does. Among
+other things, we have not covered the 1904 date system, all combinations of optional arguments, or precision with
+extreme numbers.
+
+90 functions also have a reviewed description, with checked examples. The formula bar suggests these as you type.
+Each has a page in the [function reference](../../docs/reference/functions/), which lists all 561 by category.
+
+## Functions that give an error
+
+26 more functions need the network or another program. Alephgrid knows their names, and always answers with an
+error that says why. `WEBSERVICE` and `STOCKHISTORY` are two of them, because formulas never reach the network. The
+`CUBE` functions are there too, because there is no connection to a data cube.
+
+There are also known differences. Dates before 1 March 1900 have other numbers than in Excel, for example. The
+[formula compatibility](../../docs/reference/formulas/) page lists the gaps we know.
+
+## What else is new
+
+- **Pivot tables on a sheet.** A [pivot table](../../docs/tools/pivot-tables/) now sits beside your cells.
+  Double-click a value to see the rows behind it.
+- **Printing.** The [print view](../../docs/tools/print/) shows the pages first. You can set the paper, the scale,
+  headers and footers, and rows to repeat on every page.
+- **Charts.** Ten more types, which makes [19 in all](../../docs/tools/charts/).
+- **What-if tools.** A [solver, scenarios and forecast sheets](../../docs/tools/what-if/).
+- **Protection.** You can [protect a sheet or the whole workbook](../../docs/tools/protect/), and leave some cells
+  open for typing.
+- **Versions and templates.** Save a [named version](../../docs/tools/versions-templates/), then open or restore it
+  later. Seven templates are built in.
+- **Sharing.** An owner can share one workbook [by link](../../docs/teams/#share-by-link).
+- **Format cells.** Number, alignment, font, border and fill are in one dialog.
+
+<Figure name="pivot-tables/result" alt="A pivot table on a sheet. The rows are East, North, South and West, the columns 2025, 2026 and Grand total. The grand total of all orders is 3,234,000.">A pivot table of 24,000 made-up orders, by region and year.</Figure>
+
+Sheets with many formulas are also much faster. One edit on a sheet with 10,000 row sums took 19 seconds in 0.5.1.
+It now takes well under a second.
+
+## What to know before you use it
+
+- **There is no Windows program yet.** Alephgrid runs on macOS and Linux. On Windows, use Docker or WSL.
+- **The downloads are not signed yet.** Each has a checksum.
+- **Agents cannot make or change a pivot table.** They can read one.
+- **Typed text can change.** A cell with the Text format turns `007` into 7. Type an apostrophe first to keep it.
+- **Typed dates are read month first** in cells without a date format. `2027-01-04` is always the same day.
+
+If you have 0.5.1, back up before you upgrade. The storage format stays the same, but a workbook that uses the new
+tools may not open in 0.5.1. The [releases page](../../releases/) links the full changelog, with the known issues.
+
+## Try it
+
+With Node 18 or newer, on macOS or Linux:
+
+```bash
+npx alephgrid
+```
+
+With uv:
+
+```bash
+uvx alephgrid
+```
+
+The [install page](../../install/) also has Docker, downloads and the source. Then make your
+[first workbook](../../docs/getting-started/), or read how [table formulas](../../docs/table-formulas/) work.
