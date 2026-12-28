@@ -1,0 +1,437 @@
+---
+title: Self-hosting
+description: Put Alephgrid on a server for a small team. Install it, give it an address with HTTPS, make the first administrator, and keep it running after a restart.
+---
+
+import Figure from '../../../components/docs/Figure.astro';
+
+This page is for the person who puts Alephgrid on a server, so that a team can use it from their own computers.
+
+You need three things:
+
+- **One program.** The same `alephgrid` that runs on a laptop. It needs no database or other service.
+- **One folder** on a local disk of the server. Everything is in it.
+- **A reverse proxy.** This is a small web server in front of Alephgrid that does HTTPS. Alephgrid has no HTTPS of its own.
+
+```
+people ── https ──▶ reverse proxy ── http ──▶ alephgrid ──▶ one folder
+```
+
+You also need a name for the server, such as `grid.example.com`, that points to it. Use your own name wherever this page
+says `grid.example.com`.
+
+When it works, `https://grid.example.com` shows a sign-in page, and two people see each other's changes at once.
+
+:::note[What we ran]
+We ran the program itself with version 0.6.0 on a Mac, behind a small HTTPS proxy written for the test. The files for
+systemd, Docker, Caddy and nginx come from the project at version 0.6.0. We read them, but **did not run them** for this
+page.
+:::
+
+## The short version
+
+On a Linux server with systemd, with a proxy on the same computer:
+
+1. [Install it](#install-it) with the script of the project. It also makes a service of it.
+2. [Put HTTPS in front](#https-in-front).
+3. [Make the first administrator](#the-first-administrator) with the code from the log.
+4. Go through the [checklist](#before-you-let-people-in).
+
+If you prefer containers, the [compose file](#with-docker) has Alephgrid and the proxy in one.
+
+To see what your team will get, start it on your own computer first, without a proxy:
+
+```bash
+alephgrid --auth accounts --data-dir ./try-team --no-browser
+```
+
+## Install it
+
+| Way | What you get |
+|---|---|
+| The install script | The program, a service, a settings file and backups every 6 hours. For Linux with systemd. |
+| [Docker](#with-docker) | The same in a container |
+| [npm, Python or a download](../../install/) | Only the program. You make the service yourself. |
+
+The script needs an x86-64 or arm64 computer, glibc 2.31 or newer, `sudo`, and `curl` or `wget`. Get it and look at what it
+would do:
+
+```bash
+git clone --depth 1 --branch v0.6.0 https://github.com/alephgrid/alephgrid
+cd alephgrid
+sh tools/install.sh --version 0.6.0 --public-url https://grid.example.com --dry-run
+```
+
+`--dry-run` prints every step and changes nothing. Run it again without `--dry-run` to install. The script downloads the
+program, compares its checksum, and stops if it is not the right one. Then you have:
+
+| What | Where |
+|---|---|
+| The program | `/usr/local/bin/alephgrid` |
+| Your settings | `/etc/alephgrid/alephgrid.env` |
+| The data folder | `/var/lib/alephgrid` |
+| Backups, every 6 hours, the newest 7 | `/var/lib/alephgrid-backups` |
+| The service, run by the user `alephgrid` | `/etc/systemd/system/alephgrid.service` |
+
+Add `--backup-dir /other/disk/backups` to keep the backups on another disk. That is better: a backup on the same disk is
+lost with the disk.
+
+### The settings that matter
+
+The script sets these for you. If you start the program yourself, it is this command:
+
+```bash
+alephgrid --auth accounts \
+  --public-url https://grid.example.com \
+  --host 127.0.0.1 --port 7878 \
+  --data-dir /var/lib/alephgrid --no-browser
+```
+
+| Option | What it does |
+|---|---|
+| [`--auth accounts`](../reference/options/#--auth-auth) | People sign in, and roles apply. Without it there is no sign-in at all. |
+| [`--public-url`](../reference/options/#--public-url-public_url) | The address that people type. See below. |
+| [`--host`](../reference/options/#--host-host) | Who can reach the program. `127.0.0.1` means only this computer, so everyone has to go through the proxy. |
+| [`--port`](../reference/options/#--port-port) | The port that the proxy sends to. 7878 if you do not say. |
+| [`--data-dir`](../reference/options/#--data-dir-data_dir) | The folder. Always name it. If you do not, it is `alephgrid-data` in the folder you start from. |
+
+Set `--host 0.0.0.0` only when the proxy is on another computer or in another container. The connection from the proxy to
+Alephgrid is not encrypted. Without `--auth accounts` the program refuses to start that way.
+
+### What the public address changes
+
+`--public-url` is the scheme and the name, with nothing after it: `https://grid.example.com`. With it:
+
+- **The sign-in is only sent over HTTPS.** Its cookie is marked `Secure`.
+- **Other names are refused**, with "This server does not answer to that host name". `localhost` and `127.0.0.1` still get
+  an answer, so that checks on the server work.
+- **People can only sign in at that address.** At `http://127.0.0.1:7878` the page opens, but signing in is refused.
+- **Agents and single sign-on** are sent to it. An agent on another computer cannot sign in without it.
+
+A link that you copy from **Invite** or **Share** starts with the address in your own browser. So use the public address
+yourself too.
+
+Choose the name well. If you change it later, links that you already sent stop working, people sign in again, and passkeys
+have to be added again. We did not try such a change.
+
+## HTTPS in front
+
+Any reverse proxy will do if it does this:
+
+| The proxy must | If it does not |
+|---|---|
+| Pass WebSockets. The path is `/ws/…`. | The home page works, but every workbook says "could not connect to workbook". |
+| Keep the `Host` header | "This server does not answer to that host name", when it sends another name |
+| Add `X-Forwarded-For` | With a proxy on the same computer, agent keys (`agc_…`) work from everywhere. They are meant only for the server's own computer. |
+| Not limit the size of a request | "upload failed (413)" when someone opens a bigger file |
+| Wait for long requests, up to an hour | A big import can end with an error. An import is one request that lasts until all rows are in. |
+| Not add names of people, such as `X-Forwarded-User` | Every page is refused with "This request carries the identity header…" |
+
+We tried each of these except the long import. We also cut quiet connections every 5 seconds. The page connected again by
+itself, and typing still worked.
+
+Alephgrid uses `X-Forwarded-For` only to see that a request came through a proxy. It does not need `X-Forwarded-Proto`.
+
+In the firewall, open ports 80 and 443 for the proxy. Keep 7878 closed.
+
+The two examples below come from the project's files. We did not run them.
+
+### Caddy
+
+This is the project's
+[Caddyfile](https://github.com/alephgrid/alephgrid/blob/v0.6.0/deploy/team/Caddyfile), changed for a proxy on the same
+computer:
+
+```
+grid.example.com {
+	reverse_proxy 127.0.0.1:7878
+}
+```
+
+It needs no more. Caddy gets the certificate and renews it, passes WebSockets and big uploads, keeps `Host`, and adds
+`X-Forwarded-For`. The name has to point to the server, and ports 80 and 443 have to be open.
+
+### nginx
+
+This is the main part of the project's
+[nginx.conf](https://github.com/alephgrid/alephgrid/blob/v0.6.0/deploy/hosted/nginx.conf). You need a certificate first. The
+full file also sends people from `http` to `https`.
+
+```nginx
+map $http_upgrade $connection_upgrade {
+    default upgrade;
+    ''      close;
+}
+
+server {
+    listen 443 ssl;
+    server_name grid.example.com;
+    ssl_certificate     /etc/letsencrypt/live/grid.example.com/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/grid.example.com/privkey.pem;
+
+    client_max_body_size 0;
+    proxy_request_buffering off;
+    proxy_buffering off;
+
+    location / {
+        proxy_pass http://127.0.0.1:7878;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection $connection_upgrade;
+        proxy_read_timeout 1h;
+        proxy_send_timeout 1h;
+    }
+}
+```
+
+## The first administrator
+
+A new server has no people. It prints a setup code when it starts:
+
+```
+First start: open https://grid.example.com/setup and enter the setup code …
+```
+
+With the service, find it like this:
+
+```bash
+sudo journalctl -u alephgrid | grep -i 'setup code'
+```
+
+Open the address, enter the code, and make your account.
+
+<Figure name="self-hosting/setup" alt="The page Set up Alephgrid. It asks for the setup code, your name, your email and a password of at least 10 characters. The button is Create administrator." phone>The first page of a new server.</Figure>
+
+The code changes with every start, so take the last one. Once there is an administrator, no code is printed.
+
+**Without a browser.** Set both of these for the first start. The account gets the name "Administrator":
+
+```bash
+ALEPHGRID_BOOTSTRAP_EMAIL=ana@example.com
+ALEPHGRID_BOOTSTRAP_PASSWORD=…
+```
+
+They count only while the server has no people. Take the password out of your settings afterwards.
+
+Next, [invite people](../teams/#invite-people) and give them [roles](../teams/#roles).
+
+## Keep it running
+
+The install script writes this service. We saw it in the `--dry-run`, but did not run it:
+
+```ini
+[Unit]
+Description=Alephgrid
+Documentation=https://alephgrid.dev
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=alephgrid
+EnvironmentFile=/etc/alephgrid/alephgrid.env
+ExecStart=/usr/local/bin/alephgrid
+Restart=on-failure
+RestartSec=5
+# Running work gets --shutdown-grace (30 s) to finish on stop.
+TimeoutStopSec=90
+LimitNOFILE=65536
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ReadWritePaths=/var/lib/alephgrid /var/lib/alephgrid-backups
+
+[Install]
+WantedBy=multi-user.target
+```
+
+It starts when the computer starts, and again 5 seconds after a crash. If you stop it yourself, it stays stopped. It can only
+write to the folders in `ReadWritePaths`, so add a folder there when you move the data or the backups.
+
+| To | Run |
+|---|---|
+| See if it runs | `systemctl status alephgrid` |
+| Read the log | `journalctl -u alephgrid -f` |
+| Use changed settings | `sudo systemctl restart alephgrid` |
+| Check that it is ready | `alephgrid health` |
+
+[Operations](../operations/) has commands for a stopped server, such as a restore or a new password. Run them as the user of
+the service, so that the files stay its own:
+
+```bash
+sudo systemctl stop alephgrid
+sudo -u alephgrid /usr/local/bin/alephgrid \
+  --data-dir /var/lib/alephgrid \
+  --reset-password ana@example.com
+sudo systemctl start alephgrid
+```
+
+The second command waits without a word. Type the new password and press Enter.
+
+### Upgrade with the script
+
+:::caution
+The script writes the settings file **new** each time, only from the options you give it. Settings that you added by hand are
+lost. It also does not restart a service that is running. So keep a copy, and stop the service first.
+:::
+
+1. Read [Upgrades and rollback](../operations/#upgrades-and-rollback) and make a backup.
+2. Copy your settings and stop the service:
+
+   ```bash
+   sudo cp -p /etc/alephgrid/alephgrid.env /etc/alephgrid/alephgrid.env.old
+   sudo systemctl stop alephgrid
+   ```
+
+3. Run the script of the new version, with the same options as the first time.
+4. Put your own settings back into the file, and restart the service.
+
+## With Docker
+
+The image is `ghcr.io/alephgrid/alephgrid:0.6.0`, for amd64 and arm64. Accounts are on in it, and the data is in `/data`.
+We did not run the commands in this section.
+
+### Alephgrid and HTTPS together
+
+The project has a [compose file for a team](https://github.com/alephgrid/alephgrid/tree/v0.6.0/deploy/team). It starts
+Alephgrid and Caddy, and only Caddy can be reached from outside.
+
+```bash
+git clone --depth 1 --branch v0.6.0 https://github.com/alephgrid/alephgrid
+cd alephgrid/deploy/team
+cp .env.example .env
+```
+
+Open `.env` and set `ALEPHGRID_DOMAIN` to your name for the server, without `https://`. The limits for memory (8 GB) and
+processors (4) are there too. Then:
+
+```bash
+docker compose up -d
+docker compose logs alephgrid | grep -i 'setup code'
+```
+
+- It makes a backup every 6 hours and keeps 7. They are in a volume on the same computer, so
+  [copy them away](../operations/#check-a-backup).
+- `restart: unless-stopped` starts it again after a crash or a reboot, but not after you stopped it.
+- **Other settings** go under `environment:` in `compose.yaml`, such as `ALEPHGRID_TIME_ZONE: Europe/Berlin`. A line in `.env`
+  alone does not reach the program, unless `compose.yaml` names it.
+- To upgrade, make a backup, change `ALEPHGRID_VERSION` in `.env`, and run `docker compose up -d` again.
+
+There is a [second setup](https://github.com/alephgrid/alephgrid/tree/v0.6.0/deploy/hosted) that keeps the master key and the
+backups in folders outside the data, and passes every line of `.env` on.
+
+### Only the container
+
+Use this when you already have a proxy on the same computer:
+
+```bash
+docker run -d --name alephgrid \
+  --restart unless-stopped --stop-timeout 60 \
+  -p 127.0.0.1:7878:7878 \
+  -e ALEPHGRID_PUBLIC_URL=https://grid.example.com \
+  -e ALEPHGRID_BACKUP_DIR=/backups -e ALEPHGRID_BACKUP_EVERY=6h \
+  -v alephgrid-data:/data -v alephgrid-backups:/backups \
+  ghcr.io/alephgrid/alephgrid:0.6.0
+docker logs alephgrid | grep -i 'setup code'
+```
+
+Keep `127.0.0.1:` in front of the port. With `-p 7878:7878` the whole network can reach the server without HTTPS.
+
+The program in the container runs as user 10001. A named volume, as above, just works. A folder of your own must belong to
+that user first: `sudo chown -R 10001:10001 /srv/alephgrid`.
+
+The image checks itself with `alephgrid health`, and `docker ps` shows the result. Docker does not restart a container only
+because it is unhealthy.
+
+## Settings and secrets
+
+Nearly every option has a variable: `--time-zone` is `ALEPHGRID_TIME_ZONE`. [Every option](../reference/options/) names it.
+With the service, they are lines in `/etc/alephgrid/alephgrid.env`:
+
+```bash
+ALEPHGRID_PUBLIC_URL=https://grid.example.com
+ALEPHGRID_TIME_ZONE=Europe/Berlin
+ALEPHGRID_MEMORY_BUDGET=6GB
+```
+
+- If you give both, the option on the command line wins.
+- Switches take `true` or `false`. `1` and `yes` are refused.
+- Do not leave a value empty. Delete the line or put `#` in front of it. An empty `ALEPHGRID_PUBLIC_URL=` stops the start.
+- Changes count after a restart.
+- [`--profile`](../reference/options/#--profile-profiles) and `--demo-rows` have no variable, and neither do the commands for a
+  stopped server, such as `--restore-from`. Add them to the command.
+
+**Secrets** belong in variables, not in options: other people on the server can see the options of a running program. These are
+secret: `ALEPHGRID_BOOTSTRAP_PASSWORD`, `ALEPHGRID_OIDC_CLIENT_SECRET`, `ALEPHGRID_METRICS_TOKEN`, `ALEPHGRID_SMTP_PASSWORD`,
+`ALEPHGRID_BACKUP_S3_SECRET_ACCESS_KEY` and `ALEPHGRID_MASTER_KEY`. The install script leaves the settings file readable for
+everyone on the server. Change that before you put a secret in it:
+
+```bash
+sudo chmod 600 /etc/alephgrid/alephgrid.env
+```
+
+systemd reads the file before it changes to the user `alephgrid`, so the service still starts. Keep `.env` of the compose file
+out of version control.
+
+## Before you let people in
+
+| Check | Where |
+|---|---|
+| `https://grid.example.com` opens without a warning, and a workbook opens | [HTTPS in front](#https-in-front) |
+| Port 7878 does not answer from another computer | [The settings that matter](#the-settings-that-matter) |
+| Backups are made on a schedule and copied to another computer | [Back up while the server runs](../operations/#back-up-while-the-server-runs) |
+| You have a copy of the master key somewhere else | [Keep the master key](../operations/#keep-the-master-key) |
+| You tried a restore once | [Restore](../operations/#restore) |
+| There is memory for the workbooks that people use at once | [Memory and compute](../operations/#memory-and-compute) |
+| `TODAY()` gives the right date. With accounts it is UTC until you set [`--time-zone`](../reference/options/#--time-zone-time_zone). | [Settings and secrets](#settings-and-secrets) |
+| You know who the instance admin is, and how to set a new password | [Roles](../teams/#roles), [new password](../operations/#set-a-new-password-for-someone) |
+| Something watches `/readyz` | [Is the server well?](../operations/#is-the-server-well) |
+
+A monitor on another computer must ask `https://grid.example.com/readyz`. With another name or a bare address it gets the
+error 421.
+
+## Agents (MCP)
+
+Agents on other computers connect to `https://grid.example.com/mcp` and sign in through the server. This needs
+`--public-url`. Every change of an agent waits for a person, until an owner of the space allows small changes in that
+workbook. See [agents over MCP](../agents-mcp/).
+
+## When something goes wrong
+
+| You see | Why, and what to do |
+|---|---|
+| "Requests from other sites are refused" when you sign in | The address in your browser is not the public address. Often `--public-url` is missing, or says `http` while the proxy does `https`. Or you opened `http://127.0.0.1:7878` directly. |
+| "This server does not answer to that host name" | The name in the address, or the `Host` that the proxy sends, is not the one in `--public-url`. |
+| "This workbook couldn't be loaded" and "could not connect to workbook" | The proxy does not pass WebSockets. |
+| "… could not be read. upload failed (413)" | The proxy limits the size of uploads. |
+| "The file is too large (…; the limit is …)" | This is Alephgrid's own limit, [`--max-upload`](../reference/options/#--max-upload-max_upload). |
+| "The server's space for uploads is full" | Uploads get half of [`--temp-budget`](../reference/options/#--temp-budget-temp_budget). Raise it for a very big file. |
+| "This request carries the identity header x-forwarded-user; …" | The proxy adds the name of a signed-in person. Turn that off. For one sign-in everywhere, use [single sign-on](../teams/#signing-in). |
+| "The setup code is wrong (it is printed when the server starts)" | The server was started again since. Take the newest code from the log. |
+| "`--public-url` must be a scheme and host, like `https://grid.example.com` (got …)" | It is empty, has no `https://`, or has a path after the name. |
+| "invalid host/port" | `--host` takes an address in numbers, such as `127.0.0.1`. `localhost` is refused. |
+| "invalid value '1' for '`--no-browser`'" | Write `true` in the variable. |
+| "serving 0.0.0.0 without sign-in would let anyone who can reach it read and change every workbook; …" | Add `--auth accounts`. |
+| "Remote agents need `--public-url` (https) so clients know this server's address" | Set it, and let the agent connect again. |
+
+More messages of a running server are on [Operations](../operations/#when-something-goes-wrong).
+
+## Limits and known issues
+
+- Alephgrid needs a name of its own. An address with a path, such as `https://example.com/grid`, does not work.
+- By default a file of more than 32 GiB cannot be uploaded, though `--max-upload` says 100 GiB: uploads get half of the 64 GiB of
+  `--temp-budget`.
+- The server sends no invitations or lost passwords by mail. You pass the links on yourself.
+- One server uses one folder. Do not start a second one on it, and do not keep it on a network disk.
+- There is no program for Windows. Use Docker or WSL there.
+
+## Next
+
+- [Collaboration and teams](../teams/): invite people, roles, links and single sign-on.
+- [Operations](../operations/): backups, upgrades and memory.
+- [CLI and configuration](../reference/cli/) and [every option](../reference/options/).
+- The project's guides for [operations](https://github.com/alephgrid/alephgrid/blob/v0.6.0/docs/OPERATIONS.md) and
+  [hosting](https://github.com/alephgrid/alephgrid/blob/v0.6.0/docs/HOSTED.md) go deeper.
