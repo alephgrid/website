@@ -2560,6 +2560,38 @@
     "script": "scripts/docs-captures/protect.mjs"
   },
   {
+    "file": "self-hosting/setup-dark.webp",
+    "page": "docs/self-hosting",
+    "shows": "The first page of a new server: it asks for the setup code and makes the administrator",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/self-hosting.mjs"
+  },
+  {
+    "file": "self-hosting/setup-light.webp",
+    "page": "docs/self-hosting",
+    "shows": "The first page of a new server: it asks for the setup code and makes the administrator",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/self-hosting.mjs"
+  },
+  {
+    "file": "self-hosting/setup-phone-dark.webp",
+    "page": "docs/self-hosting",
+    "shows": "The first page of a new server: it asks for the setup code and makes the administrator",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/self-hosting.mjs"
+  },
+  {
+    "file": "self-hosting/setup-phone-light.webp",
+    "page": "docs/self-hosting",
+    "shows": "The first page of a new server: it asks for the setup code and makes the administrator",
+    "app": "0.6.0",
+    "date": "2026-12-28",
+    "script": "scripts/docs-captures/self-hosting.mjs"
+  },
+  {
     "file": "sort-filter-find/advanced-dark.webp",
     "page": "docs/tools/sort-filter-find",
     "shows": "The Advanced filter dialog with a range and its conditions",
