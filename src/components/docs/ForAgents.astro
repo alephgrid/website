@@ -1,0 +1,142 @@
+---
+// A prompt for the reader's AI agent: the address of the docs MCP server, and the page being read.
+// Everything is written at build time and <details> opens by itself, so the prompt works without JavaScript.
+import { url } from '../../data/nav';
+import { markdownPath } from '../../lib/markdown-path.mjs';
+
+const { pathname } = Astro.url;
+const { title } = Astro.locals.starlightRoute.entry.data;
+const twin = markdownPath(pathname, url('/'));
+const address = (path: string) => new URL(path, Astro.site).href;
+
+const prompt = `Use the Alephgrid documentation to help me.
+
+Read it over MCP. The server is ${address('/mcp')} (Streamable HTTP, no sign-in). Its tools are search_docs, read_page and list_pages.
+If you cannot use MCP, read ${address(url('/llms.txt'))}. It lists every page as Markdown.
+
+I am on this page: ${title}
+${address(pathname)}
+As Markdown: ${address(twin)}
+
+My question:`;
+---
+<details class="agents print:hidden" data-pagefind-ignore="all">
+  <summary class="btn sm"><svg class="line" viewBox="0 0 16 16" aria-hidden="true"><path d="m2.5 4 4 4-4 4M8.5 12h5" /></svg>For agents</summary>
+  <div class="panel">
+    <p>Give this to your AI agent. It can then search and read these docs.</p>
+    <pre class="prompt" set:text={prompt} />
+    <div class="act">
+      <button class="btn solid sm main" type="button" data-copy="prompt"><svg class="line idle" viewBox="0 0 16 16" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5" /><path d="M10.5 3v-.5h-8v8H3" /></svg><svg class="line done" viewBox="0 0 16 16" aria-hidden="true"><path d="m3 8.5 3.2 3.2L13 4.8" /></svg><span>Copy prompt</span></button>
+      <span class="status" role="status" aria-live="polite"></span>
+    </div>
+    <ul>
+      <li class="scripted"><button type="button" data-copy="page"><span>Copy this page as Markdown</span></button></li>
+      <li><a href={twin} data-twin>Open this page as Markdown</a></li>
+    </ul>
+    <a class="how" href={url('/docs/docs-mcp/')}>How this works</a>
+  </div>
+</details>
+
+<style>
+  .agents { position: relative; flex: none; margin-inline-start: auto; font-size: .875rem; line-height: 1.5; color: var(--ink-2); }
+  /* The button stands in the middle of the title's last line, so the panel never covers the title. */
+  .agents > summary { gap: 8px; list-style: none; margin-block-end: calc((var(--sl-text-h1) * 1.06 - 32px) / 2); }
+  .agents > summary::-webkit-details-marker { display: none; }
+  .agents[open] > summary { background: var(--hover); }
+  .line { flex: none; width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.4; }
+
+  .panel { position: absolute; z-index: 5; inset: 40px 0 auto auto; width: 26rem; padding: 1rem; border: 1px solid var(--line-2); border-radius: var(--r-lg); background: var(--raise); }
+  .panel p { margin: 0; color: var(--ink); text-wrap: pretty; }
+  .prompt { margin: .75rem 0; padding: .75rem .875rem; border: 1px solid var(--line-2); border-radius: var(--r); background: var(--bg); color: var(--ink-2); font: 400 .75rem/1.6 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+  .act { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .75rem; }
+  .main { gap: 8px; min-width: 8.625rem; }
+  .main .done, .main.ok .idle { display: none; }
+  .main.ok .done { display: block; }
+  .status { font-size: .8125rem; }
+  .panel ul { list-style: none; margin: .75rem 0 0; padding: .5rem 0; border-block: 1px solid var(--line); }
+  .panel li { margin: 0; }
+  .panel li :is(button, a) { display: flex; align-items: center; width: 100%; min-height: 32px; padding: 0; border: 0; background: none; color: var(--ink-2); font: inherit; text-align: start; text-decoration: none; cursor: pointer; }
+  .panel li :is(button, a):hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+  .how { display: inline-flex; align-items: center; margin-block-start: .625rem; font-size: .8125rem; color: var(--ink-3); text-underline-offset: 3px; }
+  .how:hover { color: var(--ink); }
+
+  /* Phones: the button is under the title, and the panel is as wide as the text. */
+  @media (max-width: 49.99rem) {
+    .agents { position: static; margin: 0; }
+    .agents > summary.btn { height: 40px; margin: 0; }
+    .panel { inset: calc(100% + 8px) 0 auto; width: auto; }
+    .act > .btn.main { height: 40px; }
+    .panel li :is(button, a), .how { min-height: 40px; }
+    .how { margin-block: .25rem -.5rem; }
+  }
+  /* Without JavaScript the copy buttons could do nothing. The prompt is there to select by hand. */
+  @media (scripting: none) { .act, .scripted { display: none; } }
+</style>
+
+<script>
+  const box = document.querySelector<HTMLDetailsElement>('details.agents');
+  if (box) {
+    const summary = box.querySelector('summary')!;
+    const prompt = box.querySelector<HTMLElement>('.prompt')!;
+    const status = box.querySelector<HTMLElement>('.status')!;
+    const twin = box.querySelector<HTMLAnchorElement>('[data-twin]')!.href;
+
+    // Shown on the button for the eye, and in the status for a screen reader.
+    const timers = new Map<HTMLElement, number>();
+    const say = (words: string, hidden = false) => {
+      status.classList.toggle('sr-only', hidden);
+      status.textContent = words;
+    };
+    const copied = (button: HTMLButtonElement, words: string) => {
+      const label = button.querySelector('span')!;
+      button.dataset.label ??= label.textContent!;
+      label.textContent = 'Copied';
+      button.classList.add('ok');
+      say(words, true);
+      clearTimeout(timers.get(button));
+      timers.set(button, window.setTimeout(() => {
+        label.textContent = button.dataset.label!;
+        button.classList.remove('ok');
+        if (status.textContent === words) say('');
+      }, 2000));
+    };
+
+    const copyPrompt = async (button: HTMLButtonElement) => {
+      try {
+        await navigator.clipboard.writeText(prompt.textContent!);
+        copied(button, 'Prompt copied');
+      } catch {
+        getSelection()?.selectAllChildren(prompt);
+        say('Press Ctrl+C or ⌘C to copy');
+      }
+    };
+    const copyPage = async (button: HTMLButtonElement) => {
+      try {
+        const page = fetch(twin).then(async (r) => {
+          if (!r.ok) throw new Error(String(r.status));
+          return new Blob([await r.text()], { type: 'text/plain' });
+        });
+        // Safari allows the copy only if it starts with the click, so the clipboard gets the promise.
+        await navigator.clipboard.write([new ClipboardItem({ 'text/plain': page })]);
+        copied(button, 'Page copied');
+      } catch {
+        location.assign(twin);
+      }
+    };
+    box.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((button) =>
+      button.addEventListener('click', () => (button.dataset.copy === 'page' ? copyPage : copyPrompt)(button)));
+
+    const outside = (target: EventTarget | null) => target instanceof Node && !box.contains(target);
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape' || !box.open) return;
+      box.open = false;
+      summary.focus();
+    });
+    box.addEventListener('focusout', (e) => { if (outside(e.relatedTarget)) box.open = false; });
+    // A press that starts outside closes the panel. One that starts inside may be a selection that ends
+    // outside, and one that turns into a scroll never comes up.
+    let pressed = false;
+    document.addEventListener('pointerdown', (e) => { pressed = outside(e.target); });
+    document.addEventListener('pointerup', () => { if (pressed) box.open = false; });
+  }
+</script>

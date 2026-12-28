@@ -1,0 +1,18 @@
+---
+// The page title. Documentation pages also get the "For agents" button; the blog keeps the plain title.
+import Default from '@astrojs/starlight/components/PageTitle.astro';
+import ForAgents from './ForAgents.astro';
+const isDocs = Astro.locals.starlightRoute.entry.id.startsWith('docs/');
+---
+{isDocs ? <div class="titlerow"><Default /><ForAgents /></div> : <Default />}
+
+<style>
+  .titlerow { position: relative; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 1rem 1.5rem; }
+  /* The title takes the room beside the button and wraps in it. A single word too long for that room
+     moves the button to its own line. */
+  .titlerow > :global(h1) { flex: 1 1 0; min-width: min-content; }
+  @media (max-width: 49.99rem) {
+    .titlerow { flex-direction: column; flex-wrap: nowrap; align-items: flex-start; }
+    .titlerow > :global(h1) { flex: none; min-width: 0; max-width: 100%; }
+  }
+</style>
