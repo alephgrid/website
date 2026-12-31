@@ -7,7 +7,7 @@ import { artifacts, megabytes } from '../lib/downloads.mjs';
   <thead><tr role="row"><th scope="col">System</th><th scope="col">Size</th><th scope="col">File and SHA-256</th></tr></thead>
   <tbody>
     {artifacts.map((a) => (
-      <tr role="row"><td role="cell">{a.platform}</td><td role="cell">{megabytes(a.size)}</td><td role="cell"><a href={a.url}>{a.file}</a> <code>{a.sha256}</code></td></tr>
+      <tr role="row"><th scope="row" role="rowheader">{a.platform}</th><td role="cell">{megabytes(a.size)}</td><td role="cell"><a href={a.url}>{a.file}</a> <code>{a.sha256}</code></td></tr>
     ))}
   </tbody>
 </table>

@@ -79,11 +79,11 @@ const space: [string, string, string, string][] = [
       <dl class="kinds wide lined" data-sel="out">
         <div><dt>16 GB of memory</dt><dd>100 million rows with 10 columns worked, with the default settings. The most memory used was 13 GB, in the sort by long text.</dd></div>
         <div><dt>128 GB of memory</dt><dd>1 billion rows with the same columns worked. The most memory used was 106 GB, in the same sort.</dd></div>
-        <div><dt>Disk</dt><dd>The workbook took 0.65 GB at 20 million rows, 3.1 GB at 100 million and 30 GB at 1 billion. The Parquet files were about the same size. Uploads and exports need temporary space as well.</dd></div>
-        <div><dt>CSV files</dt><dd>Measured at 20 million rows only. The import took 61 s. We have not measured a larger CSV file.</dd></div>
+        <div><dt>Disk</dt><dd>The workbook took 0.65 GB at 20 million rows, 3.1 GB at 100 million and 30 GB at 1 billion. The Parquet files were about the same size. Uploads and exports need temporary space as well. The free disk that a CSV import needs was not measured.</dd></div>
+        <div><dt>CSV files</dt><dd>We measured one file, with 20 million rows. The import took 61 s on the 16 GB machine. The size of the file was not recorded. We have not measured a larger one.</dd></div>
         <div><dt>Not measured</dt><dd>Computers with less than 16 GB, and tables with many more columns or much longer text.</dd></div>
       </dl>
-      <p class="txt">There is no fixed limit on the number of rows. One upload does have a limit: see <a href={`${url('/docs/connect/files/')}#limits-and-known-issues`}>Files</a>. All limits are on <a href={url('/docs/reference/limits/')}>one page</a>.</p>
+      <p class="txt">There is no fixed limit on the number of rows. One upload does have a limit, about 32 GiB with the default settings: see <a href={`${url('/docs/connect/files/')}#limits-and-known-issues`}>Files</a>. All limits are on <a href={url('/docs/reference/limits/')}>one page</a>.</p>
     </div>
   </section>
 

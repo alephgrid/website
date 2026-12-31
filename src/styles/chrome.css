@@ -8,6 +8,8 @@
 .btn:hover{background:var(--hover)}
 .btn.solid{background:var(--solid);border-color:var(--solid);color:var(--solid-ink)}.btn.solid:hover{background:var(--solid-hover);border-color:var(--solid-hover)}
 .btn.sm{height:32px;padding:0 14px;font-size:14px}
+/* On its own page the header's button only marks the place: the page has its own. */
+.nav .btn[aria-current]{background:transparent;border-color:var(--line-2);color:var(--ink)}.nav .btn[aria-current]:hover{background:var(--hover)}
 
 .top{position:sticky;top:0;z-index:20;background:var(--bg);font:400 16px/24px var(--sans);color:var(--ink)}
 .top ul,.footer ul{list-style:none;margin:0;padding:0}

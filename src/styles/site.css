@@ -33,6 +33,7 @@ main{grid-column:2;border-inline:1px solid var(--line);min-width:0}
 .txt a,.lead a{white-space:nowrap}
 .txt a:hover,.lead a:hover,.note a:hover{text-decoration-color:var(--ink)}
 .note{font-size:13px;line-height:20px;color:var(--ink-3);max-width:88ch;text-wrap:pretty}
+.txt code{font-size:.88em;color:var(--ink)}
 .pad{padding:var(--gap) var(--inset)}
 .nb{white-space:nowrap}
 /* Heading on the left, explanation on the right, on one baseline. */
@@ -68,7 +69,8 @@ main{grid-column:2;border-inline:1px solid var(--line);min-width:0}
 .hero .head{padding:52px var(--inset) 40px}
 .hero .lead{margin-top:20px;max-width:78ch}
 .hero .act{margin-top:24px}
-.now{margin-top:24px;display:grid;gap:8px;font-size:14px;line-height:22px;color:var(--ink-2)}.now div{display:grid;grid-template-columns:72px 1fr;gap:12px;align-items:baseline}.now .chip{width:72px;text-align:center}.now b{font-weight:500;color:var(--ink)}
+.runson{margin-top:12px}
+.now{margin-top:24px;display:grid;gap:8px;font-size:14px;line-height:22px;color:var(--ink-2)}.now :is(dt,dd){display:inline}.now dt{font-weight:500;color:var(--ink)}.now dt::after{content:". "}
 .stand{padding:40px 48px 16px;background:#04100b url(../assets/home/backdrop.webp) right center/cover;isolation:isolate}
 .stand::before{z-index:2}
 .shade{position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse 62% 70% at 50% 46%,rgba(0,0,0,.8) 40%,rgba(0,0,0,.42) 100%)}
@@ -219,7 +221,7 @@ main{grid-column:2;border-inline:1px solid var(--line);min-width:0}
 .when th:first-child,.when thead td{width:28%}
 .today{padding:56px var(--inset) 32px}
 .today .txt{margin-top:8px;max-width:86ch}
-.steps{counter-reset:s;display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line)}
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
 .steps li{counter-increment:s;padding:28px var(--inset) 28px}.steps li+li{border-left:1px solid var(--line)}
 .steps .h4{font-size:16px;line-height:24px;margin-bottom:4px;font-weight:500}
 .steps .h4::before{content:counter(s) ". "}
@@ -600,30 +602,71 @@ main{grid-column:2;border-inline:1px solid var(--line);min-width:0}
   .cut:focus-visible{mask:none!important}
 }
 
-/* The download page. Without a script every system is on the page and the picker is away. The script names
-   one system in data-panel, and the others leave. */
-.picker{display:none}
-[data-panel] .picker{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:8px 16px;margin-top:32px;padding:14px 16px;border:1px solid var(--line-2);border-radius:var(--r-lg);background:var(--raise)}
-.picker [data-said]{min-height:24px}
-.picker label{font-size:14px;color:var(--ink-2)}
-.picker select{height:40px;max-width:100%;padding:0 10px;font:400 14px/1 var(--sans);color:var(--ink);background:var(--bg);border:1px solid #6b7178;border-radius:var(--r);cursor:pointer}
-.picker .note{grid-column:1/-1}
-[data-panel=mac] [data-for]:not([data-for=mac]),[data-panel=linux] [data-for]:not([data-for=linux]),[data-panel=windows] [data-for]:not([data-for=windows]),[data-panel=windows-arm64] [data-for]:not([data-for=windows-arm64]),[data-panel=phone] [data-for]:not([data-for=phone]){display:none}
-.block .body>.tabs+.txt,.block .body>.files+.txt{margin-top:24px}
+@media (min-width:901px) and (max-width:1279px){.steps{grid-template-columns:1fr 1fr}.steps li:nth-child(odd){border-left:0}.steps li:nth-child(n+3){border-top:1px solid var(--line)}}
+
+/* The download page. Without a script every system is on the page, and the row of systems is a row of links to
+   them. The script names one system in data-panel, and the others leave. data-chip is the processor: one file
+   and its solid button when it is known, two plain buttons when it is not. */
+.page [data-download] .head{padding-bottom:0}
+.which{margin-top:16px}
+.sysbar{display:flex;align-items:center;gap:0 24px;margin-top:28px}
+.sys{display:flex;gap:24px}
+.sys a{display:flex;align-items:center;height:48px;margin-bottom:-1px;border-bottom:2px solid transparent;font-size:16px;color:var(--ink-2);text-decoration:none;transition:color .15s}
+.sys a:hover,.sys [aria-current]{color:var(--ink)}
+[data-panel=mac] .sys [data-pick=mac],[data-panel=linux] .sys [data-pick=linux],[data-panel^=windows] .sys [data-pick=windows]{color:var(--ink);border-color:var(--accent)}
+[data-panel=phone] .sys{display:none}
+.sysbar [data-said]{color:var(--ink-2)}
+[data-panel=mac] [data-for]:not([data-for~=mac]),[data-panel=linux] [data-for]:not([data-for~=linux]),[data-panel=windows] [data-for]:not([data-for~=windows]),[data-panel=windows-arm64] [data-for]:not([data-for~=windows-arm64]),[data-panel=phone] [data-for]:not([data-for~=phone]){display:none}
+[data-chip=arm64] [data-arch=x64],[data-chip=x64] [data-arch=arm64],[data-chip=wait] [data-arch]:not([data-likely]),:is([data-chip=arm64],[data-chip=x64],[data-chip=wait]) .ask,.other{display:none}
+[data-chip=arm64] [data-other=x64],[data-chip=x64] [data-other=arm64],[data-chip=wait] [data-other]:not([data-likely]){display:block}
+[data-chip=wait] .offer{visibility:hidden}
+[data-download]:not([data-chip=arm64],[data-chip=x64],[data-chip=wait]) .offer .btn[data-arch]{background:transparent;border-color:var(--line-2);color:var(--ink)}
+[data-download]:not([data-chip=arm64],[data-chip=x64],[data-chip=wait]) .offer .btn[data-arch]:hover{background:var(--hover)}
+.offer{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.block .body>.tabs+.txt,.block .body>.does+.txt{margin-top:16px}.does+.does{margin-top:24px}.does .txt{margin-bottom:12px}
 .txt b{font-weight:500;color:var(--ink)}
-.files li{display:grid;grid-template-columns:236px minmax(0,1fr) auto;align-items:center;gap:8px 16px;padding:14px 0;border-top:1px solid var(--line)}
-.files li:last-child{border-bottom:1px solid var(--line)}
-.files .what{grid-column:2/-1;font-size:14px;line-height:20px;overflow-wrap:anywhere}
-.files .sha{grid-column:1/3;font-size:12px;line-height:18px;color:var(--ink-3)}.files code{overflow-wrap:anywhere}
+.offer .txt{font-size:17px;line-height:27px}
+/* A file: its name and size, and its checksum with the copy button at the end, in line with those of the rows below. */
+.files{display:grid;gap:20px}
+.files li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2px 16px}
+.files .what{font-size:14px;line-height:20px;overflow-wrap:anywhere}
+.files .sha{font-size:12px;line-height:18px;color:var(--ink-3)}.files code{overflow-wrap:anywhere}
+.files .copy{grid-area:1/2/3/3;margin-right:9px}
 .four.three{grid-template-columns:repeat(3,1fr)}.four.three li:nth-child(n){border-top:0}.four.three li+li{border-left:1px solid var(--line)}
-.four.three a{color:var(--ink);text-underline-offset:3px;text-decoration-color:var(--ink-3)}.four.three a:hover{text-decoration-color:var(--ink)}
-.sums td:nth-child(2){white-space:nowrap;font-variant-numeric:tabular-nums}
+.four.three a{color:var(--ink);white-space:nowrap;text-underline-offset:3px;text-decoration-color:var(--ink-3)}.four.three a:hover{text-decoration-color:var(--ink)}
+.sums td:nth-child(2){font-variant-numeric:tabular-nums}.sums :is(th,td):nth-child(2){white-space:nowrap}
+.sums td:last-child{padding-right:0}
 .sums code{display:block;margin-top:4px;font-size:12px;line-height:18px;color:var(--ink-3);overflow-wrap:anywhere}.sums a{overflow-wrap:anywhere}
-@media (max-width:1100px){.four.three{grid-template-columns:1fr}.four.three li+li:nth-child(n){border-left:0;border-top:1px solid var(--line)}}
-@media (max-width:900px){.picker select{height:44px}}
-@media (max-width:720px){
-  [data-panel] .picker{grid-template-columns:minmax(0,1fr)}
-  .picker [data-said]{min-height:48px}
-  .picker select{font-size:16px}
-  .files li{grid-template-columns:minmax(0,1fr) auto}.files .btn,.files .what{grid-column:1/-1}.files .sha{grid-column:1}
+.code[data-wrap] pre{white-space:pre-wrap;overflow-wrap:anywhere}
+/* An address in a chip never leaves it. */
+.run{max-width:100%}.run code{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.under{display:block;font-size:13px;line-height:18px;color:var(--ink-3);white-space:normal}
+.side .act{margin-top:20px}
+@media (min-width:561px){.sums :is(th,td):nth-child(2){text-align:right;padding-right:24px}}
+/* From here the column is wide enough for a whole checksum. */
+@media (min-width:1200px){.sums code{white-space:nowrap}}
+@media (max-width:1199px){
+  /* The label and the copy button share a line, and the checksum has the next one. */
+  .files .what{grid-column:1/-1}.files .sha{display:contents}
+  .files .sha>span{font-size:12px;line-height:18px;color:var(--ink-3)}.files code{grid-column:1/-1;grid-row:3;font-size:12px;line-height:18px;color:var(--ink-3)}
+  .files .copy{grid-area:2/2}
 }
+@media (max-width:1100px){.four.three{grid-template-columns:1fr}.four.three li+li:nth-child(n){border-left:0;border-top:1px solid var(--line)}}
+@media (max-width:900px){
+  .page [data-download] .head{padding-top:40px}
+  .sysbar{display:block;margin-top:16px}.sys{border-bottom:1px solid var(--line)}
+  .sysbar [data-said]{min-height:24px;margin-block:12px}
+  /* The chosen system stands in the row above, so its heading is left to screen readers. */
+  [data-panel]:not([data-panel=""]) :is(#mac,#linux,#windows,#windows-arm,#phone){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  [data-panel]:not([data-panel=""]) .block>.side:has(:is(#mac,#linux,#windows,#windows-arm,#phone)){padding:0}
+  [data-panel]:not([data-panel=""]) .block:has(>.side>:is(#mac,#linux,#windows,#windows-arm,#phone)){border-top:0}
+  [data-panel]:not([data-panel=""]) .side:has(>:is(#mac,#linux,#windows,#windows-arm,#phone))+.body{padding-top:8px}
+  .files .copy{margin-right:17px}
+}
+@media (max-width:560px){
+  .txt code.nb{white-space:normal;overflow-wrap:anywhere}
+  [data-download] .alts code{white-space:normal;overflow-wrap:anywhere}
+  .copy.no span{display:inline!important}.alts .copy.no{width:auto;padding:0 8px}
+  [data-for=phone] .copy span{display:none}[data-for=phone] .run{gap:8px}[data-for=phone] .run code{font-size:12px;letter-spacing:-.02em}
+}
+@media (max-width:374px){.files .copy{margin-right:13px}}
