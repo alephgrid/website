@@ -5,8 +5,8 @@ description: Connect an AI agent that reads and edits workbooks. Small changes t
 
 Alephgrid lets an AI agent read and change workbooks through the
 [Model Context Protocol](https://modelcontextprotocol.io). Agents use the same services
-as people, under the same authorization. A change that is small, only adds things and can be
-undone as one step applies at once. Everything else waits for a person. The server decides
+as people, under the same authorization. A change that is small, deletes nothing and can be
+undone as one step may apply at once. Everything else waits for a person. The server decides
 which, not the agent.
 
 For a whole job, step by step, see [Guide: let an agent fix a column, safely](../guides/agent-fixes-a-column/).

@@ -242,10 +242,10 @@ main{grid-column:2;border-inline:1px solid var(--line);min-width:0}
 
 /* Functions */
 .wall{margin-top:40px;font:400 12px/21px var(--mono);color:var(--ink-3);word-spacing:.55em}
-.wall i{font-style:normal}
+.wall i{font-style:normal}.wall:not(.open) i{display:none}
 .wall a{text-decoration:none}
 .wall b{font-weight:500;color:var(--accent);text-decoration:underline;text-decoration-color:rgba(52,195,143,.5);text-underline-offset:4px}
-.btn.more{display:none}
+.btn.more{margin-top:24px}
 
 .funcs .lead{text-wrap:balance}
 
@@ -267,7 +267,7 @@ main{grid-column:2;border-inline:1px solid var(--line);min-width:0}
 .alts li span:first-child{color:var(--ink-2)}.alts code{font-size:13px;overflow-wrap:anywhere}
 
 /* Inner pages */
-.page .head{padding:104px var(--inset) 72px}
+.page .head{padding:72px var(--inset) 56px}
 .page .head .lead{margin-top:20px}.page .head .act{margin-top:28px}
 .block{display:grid;grid-template-columns:4fr 8fr;border-top:1px solid var(--line)}
 .block>.side{padding:56px var(--inset) 0}
@@ -275,7 +275,8 @@ main{grid-column:2;border-inline:1px solid var(--line);min-width:0}
 .block .side p{margin-top:8px;font-size:14px;line-height:22px;color:var(--ink-3);text-wrap:balance}.block .side .chip{margin-top:12px}
 /* The first line of the right column stands on the heading's baseline. */
 .block>.body{padding:60px var(--inset) 64px;border-left:1px solid var(--line);min-width:0}
-.block>.body:has(>.dl:first-child,>.tbl:first-child){padding-top:48px}
+.block>.body:has(>.dl:first-child,>.tbl:first-child,>.wide:first-child){padding-top:48px}
+.block .body>.h3{margin-top:36px}.block .body>.h3:first-child{margin-top:0}.block .body>.h3+*{margin-top:8px}.block .body>.h3+.dl{margin-top:16px}
 .block>.body:has(>.dl:last-child,>.kinds:last-child){padding-bottom:56px}
 .block>.body>*+*{margin-top:20px}
 .block .body>.txt{font-size:17px;line-height:27px}.dl p{text-wrap:pretty}
@@ -292,7 +293,7 @@ main{grid-column:2;border-inline:1px solid var(--line);min-width:0}
 .tbl .ready,.tbl .planned{white-space:nowrap}
 .tbl.num tbody th{color:var(--ink)}.tbl.num td,.tbl.num thead th:not(:first-child){text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;padding-right:0;padding-left:16px}
 .tbl.num td:last-child{color:inherit}.tbl.num thead small{display:block;font-size:12px;line-height:16px}.tbl.num thead th{vertical-align:bottom}
-.times .tbl{margin-top:44px}.times .tbl td{font-size:17px}
+.times .wide{margin-top:44px}.facts a{color:inherit;text-underline-offset:3px}.times .tbl td{font-size:17px}
 .tbl .ready::before,.tbl .planned::before{content:"";display:inline-block;width:8px;height:8px;margin-right:8px;border-radius:50%;border:1.5px solid var(--ink-3)}
 .tbl .ready::before{background:var(--accent);border-color:var(--accent)}
 .tbl a,.lost a{display:inline-block;padding-block:3px;margin-block:-3px}
@@ -390,7 +391,7 @@ main{grid-column:2;border-inline:1px solid var(--line);min-width:0}
   .cmd{padding-bottom:48px}
   .inst .head{padding-block:80px 40px}.inst .say{padding:28px var(--inset) 32px}
   .page .head{padding-block:64px 48px}
-  .block>.side{padding-top:48px}.block>.body,.block>.body:has(>.dl:first-child,>.tbl:first-child){padding-block:20px 48px}
+  .block>.side{padding-top:48px}.block>.body,.block>.body:has(>.dl:first-child,>.tbl:first-child,>.wide:first-child){padding-block:20px 48px}
   .block .side p{max-width:62ch}
 }
 @media (max-width:560px){
@@ -417,7 +418,7 @@ main{grid-column:2;border-inline:1px solid var(--line);min-width:0}
   .lost th{width:44px;padding-right:10px}.lost th,.lost td{height:auto;padding-block:14px}.lost td{padding-inline:14px;font-size:15px}.lost td:nth-child(2){width:38%}
   .four{display:block}.four li{padding:16px 20px 18px}.four li+li{border-top:1px solid var(--line)}.four li:nth-child(even){border-left:0}
   .timehead{display:block}.replay,.timehead .btn{margin-top:20px}
-  .tbl.num{font-size:14px}.tbl.num td,.tbl.num thead th:not(:first-child){padding-left:10px}.times .tbl{margin-top:28px}.times .tbl td{font-size:14px}.tbl.num tbody th{white-space:normal}
+  .tbl.num{font-size:14px}.tbl.num td,.tbl.num thead th:not(:first-child){padding-left:10px}.times .wide{margin-top:28px}.times .tbl td{font-size:14px}.tbl.num tbody th{white-space:normal}
   .bars .what{font-size:15px}
   .field li{font-size:12px;line-height:18px;padding-top:6px;padding-left:12px}
   .win .title{height:40px}.win{padding:0 5px 5px;border-radius:12px}
@@ -442,7 +443,7 @@ main{grid-column:2;border-inline:1px solid var(--line);min-width:0}
   .meta{display:grid;gap:4px}
   .stackrow,.stackrow tbody{display:block}.stackrow thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   .stackrow tr{display:grid;grid-template-columns:1fr auto;gap:2px 16px;padding:14px 0;border-bottom:1px solid var(--line)}
-  .stackrow td,.stackrow tbody th{border:0;padding:0}.stackrow td:nth-child(3){grid-column:1/-1;font-size:14px}
+  .stackrow td,.stackrow tbody th{border:0;padding:0}.stackrow td:nth-child(n+3){grid-column:1/-1;font-size:14px}
   .tbl td:first-child{white-space:normal}
   .dl li{display:block}.dl li>*{display:block}.dl code{margin-top:6px}.dl li span{margin-bottom:2px}
 }
@@ -547,7 +548,7 @@ main{grid-column:2;border-inline:1px solid var(--line);min-width:0}
   .when{margin-top:28px;border-top:0}.when td{position:relative}.when tbody td::before{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.when tr{padding-block:12px}
   .today{padding-block:36px 20px}.steps li{padding-block:18px}.cmd{padding-block:24px 36px}
   /* Six whole lines of names, then the button for the rest. */
-  .wall{margin-top:24px}.wall:not(.open){max-height:126px;overflow:hidden}
+  .wall{margin-top:24px}.wall:not(.open):not(:focus-within){max-height:126px;overflow:hidden}
   .inst .head{padding-block:56px 28px}.inst .say{padding-block:24px}
   .alts .copy{width:44px}.tabwrap .alts code{letter-spacing:-.03em}
 }
@@ -594,7 +595,7 @@ main{grid-column:2;border-inline:1px solid var(--line);min-width:0}
 @media (min-width:901px) and (max-width:1100px){.sum .edge th:nth-child(4){width:29%}}
 /* More to the right: a fade, which the script takes away at the end of the scroll. The second layer keeps the line under a code block whole. */
 @media (max-width:1100px){
-  .grid .scroll.cut{mask-image:linear-gradient(to left,transparent,#000 16px)}
+  :is(.grid,.wide) .scroll.cut{mask-image:linear-gradient(to left,transparent,#000 16px)}
   main :is(pre,.alts code).cut{mask:linear-gradient(to left,transparent,#000 32px),linear-gradient(#000,#000) bottom/100% 1px no-repeat}
   .cut:focus-visible{mask:none!important}
 }

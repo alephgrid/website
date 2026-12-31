@@ -6,6 +6,15 @@ import releases from '../data/releases.json';
 import { url, repo } from '../data/nav';
 
 const v = releases.current.version;
+const changelog = `${repo}/blob/v${v}/CHANGELOG.md`; // the file of this release: on main its sections move
+// What can cost somebody data or a wrong number comes first. From the changelog.
+const known: [string, string, ...number[]][] = [
+  ['Totals', 'A formula over a filtered Table can show a wrong total, with no mark, after an edit made under another filter. 0.7.0-rc.1 fixes it.', 281],
+  ['Backups', 'A backup, duplicate or version made while a change is running can be incomplete. 0.7.0-rc.1 fixes it. Make backups when nobody is working.', 166],
+  ['Text cells', 'A cell with the Text format does not keep typed text: 007 becomes 7, and long numbers lose digits.', 145],
+  ['Dates', 'A filter on a date column does not understand 4/1/27, and converting a text column to dates can read it as the year 4. Write 2027-01-04.', 163, 146],
+  ['Time zones', 'A time zone other than UTC is dropped from a date and time written to a Table. Send the time in UTC.', 162],
+];
 ---
 
 <SiteLayout page {...pages.releases}>
@@ -17,14 +26,22 @@ const v = releases.current.version;
   <section class="block" aria-labelledby="next">
     <div class="side"><h2 id="next">{v}</h2><p>{releases.current.released}</p></div>
     <div class="body">
+      <h3 class="h3">What changed</h3>
       <p class="txt">This release fills in the everyday spreadsheet tools. Pivot tables now sit on a sheet, beside your cells. You can print with a preview and page setup. There are ten more chart types, a solver, scenarios and forecast sheets. Format cells puts number, alignment, font, border and fill in one dialog.</p>
       <p class="txt">You can protect a sheet or the whole workbook, share a workbook by link, and keep named versions to open or restore. Seven templates come with it. The formula engine calculates 561 functions, up from 546. Sheets with many formulas are much faster: one edit on a sheet with 10,000 row sums took 19 seconds in 0.5.1 and now takes well under a second.</p>
-      <p class="txt">A date typed into a cell with a day-first format is now read day first. The release also fixes the leads of a new security review. The changelog lists the known issues, and each one has an issue on GitHub.</p>
-      <p class="txt">Back up before you upgrade. The storage format stays the same, but a workbook that uses the new tools may not open in 0.5.1. The changelog lists what else to check first.</p>
+      <p class="txt">A date typed into a cell with a day-first format is now read day first.</p>
+      <p class="txt">Security: a review of the code left 45 points to check, and all 45 have a fix in this release. The review did not cover the whole code. The <a href={`${changelog}#security`}>changelog</a> lists each fix.</p>
+      <h3 class="h3">Before you upgrade</h3>
+      <p class="txt">Back up before you upgrade. The storage format stays the same, but a workbook that uses the new tools may not open in 0.5.1. The changelog lists <a href={`${changelog}#read-before-upgrading`}>what else to check first</a>.</p>
+      <h3 class="h3">Known issues</h3>
+      <ul class="dl" data-sel="out">
+        {known.map(([what, text, ...ids]) => <li><span>{what}</span><p>{text} {ids.map((id, i) => <Fragment>{i > 0 && ', '}<a href={`${repo}/issues/${id}`}>#{id}</a></Fragment>)}</p></li>)}
+      </ul>
+      <p class="txt">The changelog has <a href={`${changelog}#known-issues`}>the issues listed at the release</a>. The others are in the <a href={`${repo}/issues`}>issues on GitHub</a>.</p>
       <div class="act" style="margin-top:32px">
         <a class="btn solid" href={url('/download/')}>Download {v}</a>
         <a class="btn" href={`${repo}/releases/tag/v${v}`}>Release on GitHub</a>
-        <a class="btn" href={`${repo}/blob/main/CHANGELOG.md`}>Full changelog</a>
+        <a class="btn" href={changelog}>Full changelog</a>
       </div>
     </div>
   </section>
@@ -33,7 +50,7 @@ const v = releases.current.version;
     <div class="side"><h2 id="second">0.5.1</h2><p>24 December 2026</p></div>
     <div class="body">
       <p class="txt">Big tables and ordinary cells now live on the same sheet, with charts beside them. A table from Postgres can stay connected, refresh on a schedule and, if an owner allows it, take changes back. MySQL tables connect read only. A built-in assistant answers questions and makes changes on your own Anthropic key. New tools for cells include dropdowns, locks, groups, notes, pictures and goal seek. The formula engine calculates 546 functions.</p>
-      <p class="txt">Agents can edit. A change applies at once only when it is small, only adds things and can be undone as one step. Everything else waits for a person, and the agent cannot choose. On a team server every change waits until an owner allows small ones.</p>
+      <p class="txt">Agents can edit. A change applies at once only when it is small, deletes nothing and can be undone as one step. Everything else waits for a person, and the agent cannot choose. On a team server every change waits until an owner allows small ones.</p>
       <p class="txt">0.5.1 came out the same day and fixes 0.5.0. The page that asks you to connect an agent by OAuth opens again; in 0.5.0 it answered "not found". The libraries that check sign-in tokens are newer.</p>
       <p class="txt">Back up before you upgrade. 0.5.1 converts each workbook when it first opens it, and 0.1.0 cannot open it again. The old file is kept beside it. The changelog lists what else to check first.</p>
     </div>
@@ -59,18 +76,19 @@ const v = releases.current.version;
     <div class="body">
       <table class="tbl stackrow" role="table" data-sel="out">
         <caption class="sr">Ways to install, and which are ready</caption>
-        <thead><tr role="row"><th scope="col">Way to install</th><th scope="col">Status</th><th scope="col">Notes</th></tr></thead>
+        <thead><tr role="row"><th scope="col">Way to install</th><th scope="col">Status</th><th scope="col">Platforms</th><th scope="col">Notes</th></tr></thead>
         <tbody>
           {releases.channels.map((c) => (
             <tr role="row">
               <td role="cell">{c.url ? <a href={c.url}>{c.name.replace(' — ', ': ')}</a> : c.name}</td>
               <td role="cell"><span class={c.published ? 'ready' : 'planned'}>{c.published ? 'Ready' : 'Planned'}</span></td>
+              <td role="cell">{c.published && c.platforms ? c.platforms.join(', ') : 'None yet'}</td>
               <td role="cell">{c.published ? (c.requires ?? c.notes) : c.id === 'winget' ? 'Needs a native Windows build first' : 'No date yet'}</td>
             </tr>
           ))}
         </tbody>
       </table>
-      <p class="txt">Upgrades and rollbacks are covered in the <a href={`${repo}/blob/main/docs/OPERATIONS.md`}>operations guide</a>.</p>
+      <p class="txt">Upgrades and rollbacks are covered in the <a href={`${repo}/blob/main/docs/OPERATIONS.md`}>operations guide</a>. To hear of new releases, follow the <a href={`${repo}/releases.atom`}>release feed</a>.</p>
     </div>
   </section>
 
