@@ -11,7 +11,7 @@ const v = releases.current.version;
 const ready = (id: string) => releases.channels.some((c) => c.id === id && c.published);
 const mac = `alephgrid-${v}-aarch64-apple-darwin`;
 
-type Tab = { key: string; label: string; rows?: [string, string][]; lines?: string[]; wrap?: boolean; note: string };
+type Tab = { key: string; label: string; title?: string; rows?: [string, string][]; lines?: string[]; wrap?: boolean; note: string };
 const tabs: Tab[] = [
   ready('npm') && {
     key: 'npm', label: 'npm',
@@ -47,7 +47,7 @@ const tabs: Tab[] = [
   {tabs.map((t, i) => (
     <div role="tabpanel" id={`p-${t.key}`} data-name={t.label} aria-labelledby={`t-${t.key}`} hidden={i !== 0}>
       {t.rows && <ul class="alts">{t.rows.map(([what, cmd]) => <li><span>{what}</span><code data-cmd>{cmd}</code><Copy label={cmd} /></li>)}</ul>}
-      {t.lines && <Code label={`${t.label} commands`} lines={t.lines} data-wrap={t.wrap} />}
+      {t.lines && <Code title={t.title} label={`${t.label} commands`} lines={t.lines} data-wrap={t.wrap} />}
       <p class="note" set:html={t.note} />
     </div>
   ))}

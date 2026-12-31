@@ -11,6 +11,15 @@ export const says = (/** @type {Found} */ { os, arch }) => {
   return 'We could not tell which system this is.';
 };
 
+/**
+ * The same line once the visitor looks at another system than their own, so that it does not speak against the choice.
+ * @param {Found} found
+ */
+export const saysElsewhere = (found) => (found.panel === 'mac' ? 'Your computer looks like a Mac.'
+  : found.panel === 'linux' ? 'Your computer looks like it runs Linux.'
+  : found.panel.startsWith('windows') ? 'Your computer looks like it runs Windows.'
+  : says(found));
+
 /** The links that choose a part of the page: the end of the address, the part, and its name. */
 export const systems = [
   { id: 'mac', panel: 'mac', name: 'macOS' },

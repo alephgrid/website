@@ -1,9 +1,10 @@
 // The download page. A small script in the page has already chosen the part for this computer (find() in
 // lib/detect.mjs). This one says what was found and makes the row of systems work. Nothing is sent or kept.
-import { chosen, says, systems } from '../lib/picker.mjs';
+import { chosen, says, saysElsewhere, systems } from '../lib/picker.mjs';
 
 const page = document.querySelector('[data-download]');
 page?.found?.then((found) => {
+  const said = page.querySelector('[data-said]');
   const links = [...page.querySelectorAll('[data-pick]')];
   const mark = () => links.forEach((a) => {
     if (a.closest('.sys') && page.dataset.panel.startsWith(a.dataset.pick)) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
@@ -12,11 +13,13 @@ page?.found?.then((found) => {
     page.dataset.chosen = '1';
     Object.assign(page.dataset, chosen(panel, found));
     mark();
+    said.removeAttribute('role'); // the choice is announced below, not this line again
+    said.textContent = panel === found.panel ? says(found) : saysElsewhere(found);
     if (!tell) return;
     history.replaceState(null, '', `#${id}`);
     document.getElementById('told').textContent = `Showing ${name}.`;
   };
-  page.querySelector('[data-said]').textContent = says(found); // once, so that a screen reader says it once
+  said.textContent = says(found); // once, so that a screen reader says it once
   mark();
   links.forEach((a) => a.addEventListener('click', (e) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey) return;
