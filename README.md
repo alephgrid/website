@@ -37,6 +37,9 @@ People run this file as they get it, so a wrong one does real harm.
 - **The build runs the tests first.** `npm run build` is `npm test`, then `astro build`. When a test fails, nothing is
   built, so nothing is deployed. The tests need no network. They do need `sh`, `tar` and `gzip`. Do not use
   `npx astro build` for a deploy: it leaves the tests out.
+- **Before a release, look into each archive.** `tar -tzf FILE` must list one folder with exactly six files: `alephgrid`,
+  `CHANGELOG.md`, `LICENSE`, `NOTICE`, `README.md` and `THIRD-PARTY-NOTICES.md`. The script refuses anything else. When
+  the archives change on purpose, change `files` in `src/install/install.sh` too.
 - **The data is checked again** when the script is written: a missing file, a wrong address, something that is not a
   SHA-256, or a pre-release stops the build. `ALLOW_PRERELEASE_DATA=1` allows a pre-release for a look on your own
   computer. Never set it where the site is deployed.

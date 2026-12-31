@@ -12,7 +12,7 @@ const ready = (id: string) => releases.channels.some((c) => c.id === id && c.pub
 type Tab = { key: string; label: string; title?: string; rows?: [string, string][]; lines?: string[]; wrap?: boolean; note: string };
 const tabs: Tab[] = [
   ready('github-binaries') && {
-    key: 'sh', label: 'Script',
+    key: 'sh', label: 'Script', title: 'Paste this into a terminal',
     lines: [`$ ${install}`, `$ ${installed}`], wrap: true,
     note: `For macOS 11 or newer, or Linux with glibc 2.31 or newer. It downloads the file for your computer, checks its SHA-256, runs it once to read its version, and puts it in your home folder. No administrator rights. <a href="${url('/install.sh')}">Read the script</a>, or put <code>-s -- --dry-run</code> after <code>sh</code> to see each step first. You can also <a href="${url('/download/')}">download the file yourself</a>.`,
   },
