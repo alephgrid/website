@@ -12,7 +12,7 @@ Workers Builds' default Node (24.x) already satisfies this.
 ```bash
 npm ci
 npm run dev        # http://localhost:4321/
-npm run build      # static output in dist/
+npm run build      # runs the tests, then writes dist/
 npm run preview
 ```
 
@@ -29,6 +29,25 @@ Hosting is **Cloudflare Workers static assets** (`wrangler.jsonc`), with one sma
 - `SITE_URL` changes the address in links and the sitemap, for previews.
 - `SITE_BASE` defaults to `/`; set it only for a host that serves under a subpath (e.g. a
   GitHub Pages project site). Every internal link is base-relative either way.
+
+## What protects `/install.sh`
+
+People run this file as they get it, so a wrong one does real harm.
+
+- **The build runs the tests first.** `npm run build` is `npm test`, then `astro build`. When a test fails, nothing is
+  built, so nothing is deployed. The tests need no network. They do need `sh`, `tar` and `gzip`. Do not use
+  `npx astro build` for a deploy: it leaves the tests out.
+- **The data is checked again** when the script is written: a missing file, a wrong address, something that is not a
+  SHA-256, or a pre-release stops the build. `ALLOW_PRERELEASE_DATA=1` allows a pre-release for a look on your own
+  computer. Never set it where the site is deployed.
+- **The script checks the program** with the SHA-256 written into it. That protects against a changed file on GitHub. It
+  does not protect against a changed website: whoever can push to `main` or deploy can change what people run.
+- **Everybody can read it.** The pages link to it with "Read the script", and it is served as plain text.
+- **After a deploy, compare it** with the one built from the same commit. This prints nothing when they are the same:
+
+  ```bash
+  npm run build && curl -fsS https://alephgrid.dev/install.sh | cmp - dist/install.sh
+  ```
 
 ## Honesty rules
 
@@ -59,6 +78,8 @@ Hosting is **Cloudflare Workers static assets** (`wrangler.jsonc`), with one sma
 - `src/install/install.sh` — the installer that the site serves at `/install.sh`. `src/integrations/install-script.mjs`
   writes the version, the addresses and the checksums from `releases.json` into it when the site is built. `npm test`
   runs it with made-up archives, never with a download.
+- Homebrew in `releases.json` has a `version` of its own, because the tap is updated by hand after a release. Until that
+  is changed too, the pages say which version Homebrew still installs.
 - `src/data/pages.mjs` — titles and descriptions of the marketing pages.
 - Styles: `src/styles/tokens.css` (colours, fonts, spacing), `chrome.css` (header and footer),
   `site.css` (marketing pages), `custom.css` (docs and blog). Black and white with one emerald

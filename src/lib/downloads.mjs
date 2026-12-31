@@ -12,8 +12,9 @@ export const binaries = channel('github-binaries');
 export const docker = channel('docker');
 export const npm = channel('npm');
 export const pypi = channel('pypi');
-/** Undefined until releases.json says that it is published. */
 export const homebrew = channel('homebrew');
+/** The tap is updated by hand after a release. Until then its line says which version it installs. */
+export const withHomebrew = `With Homebrew${homebrew && homebrew.version !== v ? `, still ${homebrew.version}` : ''}`;
 /** @type {{ os: string, arch: string, platform: string, file: string, url: string, sha256: string, size: number }[]} */
 export const artifacts = [...(binaries?.artifacts ?? [])].sort((a, b) => place(a) - place(b));
 export const filesFor = (/** @type {string} */ os) => artifacts.filter((a) => a.os === os);

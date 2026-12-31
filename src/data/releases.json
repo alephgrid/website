@@ -122,11 +122,15 @@
     },
     {
       "id": "homebrew",
-      "name": "Homebrew tap",
-      "published": false,
-      "notes": "for macOS",
-      "command": "brew install alephgrid/tap/alephgrid",
-      "switch": "The pages show this line when published is true. Set it only after an install that worked."
+      "name": "Homebrew — brew install alephgrid/tap/alephgrid",
+      "platforms": [
+        "macOS"
+      ],
+      "published": true,
+      "comment": "version is that of the formula in the tap. Change it only after an install of the new formula that worked.",
+      "version": "0.6.0",
+      "url": "https://github.com/alephgrid/homebrew-tap",
+      "command": "brew install alephgrid/tap/alephgrid"
     },
     {
       "id": "winget",

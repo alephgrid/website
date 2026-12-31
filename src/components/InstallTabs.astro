@@ -14,7 +14,12 @@ const tabs: Tab[] = [
   ready('github-binaries') && {
     key: 'sh', label: 'Script',
     lines: [`$ ${install}`, `$ ${installed}`], wrap: true,
-    note: `For macOS 11 or newer, or Linux with glibc 2.31 or newer. It downloads the file for your computer, checks its SHA-256 and puts it in your home folder. No administrator rights. <a href="${url('/install.sh')}">Read the script</a>, or put <code>-s -- --dry-run</code> after <code>sh</code> to see each step first. You can also <a href="${url('/download/')}">download the file yourself</a>.`,
+    note: `For macOS 11 or newer, or Linux with glibc 2.31 or newer. It downloads the file for your computer, checks its SHA-256, runs it once to read its version, and puts it in your home folder. No administrator rights. <a href="${url('/install.sh')}">Read the script</a>, or put <code>-s -- --dry-run</code> after <code>sh</code> to see each step first. You can also <a href="${url('/download/')}">download the file yourself</a>.`,
+  },
+  homebrew && {
+    key: 'brew', label: 'Homebrew',
+    rows: [['Install it', homebrew.command], ['Start it', 'alephgrid'], ['Update it', 'brew upgrade alephgrid']],
+    note: `For macOS 11 or newer. Homebrew installs version ${homebrew.version}, and checks its SHA-256.`,
   },
   hasWindows && {
     key: 'win', label: 'Windows', title: 'PowerShell',
@@ -30,11 +35,6 @@ const tabs: Tab[] = [
     key: 'py', label: 'Python',
     rows: [['Start it', 'uvx alephgrid'], ['Install, then start', 'pipx install alephgrid && alephgrid'], ['In an environment', 'pip install alephgrid']],
     note: 'macOS 11 or newer, Linux with glibc 2.31 or newer, or 64-bit Windows. No Python code runs; the wheel holds the same program.',
-  },
-  homebrew && {
-    key: 'brew', label: 'Homebrew',
-    rows: [['Install', homebrew.command], ['Start it', 'alephgrid']],
-    note: 'For macOS.',
   },
   ready('docker') && {
     key: 'docker', label: 'Docker',
