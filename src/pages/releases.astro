@@ -79,7 +79,7 @@ const known: [string, string, ...number[]][] = [
             <tr role="row">
               <td role="cell">{c.url ? <a href={c.url}>{c.name.replace(' — ', ': ')}</a> : c.name}{c.published && c.platforms && <span class="under"> For {c.platforms.join(', ')}</span>}</td>
               <td role="cell"><span class={c.published ? 'ready' : 'planned'}>{c.published ? 'Ready' : 'Planned'}</span></td>
-              <td role="cell">{c.published ? (c.requires ?? c.notes) : c.id === 'winget' ? `Needs a native Windows build first${releases.next?.adds.includes('windows') ? `: that comes with ${releases.next.version}` : ''}` : 'No date yet'}</td>
+              <td role="cell">{c.published ? (c.requires ?? c.notes ?? `Version ${c.version}`) : c.id === 'winget' ? `Needs a native Windows build first${releases.next?.adds.includes('windows') ? `: that comes with ${releases.next.version}` : ''}` : 'No date yet'}</td>
             </tr>
           ))}
         </tbody>
