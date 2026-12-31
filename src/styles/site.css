@@ -263,6 +263,8 @@ main{grid-column:2;border-inline:1px solid var(--line);min-width:0}
 .tabs [role=tab]:hover{color:var(--ink)}
 .tabs [role=tab][aria-selected=true]{color:var(--ink);border-color:var(--accent)}
 .tabs [role=tab]:focus-visible{outline-offset:-2px}
+/* Six tabs need 480 px and have 459 between 901 and 1000 px. */
+@media (min-width:901px) and (max-width:1000px){.tabs [role=tab]{padding-inline:12px}}
 .tabs .code{border:0;border-bottom:1px solid var(--line);border-radius:0;background:none}
 .tabs .note{padding:14px 16px 16px}
 .alts li{display:grid;grid-template-columns:148px minmax(0,1fr) auto;align-items:center;gap:4px 16px;min-height:56px;padding:8px 8px 8px 16px;border-bottom:1px solid var(--line);font-size:14px}
