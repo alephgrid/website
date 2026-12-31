@@ -51,7 +51,10 @@ alephgrid --auth accounts --data-dir ./try-team --no-browser
 |---|---|
 | The install script | The program, a service, a settings file and backups every 6 hours. For Linux with systemd. |
 | [Docker](#with-docker) | The same in a container |
-| [npm, Python or a download](../../install/) | Only the program. You make the service yourself. |
+| [The short command, npm, Python or a download](../../install/) | Only the program. You make the service yourself. |
+
+The install script here is `tools/install.sh` in the repository. The one at `alephgrid.dev/install.sh` is for one person's
+computer: it makes no service and no backups.
 
 The script needs an x86-64 or arm64 computer, glibc 2.31 or newer, `sudo`, and `curl` or `wget`. Get it and look at what it
 would do:

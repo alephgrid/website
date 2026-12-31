@@ -19,7 +19,7 @@ access lists, such as NTFS. The
 [operations guide](https://github.com/alephgrid/alephgrid/blob/main/docs/OPERATIONS.md#windows) lists what else is
 different there.
 
-`npx alephgrid` also needs Node 18 or newer. The [download page](/download/) has a file for each system.
+`npx alephgrid` also needs Node 18 or newer. The [download page](/download/) has a command and a file for each system.
 
 ## Files and tables
 

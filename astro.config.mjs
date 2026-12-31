@@ -7,6 +7,7 @@ import { sidebar } from './src/data/sidebar.mjs';
 import { llmsDescription, llmsDetails } from './src/lib/llms.mjs';
 import { categories, root as functionsRoot, functions, isReviewed, slugOf } from './src/lib/function-catalog.mjs';
 import markdownTwins from './src/integrations/markdown-twins.mjs';
+import installer from './src/integrations/install-script.mjs';
 import docsIndex from './src/integrations/docs-index.mjs';
 import releaseGuard from './src/integrations/release-guard.mjs';
 import plainLlmsHeader from './src/integrations/plain-llms-header.mjs';
@@ -43,6 +44,7 @@ export default defineConfig({
   integrations: [
     releaseGuard(), // first: no build with data that is not final
     markdownTwins({ site, base }),
+    installer({ site, base }), // after the twins: it adds to _headers
     docsIndex({ site }), // after the twins: it reads them
     plainLlmsHeader(),
     starlight({

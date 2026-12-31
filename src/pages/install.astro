@@ -17,14 +17,14 @@ const image = releases.channels.find((c) => c.id === 'docker')?.image;
 <SiteLayout page {...pages.install}>
   <header class="head">
     <h1 class="h1">Install Alephgrid</h1>
-    <p class="lead">Alephgrid is one program for macOS, Linux and Windows, with its screens built in. npm, PyPI and Docker all give you the same program, so use the tool you already have. To get a file for your computer, use the <a href={url('/download/')}>download page</a>.</p>
+    <p class="lead">Alephgrid is one program for macOS, Linux and Windows, with its screens built in. One command installs it. npm, PyPI and Docker give you the same program, if you have one of them already. The <a href={url('/download/')}>download page</a> shows what fits your computer.</p>
   </header>
 
   <section class="block" aria-labelledby="start">
     <div class="side"><h2 id="start">Start it</h2><p>Version {v}, released {releases.current.released}.</p></div>
     <div class="body">
       <div data-sel="out"><InstallTabs /></div>
-      <p class="txt">Started with npm, Python, a download or from source, Alephgrid needs no sign-in, and your browser opens on the home screen. Use that window. If you type the address into another one, you can look but not make changes; <code class="nb">alephgrid open</code>, in a second terminal in the same folder, opens a window that can. The Docker image opens no window and asks you to sign in.</p>
+      <p class="txt">Started with the script, npm, Python, a download or from source, Alephgrid needs no sign-in, and your browser opens on the home screen. Use that window. If you type the address into another one, you can look but not make changes; <code class="nb">alephgrid open</code>, in a second terminal in the same folder, opens a window that can. The Docker image opens no window and asks you to sign in.</p>
       <p class="txt">Keep the terminal open while you work, and press Ctrl+C there to stop. Workbooks are in <code class="nb">alephgrid-data</code>, inside the folder you started from. Start in the same folder next time, or the list is empty.</p>
       <p class="txt">Not sure that your file fits? See <a href={`${url('/performance/')}#fit`}>what was measured</a>.</p>
       <p class="txt">Add <code class="nb">--demo-rows 20000000</code> to the start command for a sample table of 20&nbsp;million flights.</p>
@@ -35,7 +35,7 @@ const image = releases.channels.find((c) => c.id === 'docker')?.image;
     <section class="block" id="downloads" aria-labelledby="files">
       <div class="side"><h2 id="files">Downloads</h2><p>Linux builds need glibc 2.31 or newer. macOS builds need macOS 11 or newer. The Windows build is for 64-bit Windows on Intel or AMD processors.</p></div>
       <div class="body">
-        <p class="txt">The <a href={url('/download/')}>download page</a> finds the file for your computer and shows how to check and start it.</p>
+        <p class="txt">The <a href={url('/download/')}>download page</a> shows how to check and start a file. macOS stops a file that you download in a browser the first time, because the program is not signed or notarized yet. The commands at the top of this page avoid that.</p>
         <p class="txt">Check an archive against <a href={binaries.checksums}>SHA256SUMS</a>. The archives are not yet signed. Every file, with a list of its components (SBOM), is on the <a href={binaries.url}>GitHub release</a>.</p>
         <DownloadTable />
         <p class="txt">We tested the Windows build on Windows Server 2022 only. Windows may warn about it, and Smart App Control may block it. Python functions and ADBC drivers do not work there. The <a href={windowsGuide}>Windows guide</a> has the details.</p>

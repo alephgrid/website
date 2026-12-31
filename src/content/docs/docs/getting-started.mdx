@@ -22,9 +22,16 @@ With uv:
 uvx alephgrid
 ```
 
-With neither, the [download page](../../download/) finds the file for your computer. On Windows it has a
-line for PowerShell too. The Windows program is not code-signed yet, so Windows may warn about it; the
-download page says what to do.
+With neither, on macOS or Linux, this installs it in your home folder:
+
+```bash
+curl -fsSL https://alephgrid.dev/install.sh | sh
+```
+
+It ends with the line that starts Alephgrid. The [download page](../../download/) says what the script does.
+
+On Windows, the download page has a line for PowerShell. The program is not code-signed yet, so Windows may
+warn about it; the page says what to do.
 
 Your browser opens on the home screen.
 
