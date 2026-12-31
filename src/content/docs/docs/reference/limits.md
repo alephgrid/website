@@ -51,5 +51,4 @@ such a change.
 
 ## Known issues
 
-The [changelog](https://github.com/alephgrid/alephgrid/blob/v0.6.0/CHANGELOG.md#known-issues) lists the issues known
-when 0.6.0 came out. The [releases page](/releases/) names the ones to know first.
+The [releases page](/releases/) names the ones to know first, and links the full list of the release.

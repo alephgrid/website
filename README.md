@@ -59,6 +59,7 @@ Hosting is **Cloudflare Workers static assets** (`wrangler.jsonc`), with one sma
   accent. Dark by default; the docs also offer light.
 - Fonts: Geist and Geist Mono in `src/fonts/`, with their OFL licence.
 - Share picture: edit `scripts/og.html`, then `PLAYWRIGHT_FROM=../alephgrid/web/package.json npm run og`.
+  Pages with a headline of their own: edit `src/data/cards.mjs`, then `node scripts/make-page-og.mjs`.
   Playwright comes from a checkout of the product repository beside this one.
 - Icons: `npm run icons`, from `public/favicon.svg`.
 
