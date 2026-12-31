@@ -38,14 +38,15 @@ function computer({ s, m, libc = '', rosetta = '0', macos = '15.1' } = MAC) {
 }
 
 /** Made-up release data and an archive that goes with it. */
-function release(version, { says = `alephgrid ${version}`, target = TARGETS['mac-arm64'], more = () => {} } = {}) {
+function release(version, { says = `alephgrid ${version}`, target = TARGETS['mac-arm64'], more = () => {}, beside } = {}) {
   const dir = mkdtempSync(join(all, 'release ')), name = `alephgrid-${version}-${target}`;
   mkdirSync(join(dir, name));
   program(join(dir, name, 'alephgrid'), `echo '${says}'`);
   for (const file of FILES.slice(1)) writeFileSync(join(dir, name, file), version);
   more(join(dir, name));
   const archive = join(dir, `${name}.tar.gz`);
-  assert.equal(spawnSync('tar', ['-czf', archive, '-C', dir, name]).status, 0);
+  if (beside) writeFileSync(join(dir, beside), '');
+  assert.equal(spawnSync('tar', ['-czf', archive, '-C', dir, name, ...(beside ? [beside] : [])]).status, 0);
   const sha256 = createHash('sha256').update(readFileSync(archive)).digest('hex');
   const artifacts = Object.values(TARGETS).map((t) => {
     const file = `alephgrid-${version}-${t}.tar.gz`;
@@ -131,6 +132,8 @@ for (const shell of shells) {
     writeFileSync(join(pc.programs, '1.0.0/alephgrid-data/mine'), 'x');
     const second = pc.run(script, ['--archive', archive], { shell });
     assert.equal(second.code, 0, second.err);
+    assert.match(second.out, /^Alephgrid 1\.0\.0 is already installed here\. Installing it again\.$/m);
+    assert.doesNotMatch(first.out, /already installed/);
     assert.ok(existsSync(join(pc.programs, '1.0.0/alephgrid-data/mine')));
     assert.deepEqual(readdirSync(pc.programs), ['1.0.0']);
     assert.deepEqual(readdirSync(join(pc.home, '.local/bin')), ['alephgrid']);
@@ -236,7 +239,7 @@ test('a download that fails leaves nothing behind', () => {
 test('without curl it uses wget; without a checksum tool it downloads nothing', () => {
   const pc = computer(), { archive, script } = release('1.0.0'), few = join(pc.root, 'few');
   mkdirSync(few);
-  for (const tool of ['sh', 'awk', 'cat', 'cp', 'cut', 'gzip', 'id', 'ln', 'mkdir', 'mktemp', 'mv', 'readlink', 'rm', 'sed', 'tar']) {
+  for (const tool of ['sh', 'awk', 'cat', 'cp', 'cut', 'dirname', 'gzip', 'id', 'ln', 'mkdir', 'mktemp', 'mv', 'readlink', 'rm', 'rmdir', 'sed', 'tar']) {
     symlinkSync(spawnSync('sh', ['-c', `command -v ${tool}`], { encoding: 'utf8' }).stdout.trim(), join(few, tool));
   }
   for (const tool of ['uname', 'sysctl', 'sw_vers', 'getconf']) symlinkSync(join(pc.stubs, tool), join(few, tool));
@@ -257,36 +260,59 @@ test('a program that does not start, or is another version, is not installed', (
   const { code, err } = pc.run(script, ['--archive', archive]);
   assert.equal(code, 1);
   assert.match(err, /says that it is "alephgrid 0\.9\.0", not "alephgrid 1\.0\.0"/);
-  assert.ok(!existsSync(pc.link));
-  assert.deepEqual(readdirSync(pc.programs), []);
+  pc.untouched();
   const broken = release('1.0.0', { more: (dir) => program(join(dir, 'alephgrid'), 'echo "a library is missing" >&2; exit 1') });
   assert.match(pc.run(broken.script, ['--archive', broken.archive]).err, /does not start on this computer.*\na library is missing/);
 });
 
-test('an install that was stopped half way is finished by the next run', () => {
-  for (const there of [[], ['LICENSE'], ['LICENSE', 'NOTICE', 'CHANGELOG.md']]) {
-    const pc = computer(), { archive, script } = release('1.0.0'), folder = join(pc.programs, '1.0.0');
+test('an empty folder is filled, and one with a file of the same name as ours is left alone', () => {
+  const { archive, script } = release('1.0.0');
+  const pc = computer();
+  mkdirSync(join(pc.programs, '1.0.0'), { recursive: true });
+  assert.equal(pc.run(script, ['--archive', archive]).code, 0);
+  assert.deepEqual(readdirSync(join(pc.programs, '1.0.0')).sort(), [...FILES].sort());
+  for (const [name, make] of [['README.md', (at) => writeFileSync(at, 'mine')], ['LICENSE', mkdirSync], ['alephgrid', mkdirSync]]) {
+    const other = computer(), folder = join(other.programs, '1.0.0');
     mkdirSync(folder, { recursive: true });
-    for (const file of there) writeFileSync(join(folder, file), 'old');
-    const { code, err } = pc.run(script, ['--archive', archive]);
-    assert.equal(code, 0, err);
-    assert.deepEqual(readdirSync(folder).sort(), [...FILES].sort());
-    assert.equal(readFileSync(join(folder, 'LICENSE'), 'utf8'), '1.0.0');
+    make(join(folder, name));
+    assert.match(other.run(script, ['--archive', archive]).err, /with something else in it/, name);
+    assert.deepEqual(readdirSync(folder), [name]);
+    if (name === 'README.md') assert.equal(readFileSync(join(folder, name), 'utf8'), 'mine');
   }
 });
 
-test('Ctrl+C and a closed terminal during the download leave nothing behind', async () => {
-  for (const signal of ['SIGINT', 'SIGTERM', 'SIGHUP']) {
+test('Ctrl+C and a closed terminal, while it downloads or unpacks, leave nothing behind', async () => {
+  const { archive, script } = release('1.0.0');
+  for (const shell of shells) for (const tool of ['curl', 'tar']) for (const [signal, status] of [['SIGINT', 130], ['SIGTERM', 143], ['SIGHUP', 129]]) {
     const pc = computer();
-    program(join(pc.stubs, 'curl'), `echo started > '${pc.root}/calls'\nsleep 1`);
-    const child = spawn('sh', ['-s'], { cwd: pc.root, stdio: ['pipe', 'ignore', 'ignore'], env: { HOME: pc.home, TMPDIR: pc.tmp, PATH: `${pc.stubs}:${process.env.PATH}` } });
+    program(join(pc.stubs, tool), `echo started > '${pc.root}/calls'\nsleep 0.3`);
+    const child = spawn(shell, ['-s', '--', ...(tool === 'tar' ? ['--archive', archive] : [])], { cwd: pc.root, stdio: ['pipe', 'ignore', 'pipe'], env: { HOME: pc.home, TMPDIR: pc.tmp, PATH: `${pc.stubs}:${process.env.PATH}` } });
+    let err = '';
+    child.stderr.on('data', (text) => { err += text; });
     const closed = new Promise((done) => child.on('close', done));
-    child.stdin.end(real);
+    child.stdin.end(script);
     for (let i = 0; i < 500 && !existsSync(join(pc.root, 'calls')); i += 1) await new Promise((done) => setTimeout(done, 20));
     child.kill(signal);
-    const code = await closed;
-    assert.ok(code > 128, `${signal}: ${code}`);
+    assert.equal(await closed, status, `${shell} ${tool} ${signal}`);
+    assert.match(err, /^Stopped\. Nothing was installed\.$/m);
     pc.untouched();
+  }
+});
+
+test('a run that fails takes away the folders it made, and no other', () => {
+  const { archive, script } = release('1.0.0', { says: 'alephgrid 0.9.0' });
+  const pc = computer();
+  mkdirSync(join(pc.home, '.local/bin'), { recursive: true }); // empty, but not made by this run
+  pc.run(script, ['--archive', archive]);
+  assert.deepEqual(readdirSync(join(pc.home, '.local')), ['bin']);
+});
+
+test('a slash at the end of --dir makes no difference', () => {
+  const pc = computer(), { archive, script } = release('1.0.0');
+  for (const dir of ['apps//', 'apps', 'apps/']) {
+    const { code, err } = pc.run(script, ['--archive', archive, '--dir', dir]);
+    assert.equal(code, 0, err);
+    assert.ok(readlinkSync(pc.link).endsWith('/apps/1.0.0/alephgrid'));
   }
 });
 
@@ -303,10 +329,25 @@ test('a link that leads to a folder, or deeper than a version, is not ours', () 
   }
 });
 
-test('an archive with a folder in it is refused: the lines that remove a version name plain files only', () => {
-  const pc = computer(), { archive, script } = release('1.0.0', { more: (dir) => mkdirSync(join(dir, 'docs')) });
-  assert.match(pc.run(script, ['--archive', archive]).err, /other than plain files/);
-  assert.ok(!existsSync(pc.link));
+test('an archive must hold exactly one folder with the six files', () => {
+  const file = (name) => (dir) => writeFileSync(join(dir, name), '');
+  for (const [what, more] of [
+    ['a folder', (dir) => mkdirSync(join(dir, 'docs'))],
+    ['one more file', file('extra')],
+    ['a hidden file', file('.hidden')],
+    ['two of the names in one', file('LICENSE NOTICE')],
+    ['a file less', (dir) => rmSync(join(dir, 'NOTICE'))],
+    ['a link', (dir) => { rmSync(join(dir, 'NOTICE')); symlinkSync('LICENSE', join(dir, 'NOTICE')); }],
+  ]) {
+    const pc = computer(), { archive, script } = release('1.0.0', { more });
+    assert.match(pc.run(script, ['--archive', archive]).err, /does not hold what a release of Alephgrid holds/, what);
+    pc.untouched();
+  }
+  for (const beside of ['beside', '.beside']) {
+    const pc = computer(), { archive, script } = release('1.0.0', { beside });
+    assert.match(pc.run(script, ['--archive', archive]).err, /does not hold what a release of Alephgrid holds/, beside);
+    pc.untouched();
+  }
 });
 
 test('a pre-release is refused, unless this is a look on your own computer', () => {

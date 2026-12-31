@@ -10,7 +10,7 @@ import Rows from '../components/Rows.astro';
 import releases from '../data/releases.json';
 import { url, repo } from '../data/nav';
 import { detect, find } from '../lib/detect.mjs';
-import { artifacts, binaries, buttonFor, docker, dockerLogs, dockerRun, filesFor, hasWindows, homebrew, install, installed, npm, powershell, powershellScript, pypi, windowsGuide, windowsParts, withHomebrew } from '../lib/downloads.mjs';
+import { artifacts, binaries, buttonFor, docker, dockerLogs, dockerRun, filesFor, hasWindows, homebrew, homebrewBehind, install, installed, npm, powershell, powershellScript, pypi, windowsGuide, windowsParts, windowsStart, withHomebrew } from '../lib/downloads.mjs';
 import { systems } from '../lib/picker.mjs';
 
 const v = releases.current.version;
@@ -56,14 +56,10 @@ const early = `(() => { const page = document.currentScript.parentElement; page.
       <section class="block" data-for={os} aria-labelledby={os}>
         <div class="side"><h2 id={os}>{os === 'mac' ? 'macOS' : 'Linux'}</h2></div>
         <div class="body">
-          <Code label="install command" lines={[`$ ${install}`]} data-wrap />
-          <ul class="lines">
-            <li>Downloads the file for this computer.</li>
-            <li>Checks its SHA-256.</li>
-            <li>Runs the program once to read its version.</li>
-            <li>Puts it in your home folder. No administrator rights.</li>
-          </ul>
-          <p class="txt">Then start it with <code class="nb">{installed}</code>. The script says when the short name <code>alephgrid</code> is enough. It also prints how to update and remove it. The lines that remove it leave your workbooks alone. <a href={url('/install.sh')}>Read the script</a></p>
+          {os === 'mac' && <p class="txt">To open Terminal, press Cmd+Space, type <b>Terminal</b> and press Return.</p>}
+          <Code title={os === 'mac' ? 'Paste this into Terminal' : 'Paste this into a terminal'} label="install command" lines={[`$ ${install}`]} data-wrap />
+          <Rows rows={[['Then start it', installed]]} />
+          <p class="txt">The script downloads the file for this computer, checks its SHA-256, runs it once to read its version, and puts it in your home folder. It needs no administrator rights, and it prints how to update and remove Alephgrid. <a href={url('/install.sh')}>Read the script</a></p>
           <h3 class="h3">Or, if you have one of these</h3>
           <Rows rows={os === 'mac' && homebrew ? [[withHomebrew, homebrew.command], ...commands] : commands} />
           {os === 'mac'
@@ -71,7 +67,7 @@ const early = `(() => { const page = document.currentScript.parentElement; page.
             : <p class="txt">Needs glibc 2.31 or newer. For a server that runs all the time, use the <a href={`${url('/docs/self-hosting/')}#install-it`}>server script</a>.</p>}
           <h3 class="h3" id={`${os}-file`}>Download the file yourself</h3>
           {os === 'mac'
-            ? <p class="txt">A file you download in a browser is stopped by macOS the first time, because the program is not signed or notarized yet. A command above avoids this.</p>
+            ? <p class="txt">A file you download in a browser is stopped by macOS the first time, because the program is not signed or notarized yet. A command above avoids this. If you have the file already, see <a href="#mac-open">how to open it</a>.</p>
             : <p class="txt">The commands above are quicker. The archives are not signed yet.</p>}
           <Files os={os}>
             {os === 'mac'
@@ -102,14 +98,10 @@ const early = `(() => { const page = document.currentScript.parentElement; page.
       <section class="block" data-for={parts.native} aria-labelledby="windows">
         <div class="side"><h2 id="windows">Windows</h2></div>
         <div class="body">
-          <Code title="PowerShell" label="PowerShell install command" lines={[powershell]} data-wrap />
-          <ul class="lines">
-            <li>Downloads the zip.</li>
-            <li>Checks its SHA-256.</li>
-            <li>Puts it in your user folder. No administrator rights.</li>
-          </ul>
-          <p class="txt">Run it in PowerShell. Then open a new terminal and start it with <code>alephgrid --data-dir "$HOME\alephgrid-data"</code>. <a href={powershellScript}>Read the script</a></p>
-          <p class="txt">For 64-bit Windows on Intel or AMD processors. We tested on Windows Server 2022 only, not on Windows 10 or 11. Smart App Control on Windows 11 <a href="#windows-open">may block it</a>. Windows on Arm? <a href="#windows-arm" data-pick="windows-arm64">Use Docker</a>. There is no native build for Arm.</p>
+          <Code title="Paste this into PowerShell" label="PowerShell install command" lines={[powershell]} data-wrap />
+          <Rows rows={[['Then start it', windowsStart]]} />
+          <p class="txt">The script downloads the zip, checks its SHA-256, runs the program once to read its version, and puts it in your user folder. It needs no administrator rights. It adds that folder to your own PATH, and prints how to remove Alephgrid. <a href={powershellScript}>Read the script</a></p>
+          <p class="txt">For 64-bit Windows on Intel or AMD processors. We tested on Windows Server 2022 only, not on Windows 10 or 11. Smart App Control on Windows&nbsp;11 <a href="#windows-open">may block it</a>. Windows on Arm? <a href="#windows-arm" data-pick="windows-arm64">Use Docker</a>. There is no native build for Arm.</p>
           <h3 class="h3">Or, if you have one of these</h3>
           <Rows rows={commands} />
           <h3 class="h3" id="windows-file">Download the zip yourself</h3>
@@ -124,7 +116,7 @@ const early = `(() => { const page = document.currentScript.parentElement; page.
           <p class="txt">Run these in PowerShell, in the folder of the download. The first answer must be the SHA-256 above.</p>
           <h3 class="h3" id="windows-open">If Windows blocks it</h3>
           <p class="txt">Windows may show “Windows protected your PC”. Check the download first. If it matches, choose <b>More info</b>, then <b>Run anyway</b>. Your organization may have turned that choice off.</p>
-          <p class="txt">On Windows 11, Smart App Control may block the program, however you installed it, and it has no “Run anyway”. Use Docker there. Docker needs administrator rights to set up. Some things <a href={windowsGuide}>are different on Windows</a>.</p>
+          <p class="txt">On Windows&nbsp;11, Smart App Control may block the program, however you installed it, and it has no “Run anyway”. Use Docker there. Docker needs administrator rights to set up. Some things <a href={windowsGuide}>are different on Windows</a>.</p>
         </div>
       </section>
     )}
@@ -196,7 +188,7 @@ const early = `(() => { const page = document.currentScript.parentElement; page.
     )}
 
     <section class="block" aria-labelledby="packages">
-      <div class="side"><h2 id="packages">Package managers</h2><p>All of them give you the same program.</p></div>
+      <div class="side"><h2 id="packages">Package managers</h2><p>{homebrewBehind ? `Homebrew has version ${homebrew?.version}. The others have ${v}.` : 'All of them give you the same program.'}</p></div>
       <div class="body">
         <Rows rows={[
           homebrew && [withHomebrew.replace('With ', ''), homebrew.command],

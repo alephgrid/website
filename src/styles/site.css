@@ -264,7 +264,7 @@ main{grid-column:2;border-inline:1px solid var(--line);min-width:0}
 .tabs [role=tab][aria-selected=true]{color:var(--ink);border-color:var(--accent)}
 .tabs [role=tab]:focus-visible{outline-offset:-2px}
 /* Six tabs need 480 px and have 459 between 901 and 1000 px. */
-@media (min-width:901px) and (max-width:1000px){.tabs [role=tab]{padding-inline:12px}}
+@media (min-width:901px) and (max-width:1000px){.tabs [role=tab]{padding-inline:12px}.tabs :has(>:nth-child(7))>[role=tab]{padding-inline:9px}}
 .tabs .code{border:0;border-bottom:1px solid var(--line);border-radius:0;background:none}
 .tabs .note{padding:14px 16px 16px}
 .alts li{display:grid;grid-template-columns:148px minmax(0,1fr) auto;align-items:center;gap:4px 16px;min-height:56px;padding:8px 8px 8px 16px;border-bottom:1px solid var(--line);font-size:14px}
@@ -622,8 +622,6 @@ main{grid-column:2;border-inline:1px solid var(--line);min-width:0}
 [data-chip=arm64] [data-arch=x64],[data-chip=x64] [data-arch=arm64],[data-chip=wait] [data-arch]:not([data-likely]),:is([data-chip=arm64],[data-chip=x64],[data-chip=wait]) .ask,.other{display:none}
 [data-chip=arm64] [data-other=x64],[data-chip=x64] [data-other=arm64],[data-chip=wait] [data-other]:not([data-likely]){display:block}
 [data-chip=wait] .offer{visibility:hidden}
-/* What a script does, a line each. */
-.lines{display:grid;gap:4px;font-size:17px;line-height:27px;color:var(--ink-2)}.block .body>.code+.lines,.block .body>.lines+.txt{margin-top:16px}
 .offer{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
 .block .body>.tabs+.txt,.block .body>.does+.txt{margin-top:16px}.does+.does{margin-top:24px}.does .txt{margin-bottom:12px}
 .txt b{font-weight:500;color:var(--ink)}
@@ -644,7 +642,7 @@ main{grid-column:2;border-inline:1px solid var(--line);min-width:0}
 .run{max-width:100%}.run code{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .under{display:block;font-size:13px;line-height:18px;color:var(--ink-3);white-space:normal}
 .side .act{margin-top:20px}
-@media (min-width:561px){.ways th:first-child{width:46%}}
+@media (min-width:561px){.ways th:first-child{width:46%}}.ways td:first-child{white-space:normal}
 @media (min-width:561px){.sums :is(th,td):nth-child(2){text-align:right;padding-right:24px}}
 /* From here the column is wide enough for a whole checksum. */
 @media (min-width:1200px){.sums code{white-space:nowrap}}
@@ -668,7 +666,7 @@ main{grid-column:2;border-inline:1px solid var(--line);min-width:0}
 }
 @media (max-width:560px){
   .txt code.nb{white-space:normal;overflow-wrap:anywhere}
-  [data-download] .alts code{white-space:normal;overflow-wrap:anywhere}
+  .tabs .alts code{white-space:normal;overflow-wrap:anywhere}
   main .code[data-wrap] pre{white-space:pre-wrap!important;overflow-wrap:anywhere!important}
   .hero .runson{margin-top:-8px;margin-bottom:24px}
   .files .copy{margin-right:0}

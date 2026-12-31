@@ -12,7 +12,7 @@ const ready = (id: string) => releases.channels.some((c) => c.id === id && c.pub
 type Tab = { key: string; label: string; title?: string; rows?: [string, string][]; lines?: string[]; wrap?: boolean; note: string };
 const tabs: Tab[] = [
   ready('github-binaries') && {
-    key: 'sh', label: 'Script',
+    key: 'sh', label: 'Script', title: 'Paste this into a terminal',
     lines: [`$ ${install}`, `$ ${installed}`], wrap: true,
     note: `For macOS 11 or newer, or Linux with glibc 2.31 or newer. It downloads the file for your computer, checks its SHA-256, runs it once to read its version, and puts it in your home folder. No administrator rights. <a href="${url('/install.sh')}">Read the script</a>, or put <code>-s -- --dry-run</code> after <code>sh</code> to see each step first. You can also <a href="${url('/download/')}">download the file yourself</a>.`,
   },
@@ -22,9 +22,9 @@ const tabs: Tab[] = [
     note: `For macOS 11 or newer. Homebrew installs version ${homebrew.version}, and checks its SHA-256.`,
   },
   hasWindows && {
-    key: 'win', label: 'Windows', title: 'PowerShell',
+    key: 'win', label: 'Windows', title: 'Paste this into PowerShell',
     lines: [powershell], wrap: true,
-    note: `Run it in PowerShell. Then open a new terminal and start Alephgrid with <code>alephgrid --data-dir "$HOME\\alephgrid-data"</code>. For Windows without Node or Python, on Intel or AMD processors. It checks the SHA-256 of the download and needs no administrator rights. The program is not code-signed yet: <a href="${windowsGuide}">what Windows may show</a>.`,
+    note: `Then start Alephgrid with <code>alephgrid --data-dir "$HOME\\alephgrid-data"</code>. For Windows without Node or Python, on Intel or AMD processors. It checks the SHA-256 of the download and needs no administrator rights. The program is not code-signed yet: <a href="${windowsGuide}">what Windows may show</a>.`,
   },
   ready('npm') && {
     key: 'npm', label: 'npm',

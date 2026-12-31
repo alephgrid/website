@@ -18,7 +18,7 @@
 
 version='@VERSION@'
 base_url='@BASE_URL@'
-# What a release file holds, all of it plain files. removal() names them.
+# What a release file holds: these plain files and nothing else. removal() names them.
 files='alephgrid CHANGELOG.md LICENSE NOTICE README.md THIRD-PARTY-NOTICES.md'
 
 # The SHA-256 of each file, from the release.
@@ -103,11 +103,22 @@ download() {
   fi
 }
 
-# True when a folder holds nothing but files of ours: an earlier run that was stopped before the program was in place.
-unfinished() {
+# True when a folder holds nothing but the names in $2, hidden ones too. With an empty $2: when it is empty.
+holds_only() {
   for one in "$1"/* "$1"/.*; do
-    if [ ! -e "$one" ] && [ ! -L "$one" ]; then continue; fi
-    case " . .. $files " in *" ${one##*/} "*) ;; *) return 1 ;; esac
+    case "${one##*/}" in . | ..) continue ;; esac
+    if [ ! -e "$one" ] && [ ! -L "$one" ]; then continue; fi # a pattern that matched nothing
+    case "${one##*/}" in *' '*) return 1 ;; esac
+    case " $2 " in *" ${one##*/} "*) ;; *) return 1 ;; esac
+  done
+  return 0
+}
+
+# True when the unpacked archive is one folder with exactly our files in it, all of them plain files.
+is_release() {
+  holds_only "$1" "$2" && [ ! -L "$1/$2" ] && holds_only "$1/$2" "$files" || return 1
+  for one in $files; do
+    if [ ! -f "$1/$2/$one" ] || [ -L "$1/$2/$one" ]; then return 1; fi
   done
 }
 
@@ -118,14 +129,36 @@ removal() {
   say "  rmdir $(typed "$1")"
 }
 
+# The first folder on the way to $1 that is not there yet, or nothing.
+first_missing() {
+  up=$1 top=''
+  while [ ! -e "$up" ]; do top=$up up=$(dirname "$up"); done
+  printf '%s' "$top"
+}
+
+# Takes away the folders from $1 up to $2, which this run made. rmdir stops at the first that is not empty.
+unmake() {
+  up=$1
+  while [ -n "$2" ] && rmdir "$up" 2>/dev/null && [ "$up" != "$2" ]; do up=$(dirname "$up"); done
+}
+
 clean_up() {
   if [ -n "$work" ]; then rm -rf "$work"; fi
   if [ -n "$stage" ]; then rm -rf "$stage"; fi
+  unmake "$root" "$made_root"
+  unmake "$bin" "$made_bin"
+}
+
+# After Ctrl+C, or when the terminal is closed. The exit then runs clean_up.
+stopped() {
+  if [ "$placing" = 0 ]; then why='Stopped. Nothing was installed.'; else why='Stopped before the end. Run the same command again.'; fi
+  printf '\n%s\n' "$why" >&2 || :
+  exit "$1"
 }
 
 main() {
   set -eu
-  dry_run=0 archive='' root='' work='' stage=''
+  dry_run=0 archive='' root='' work='' stage='' made_root='' made_bin='' placing=0
   while [ $# -gt 0 ]; do
     case "$1" in
       --dry-run) dry_run=1 ;;
@@ -149,6 +182,7 @@ main() {
     case "${XDG_DATA_HOME:-}" in /*) root="$XDG_DATA_HOME/alephgrid" ;; *) root="$HOME/.local/share/alephgrid" ;; esac
   fi
   case "$root" in /*) ;; *) root="$PWD/$root" ;; esac
+  while [ "$root" != / ] && [ "$root" != "${root%/}" ]; do root=${root%/}; done
   folder="$root/$version"
   bin="$HOME/.local/bin"
   link="$bin/alephgrid"
@@ -178,7 +212,7 @@ main() {
       die "$link is there already${before:+ (it leads to $before)}, and it does not belong to $root. Remove it the way it was installed, then run this again. Nothing was changed."
     fi
   fi
-  if [ -L "$folder" ] || { [ -e "$folder" ] && [ ! -f "$folder/alephgrid" ] && ! { [ -d "$folder" ] && unfinished "$folder"; }; }; then
+  if [ -L "$folder" ] || { [ -e "$folder" ] && [ ! -f "$folder/alephgrid" ] && ! { [ -d "$folder" ] && holds_only "$folder" ''; }; }; then
     die "$folder is there already, with something else in it. Move it to another place, then run this again. Nothing was changed."
   fi
 
@@ -194,10 +228,12 @@ main() {
     exit 0
   fi
 
+  if [ -f "$folder/alephgrid" ]; then say "Alephgrid $version is already installed here. Installing it again."; fi
+
   trap clean_up EXIT
-  trap 'exit 129' HUP
-  trap 'exit 130' INT
-  trap 'exit 143' TERM
+  trap 'stopped 129' HUP
+  trap 'stopped 130' INT
+  trap 'stopped 143' TERM
   work=$(mktemp -d "${TMPDIR:-/tmp}/alephgrid.XXXXXX") || die "could not make a temporary folder."
   if [ -n "$archive" ]; then
     say "Using $archive"
@@ -214,18 +250,18 @@ main() {
   fi
   say "The SHA-256 is right."
 
+  made_root=$(first_missing "$root")
+  made_bin=$(first_missing "$bin")
   mkdir -p "$root" "$bin" || die "could not make $root and $bin."
   stage=$(mktemp -d "$root/.new.XXXXXX") || die "could not write to $root."
   tar -xzof "$work/$file" -C "$stage" || die "could not unpack the file. Nothing was installed."
-  if [ ! -f "$stage/$name/alephgrid" ] || [ -L "$stage/$name/alephgrid" ]; then die "the file has no program in it. Nothing was installed."; fi
-  for one in "$stage/$name"/*; do
-    if [ ! -f "$one" ] || [ -L "$one" ]; then die "the file holds something other than plain files. Nothing was installed."; fi
-  done
+  is_release "$stage" "$name" || die "the file does not hold what a release of Alephgrid holds. Nothing was installed."
   reported=$("$stage/$name/alephgrid" --version </dev/null 2>"$work/why") ||
     die "the program does not start on this computer. Nothing was installed.
 $(head -n 5 "$work/why")"
   [ "$reported" = "alephgrid $version" ] || die "the program in the file says that it is \"$reported\", not \"alephgrid $version\". Nothing was installed."
 
+  placing=1
   if [ ! -e "$folder" ]; then
     mv "$stage/$name" "$folder" || die "could not write to $root." # one step: all of it or nothing
   else
@@ -235,6 +271,7 @@ $(head -n 5 "$work/why")"
   ln -s "$folder/alephgrid" "$stage/link"
   mv -f "$stage/link" "$link" || die "could not write $link."
 
+  trap - HUP INT TERM # it is all in place
   say "Alephgrid $version is installed in $folder"
   say
   start=alephgrid
