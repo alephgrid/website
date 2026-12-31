@@ -1,3 +1,4 @@
+import { edge } from '../lib/edge.mjs';
 import { LAST, record } from '../lib/orders.js';
 
 (() => {
@@ -211,11 +212,6 @@ import { LAST, record } from '../lib/orders.js';
   });
 
   /* What scrolls sideways fades at the right edge until its end is reached. */
-  const edge = (e) => {
-    const cut = e.scrollLeft + e.clientWidth < e.scrollWidth - 1;
-    e.classList.toggle('cut', cut);
-    if (cut && !e.hasAttribute('tabindex')) { e.tabIndex = 0; e.setAttribute('role', 'region'); e.setAttribute('aria-label', e.dataset.name ? `${e.dataset.name}, scrolls sideways` : 'Command'); }
-  };
   const watch = new ResizeObserver((all) => all.forEach((x) => edge(x.target)));
   $$('.grid .scroll, .wide .scroll, main pre, .alts code').forEach((e) => { watch.observe(e); e.addEventListener('scroll', () => edge(e), { passive: true }); });
 
@@ -226,7 +222,8 @@ import { LAST, record } from '../lib/orders.js';
     try { await navigator.clipboard.writeText(text); } catch { ok = false; }
     word.textContent = ok ? 'Copied' : 'Select it';
     b.classList.toggle('ok', ok);
+    b.classList.toggle('no', !ok); // shows the word where phones hide it
     told.textContent = ok ? 'Copied' : 'Could not copy. Select the text instead.';
-    setTimeout(() => { word.textContent = 'Copy'; b.classList.remove('ok'); told.textContent = ''; }, 1600);
+    setTimeout(() => { word.textContent = 'Copy'; b.classList.remove('ok', 'no'); told.textContent = ''; }, ok ? 1600 : 4000);
   }));
 })();

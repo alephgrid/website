@@ -39,3 +39,29 @@ export function detect(nav, hints) {
   const panel = os === 'other' || arch === '32-bit' ? '' : os === 'windows' && arch === 'arm64' ? 'windows-arm64' : os;
   return { os, arch, panel };
 }
+
+/**
+ * Shows the part for this computer before the page is drawn, then asks the browser for the processor. A
+ * browser may refuse, or never answer: after a second, what it said at first stands. The page prints this
+ * function too. While it waits, data-chip is "wait", and the page keeps the room for one file.
+ *
+ * @param {HTMLElement} page
+ * @param {any} nav
+ * @param {typeof detect} detect
+ * @returns {Promise<ReturnType<typeof detect>>} what was found in the end
+ */
+export function find(page, nav, detect) {
+  const show = (/** @type {ReturnType<typeof detect>} */ now) => {
+    if (page.dataset.chosen) return now; // the visitor was faster
+    page.dataset.panel = now.panel;
+    page.dataset.chip = now.arch === 'arm64' || now.arch === 'x64' ? now.arch : '';
+    return now;
+  };
+  const first = show(detect(nav)), data = nav.userAgentData;
+  if (!data || !data.getHighEntropyValues || first.os === 'phone') return Promise.resolve(first);
+  page.dataset.chip = 'wait';
+  return Promise.race([
+    data.getHighEntropyValues(['architecture', 'bitness', 'platform', 'wow64']).catch(() => undefined),
+    new Promise((done) => setTimeout(done, 1000)),
+  ]).then((hints) => show(detect(nav, hints)));
+}

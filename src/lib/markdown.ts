@@ -15,7 +15,7 @@ import { visit } from 'unist-util-visit';
 // Controls, decoration and text that only makes sense next to a control.
 const drop = [
   '[aria-hidden="true"]', 'script', 'style', 'link', 'form', 'button', '[role="tablist"]', '[role="scrollbar"]',
-  '.sl-anchor-link', '.sr-only', '.only-light', '.codebar', '.wire', '.swipe', '.over', '.win > .title', '.run .d', '.picker',
+  '.sl-anchor-link', '.sr-only', '.only-light', '.codebar', '.wire', '.swipe', '.over', '.win > .title', '.run .d', '.sys', '.other', '[data-said]',
 ];
 
 const el = (tagName: string, children: ElementContent[], properties: Element['properties'] = {}): Element =>
