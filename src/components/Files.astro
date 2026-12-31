@@ -1,0 +1,17 @@
+---
+// The archives of one system, as buttons, each with its checksum. The download page puts the one for the
+// visitor's processor first; every row has the same height, so nothing moves.
+import Copy from './Copy.astro';
+import { buttonFor, filesFor, megabytes } from '../lib/downloads.mjs';
+const { os } = Astro.props as { os: string };
+---
+<ul class="files" data-files>
+  {filesFor(os).map((a) => (
+    <li data-arch={a.arch}>
+      <a class="btn" href={a.url}>{buttonFor(a)}</a>
+      <span class="what">{a.file}, <span class="nb">{megabytes(a.size)}</span></span>
+      <span class="sha">SHA-256 <code data-cmd>{a.sha256}</code></span>
+      <Copy label={`SHA-256 of ${a.file}`} />
+    </li>
+  ))}
+</ul>

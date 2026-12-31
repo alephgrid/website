@@ -5,6 +5,7 @@ import InstallTabs from '../components/InstallTabs.astro';
 import Code from '../components/Code.astro';
 import Close from '../components/Close.astro';
 import releases from '../data/releases.json';
+import DownloadTable from '../components/DownloadTable.astro';
 import { url } from '../data/nav';
 
 const v = releases.current.version;
@@ -31,10 +32,9 @@ const image = releases.channels.find((c) => c.id === 'docker')?.image;
     <section class="block" id="downloads" aria-labelledby="files">
       <div class="side"><h2 id="files">Downloads</h2><p>Linux builds need glibc 2.31 or newer. macOS builds need macOS 11 or newer.</p></div>
       <div class="body">
+        <p class="txt">The <a href={url('/download/')}>download page</a> finds the file for your computer and shows how to check and start it.</p>
         <p class="txt">Check an archive against <a href={binaries.checksums}>SHA256SUMS</a>. The archives are not yet signed. Every file, with a list of its components (SBOM), is on the <a href={binaries.url}>GitHub release</a>.</p>
-        <ul class="dl" data-sel="out">
-          {binaries.artifacts.map((a) => <li><span>{a.platform}</span><a href={a.url}>{a.file}</a><code>{a.sha256}</code></li>)}
-        </ul>
+        <DownloadTable />
       </div>
     </section>
   )}

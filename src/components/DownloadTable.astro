@@ -1,0 +1,13 @@
+---
+// Every archive of the release: system, size, file and checksum. From releases.json.
+import { artifacts, megabytes } from '../lib/downloads.mjs';
+---
+<table class="tbl stackrow sums" role="table" data-sel="out">
+  <caption class="sr">Every download, with its size and checksum</caption>
+  <thead><tr role="row"><th scope="col">System</th><th scope="col">Size</th><th scope="col">File and SHA-256</th></tr></thead>
+  <tbody>
+    {artifacts.map((a) => (
+      <tr role="row"><td role="cell">{a.platform}</td><td role="cell">{megabytes(a.size)}</td><td role="cell"><a href={a.url}>{a.file}</a> <code>{a.sha256}</code></td></tr>
+    ))}
+  </tbody>
+</table>

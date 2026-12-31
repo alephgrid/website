@@ -55,6 +55,8 @@
   .footer .who{padding-block:32px}
   .footer .sets{border-left:0;border-top:1px solid var(--line)}
 }
+/* The version gives its place to the button, which says Download. */
+@media (min-width:901px) and (max-width:1000px){.nav a.ver{display:none}}
 @media (max-width:900px){
   .strip .name,.past,.cols span:nth-child(n+7){display:none}
   .cols{grid-column:1/-1;grid-template-columns:repeat(6,1fr);border-right:0}.cols span:first-child{border-left:0}

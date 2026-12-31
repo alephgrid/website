@@ -147,7 +147,7 @@ site-search dialog { background: var(--raise); border-color: var(--line-2); bord
 }
 @media (max-width: 49.99rem) { button.sl-menu-button { display: grid; place-items: center; } }
 @media (min-width: 50rem) { button.sl-menu-button { display: none; } }
-@media (max-width: 359px) { :root[data-has-sidebar] .nav .end .btn { display: none; } }
+@media (max-width: 389px) { :root[data-has-sidebar] .nav .end .btn { display: none; } }
 button.sl-menu-button {
   position: fixed;
   z-index: var(--sl-z-index-navbar);

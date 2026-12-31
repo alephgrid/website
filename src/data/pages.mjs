@@ -16,6 +16,11 @@ export const pages = {
     title: 'Install Alephgrid',
     description: `Install Alephgrid ${v} with npx, uvx, pipx, pip or Docker, download a checksummed binary for macOS or Linux, or build from source.`,
   },
+  download: {
+    path: '/download/',
+    title: 'Download Alephgrid',
+    description: `Download Alephgrid ${v} for your computer. The page finds your system and shows the right file, with its size and SHA-256 checksum, and every other way to get it.`,
+  },
   releases: {
     path: '/releases/',
     title: 'Alephgrid releases',

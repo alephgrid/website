@@ -21,6 +21,7 @@ export const footer = [
   {
     heading: 'Product',
     links: [
+      { href: url('/download/'), label: 'Download' },
       { href: url('/install/'), label: 'Install' },
       { href: url('/performance/'), label: 'Performance' },
       { href: url('/releases/'), label: 'Releases' },

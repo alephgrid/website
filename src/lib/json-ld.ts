@@ -41,7 +41,7 @@ export const homeJsonLd = (site: URL | undefined) => ({
       offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD' },
       license: 'https://www.apache.org/licenses/LICENSE-2.0',
       url: at('/', site),
-      downloadUrl: at('/install/', site),
+      downloadUrl: at('/download/', site),
       sameAs: [repo],
       publisher: { '@id': `${at('/', site)}#organization` },
     },

@@ -598,3 +598,31 @@ main{grid-column:2;border-inline:1px solid var(--line);min-width:0}
   main :is(pre,.alts code).cut{mask:linear-gradient(to left,transparent,#000 32px),linear-gradient(#000,#000) bottom/100% 1px no-repeat}
   .cut:focus-visible{mask:none!important}
 }
+
+/* The download page. Without a script every system is on the page and the picker is away. The script names
+   one system in data-panel, and the others leave. */
+.picker{display:none}
+[data-panel] .picker{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:8px 16px;margin-top:32px;padding:14px 16px;border:1px solid var(--line-2);border-radius:var(--r-lg);background:var(--raise)}
+.picker [data-said]{min-height:24px}
+.picker label{font-size:14px;color:var(--ink-2)}
+.picker select{height:40px;max-width:100%;padding:0 10px;font:400 14px/1 var(--sans);color:var(--ink);background:var(--bg);border:1px solid #6b7178;border-radius:var(--r);cursor:pointer}
+.picker .note{grid-column:1/-1}
+[data-panel=mac] [data-for]:not([data-for=mac]),[data-panel=linux] [data-for]:not([data-for=linux]),[data-panel=windows] [data-for]:not([data-for=windows]),[data-panel=windows-arm64] [data-for]:not([data-for=windows-arm64]),[data-panel=phone] [data-for]:not([data-for=phone]){display:none}
+.block .body>.tabs+.txt,.block .body>.files+.txt{margin-top:24px}
+.txt b{font-weight:500;color:var(--ink)}
+.files li{display:grid;grid-template-columns:236px minmax(0,1fr) auto;align-items:center;gap:8px 16px;padding:14px 0;border-top:1px solid var(--line)}
+.files li:last-child{border-bottom:1px solid var(--line)}
+.files .what{grid-column:2/-1;font-size:14px;line-height:20px;overflow-wrap:anywhere}
+.files .sha{grid-column:1/3;font-size:12px;line-height:18px;color:var(--ink-3)}.files code{overflow-wrap:anywhere}
+.four.three{grid-template-columns:repeat(3,1fr)}.four.three li:nth-child(n){border-top:0}.four.three li+li{border-left:1px solid var(--line)}
+.four.three a{color:var(--ink);text-underline-offset:3px;text-decoration-color:var(--ink-3)}.four.three a:hover{text-decoration-color:var(--ink)}
+.sums td:nth-child(2){white-space:nowrap;font-variant-numeric:tabular-nums}
+.sums code{display:block;margin-top:4px;font-size:12px;line-height:18px;color:var(--ink-3);overflow-wrap:anywhere}.sums a{overflow-wrap:anywhere}
+@media (max-width:1100px){.four.three{grid-template-columns:1fr}.four.three li+li:nth-child(n){border-left:0;border-top:1px solid var(--line)}}
+@media (max-width:900px){.picker select{height:44px}}
+@media (max-width:720px){
+  [data-panel] .picker{grid-template-columns:minmax(0,1fr)}
+  .picker [data-said]{min-height:48px}
+  .picker select{font-size:16px}
+  .files li{grid-template-columns:minmax(0,1fr) auto}.files .btn,.files .what{grid-column:1/-1}.files .sha{grid-column:1}
+}

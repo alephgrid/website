@@ -1,0 +1,168 @@
+---
+import SiteLayout from '../components/SiteLayout.astro';
+import { pages } from '../data/pages.mjs';
+import Close from '../components/Close.astro';
+import Code from '../components/Code.astro';
+import Copy from '../components/Copy.astro';
+import DownloadTable from '../components/DownloadTable.astro';
+import Files from '../components/Files.astro';
+import Rows from '../components/Rows.astro';
+import releases from '../data/releases.json';
+import { url, repo } from '../data/nav';
+import { detect } from '../lib/detect.mjs';
+import { binaries, docker, dockerLines, filesFor, hasWindows, npm, powershell, pypi, windowsGuide } from '../lib/downloads.mjs';
+
+const v = releases.current.version;
+const next = releases.next;
+const coming = !hasWindows && next?.adds.includes('windows') ? next : undefined;
+const here = new URL(url('/download/'), Astro.site).href;
+
+// The way that needs no download comes first: one command, with a tool that is already there.
+const commands: [string, string][] = [
+  npm && ['With Node 18 or newer', 'npx alephgrid'],
+  pypi && ['With uv', 'uvx alephgrid'],
+].filter(Boolean) as [string, string][];
+const systems = [
+  ['mac-arm64', 'macOS on Apple silicon'],
+  ['mac-x64', 'macOS on Intel'],
+  ['linux-x64', 'Linux on x86_64'],
+  ['linux-arm64', 'Linux on arm64'],
+  ['windows-x64', 'Windows on Intel or AMD'],
+  ['windows-arm64', 'Windows on Arm'],
+];
+// Shows the part for this system before the page is drawn, so nothing jumps. scripts/download.js does the rest.
+const early = `(() => { const page = document.currentScript.parentElement; page.dataset.panel = (${detect})(navigator).panel; })();`;
+---
+
+<SiteLayout page {...pages.download}>
+  <div data-download>
+    <script is:inline set:html={early} />
+    <header class="head">
+      <h1 class="h1">Download Alephgrid</h1>
+      <p class="lead">Alephgrid is one program, with its screens built in. Start it with one command, or download the file for your computer. This is version {v}, released {releases.current.released}.</p>
+      <div class="picker">
+        <p data-said role="status"></p>
+        <label for="system">Not your computer? Choose another</label>
+        <select id="system" autocomplete="off">
+          <option value="">All systems</option>
+          {systems.map(([value, name]) => <option value={value}>{name}</option>)}
+        </select>
+        <p class="note">Your browser tells this page which system you use. The page sends and stores nothing.</p>
+      </div>
+    </header>
+
+    <section class="block" data-for="mac" aria-labelledby="mac">
+      <div class="side"><h2 id="mac">macOS</h2><p>macOS 11 or newer, on Apple silicon or Intel.</p></div>
+      <div class="body">
+        <Rows rows={commands} />
+        <p class="txt">With neither, download the program. To see which file you need, open the Apple menu and choose <b>About This Mac</b>. It names the chip: Apple or Intel.</p>
+        <Files os="mac" />
+        <p class="txt">Then, in the folder of the download. Compare the first answer with the SHA-256 above.</p>
+        <Rows rows={[['Check it', `shasum -a 256 alephgrid-${v}-*-apple-darwin.tar.gz`], ['Unpack it', `tar xzf alephgrid-${v}-*-apple-darwin.tar.gz`], ['Start it', `./alephgrid-${v}-*-apple-darwin/alephgrid`]]} />
+        <p class="txt">The program is not signed or notarized yet. The first time, right-click it and choose <b>Open</b>, or run <code class="nb">xattr -d com.apple.quarantine alephgrid</code> in its folder.</p>
+      </div>
+    </section>
+
+    <section class="block" data-for="linux" aria-labelledby="linux">
+      <div class="side"><h2 id="linux">Linux</h2><p>glibc 2.31 or newer, on x86_64 or arm64.</p></div>
+      <div class="body">
+        <Rows rows={commands} />
+        <p class="txt">With neither, download the program. To see which file you need, run <code class="nb">uname -m</code>. It prints <code>x86_64</code>, or <code>aarch64</code> for arm64.</p>
+        <Files os="linux" />
+        <p class="txt">Then, in the folder of the download. Compare the first answer with the SHA-256 above.</p>
+        <Rows rows={[['Check it', `sha256sum alephgrid-${v}-*-linux-gnu.tar.gz`], ['Unpack it', `tar xzf alephgrid-${v}-*-linux-gnu.tar.gz`], ['Start it', `./alephgrid-${v}-*-linux-gnu/alephgrid`]]} />
+        <p class="txt">The archives are not signed yet. To run Alephgrid as a service on a server, use the <a href={`${url('/docs/self-hosting/')}#install-it`}>install script</a>.</p>
+      </div>
+    </section>
+
+    <section class="block" data-for="windows" aria-labelledby="windows">
+      <div class="side"><h2 id="windows">Windows</h2><p>{hasWindows ? '64-bit, on Intel or AMD processors.' : 'With Docker or WSL.'}</p></div>
+      <div class="body">
+        {hasWindows ? (
+          <Fragment>
+            <Rows rows={[...commands, ['With neither, in PowerShell', powershell]]} />
+            <p class="txt">The PowerShell line downloads the zip, stops if its SHA-256 is wrong, and unpacks the program into your own user folder. It needs no administrator rights. Open a new terminal and start it with <code>alephgrid --data-dir "$HOME\alephgrid-data"</code>.</p>
+            <p class="txt">Or download the zip yourself, check it, and unpack it.</p>
+            <Files os="windows" />
+            <Rows rows={[['Check it', `certutil -hashfile ${filesFor('windows')[0].file} SHA256`]]} />
+            <p class="txt">The program is not code-signed yet. Windows may show “Windows protected your PC”. Check the download first. If it matches, choose <b>More info</b>, then <b>Run anyway</b>.</p>
+            <p class="txt">On Windows 11, Smart App Control may block the program, and it has no “Run anyway”. Use Docker there. We tested on Windows Server 2022 only, not on Windows 10 or 11. Some things <a href={windowsGuide}>are different on Windows</a>.</p>
+          </Fragment>
+        ) : (
+          <Fragment>
+            <p class="txt">{coming ? `The native Windows build arrives with ${coming.version}. ` : ''}Version {v} has no Windows program. Today, use Docker, or start <code class="nb">npx alephgrid</code> in WSL.</p>
+            <div data-sel="out"><Code label="Docker commands for Windows" lines={dockerLines} /></div>
+            <p class="txt">The image asks you to sign in. Open <code class="nb">http://localhost:7878/setup</code> and enter the code.</p>
+            {coming?.prerelease && <p class="txt">To try the Windows build now, take the <a href={coming.prerelease.url}>pre-release {coming.prerelease.version}</a> from GitHub. It is for testing. Back up your workbooks first.</p>}
+          </Fragment>
+        )}
+      </div>
+    </section>
+
+    <section class="block" data-for="windows-arm64" aria-labelledby="windows-arm">
+      <div class="side"><h2 id="windows-arm">Windows on Arm</h2><p>There is no build for Arm processors.</p></div>
+      <div class="body">
+        <p class="txt">Use Docker. The image is for arm64 too.</p>
+        <div data-sel="out"><Code label="Docker commands for Windows on Arm" lines={dockerLines} /></div>
+        <p class="txt">The image asks you to sign in. Open <code class="nb">http://localhost:7878/setup</code> and enter the code.</p>
+      </div>
+    </section>
+
+    <section class="block" data-for="phone" aria-labelledby="phone">
+      <div class="side"><h2 id="phone">Phone or tablet</h2><p>There is no app for phones.</p></div>
+      <div class="body">
+        <p class="txt">Alephgrid runs on a computer. Open this page there.</p>
+        <div class="act"><span class="run"><code data-cmd>{here}</code><Copy label="the address of this page" /></span></div>
+      </div>
+    </section>
+  </div>
+
+  <section class="block" aria-labelledby="then">
+    <div class="side"><h2 id="then">What happens next</h2></div>
+    <div class="body">
+      <ol class="four three">
+        <li><h3>Start it</h3><p>Run the command, or start the program you unpacked. Keep the terminal open while you work. <a href={`${url('/docs/getting-started/')}#install-and-start`}>Install and start</a></p></li>
+        <li><h3>A page opens</h3><p>It is the home screen, normally at <code>http://127.0.0.1:7878</code>. Only the Docker image asks you to sign in. <a href={`${url('/docs/getting-started/')}#import-a-file`}>Import a file</a></p></li>
+        <li><h3>Your data stays with you</h3><p>Workbooks are kept in <code>alephgrid-data</code>, in the folder you started from. <a href={`${url('/docs/operations/')}#what-is-on-disk`}>What is on disk</a></p></li>
+      </ol>
+    </div>
+  </section>
+
+  {binaries && (
+    <section class="block" aria-labelledby="all">
+      <div class="side"><h2 id="all">All downloads</h2><p>Version {v}, for every system.</p></div>
+      <div class="body">
+        <DownloadTable />
+        <p class="txt">The same checksums are in one file, <a href={binaries.checksums}>SHA256SUMS</a>. A list of components (SBOM) for each file is on the <a href={binaries.url}>GitHub release</a>.</p>
+      </div>
+    </section>
+  )}
+
+  <section class="block" aria-labelledby="packages">
+    <div class="side"><h2 id="packages">Package managers</h2><p>All of them give you the same program.</p></div>
+    <div class="body">
+      <Rows rows={[
+        npm && ['npm, to keep it', 'npm install -g alephgrid'],
+        pypi && ['pipx', 'pipx install alephgrid'],
+        pypi && ['pip', 'pip install alephgrid'],
+        docker && ['Docker image', docker.image],
+        docker && ['The same, by digest', `${docker.image.split(':')[0]}@${docker.digest}`],
+      ].filter(Boolean) as [string, string][]} />
+      <p class="txt">The packages are on {npm && <a href={npm.url}>npm</a>}, {pypi && <a href={pypi.url}>PyPI</a>} and {docker && <a href={docker.url}>GitHub</a>}. The <a href={url('/install/')}>install page</a> has every command, and how to build from source.</p>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="other">
+    <div class="side"><h2 id="other">Other versions</h2></div>
+    <div class="body">
+      <p class="txt">Every version is <a href={`${repo}/releases`}>on GitHub</a>, and the <a href={url('/releases/')}>releases page</a> says what changed. Only the latest release receives fixes.</p>
+      {next?.prerelease && <p class="txt">The pre-release <a href={next.prerelease.url}>{next.prerelease.version}</a> is for testing. Back up your workbooks before you open them with it.</p>}
+    </div>
+  </section>
+
+  <Close title="Installed? Make your first workbook" install={false} />
+</SiteLayout>
+
+<script>
+  import '../scripts/download.js';
+</script>

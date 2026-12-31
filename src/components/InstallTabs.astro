@@ -3,6 +3,7 @@
 // published; the pip and Docker commands were checked against the published files on release day.
 import releases from '../data/releases.json';
 import { url } from '../data/nav';
+import { dockerLines } from '../lib/downloads.mjs';
 import Copy from './Copy.astro';
 import Code from './Code.astro';
 
@@ -24,13 +25,13 @@ const tabs: Tab[] = [
   },
   ready('docker') && {
     key: 'docker', label: 'Docker',
-    lines: ['$ docker run -d --name alephgrid \\', '    -p 7878:7878 -v alephgrid-data:/data \\', `    ghcr.io/alephgrid/alephgrid:${v}`, '$ docker logs alephgrid | grep setup'],
+    lines: dockerLines,
     note: 'For amd64 and arm64. The image asks people to sign in: open http://localhost:7878/setup and enter the code.',
   },
   ready('github-binaries') && {
     key: 'dl', label: 'Download',
     lines: ['$ BASE=https://github.com/alephgrid/alephgrid', `$ BASE=$BASE/releases/download/v${v}`, `$ FILE=${mac}`, '$ curl -LO $BASE/$FILE.tar.gz', '$ curl -LO $BASE/SHA256SUMS', '$ shasum -a 256 -c SHA256SUMS --ignore-missing', '$ tar xzf $FILE.tar.gz', '$ ./$FILE/alephgrid'],
-    note: `Shown for macOS on Apple silicon. <a href="${url('/install/')}#downloads">See all four downloads</a>. Each has a checksum; none is signed yet.`,
+    note: `Shown for macOS on Apple silicon. <a href="${url('/download/')}">Find the file for your computer</a>. Each has a checksum; none is signed yet.`,
   },
   {
     key: 'src', label: 'Source',
