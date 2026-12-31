@@ -217,8 +217,8 @@ const reviewed = new Set(functions.reviewed);
     <div class="wide" data-sel="out"><div class="scroll" data-name="Measured times">
     <table class="tbl num" role="table">
       <caption class="sr">Measured times at 20 million, 100 million and 1 billion rows</caption>
-      <thead><tr role="row"><th scope="col">Step</th><th scope="col">20M rows<small>16&nbsp;GB</small></th><th scope="col">100M rows<small>16&nbsp;GB</small></th><th scope="col">1B rows<small>128&nbsp;GB</small></th></tr></thead>
-      <tbody>{measured.map(([what, ...cells]) => <tr role="row"><th scope="row">{what}</th>{cells.map((c) => <td role="cell">{c}</td>)}</tr>)}</tbody>
+      <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">20M rows<small>16&nbsp;GB</small></th><th scope="col" role="columnheader">100M rows<small>16&nbsp;GB</small></th><th scope="col" role="columnheader">1B rows<small>128&nbsp;GB</small></th></tr></thead>
+      <tbody role="rowgroup">{measured.map(([what, ...cells]) => <tr role="row"><th scope="row" role="rowheader">{what}</th>{cells.map((c) => <td role="cell">{c}</td>)}</tr>)}</tbody>
     </table>
     </div></div>
     <p class="note">Measured on 25 December 2026 with a development build of 0.6.0 on two Google Cloud machines: a laptop-class machine (4 processors, 16 GB, default settings) for 20 and 100 million rows, and a server (12 processors, 128 GB) for 1 billion. Each number is the middle of 3 runs, with no network time. Many formulas over a very big table are slow: read <a href={`${url('/performance/')}#limits`}>the limits</a>. To try a table of this size, start <code>alephgrid --demo-rows 20000000</code>. It makes flights, not the orders measured here, so your times will differ.</p>

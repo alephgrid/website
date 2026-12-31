@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import { detect, find } from '../src/lib/detect.mjs';
 import { artifacts, dockerLines, hasWindows, runsOn, windowsParts } from '../src/lib/downloads.mjs';
 import { edge } from '../src/lib/edge.mjs';
-import { chosen, says } from '../src/lib/picker.mjs';
+import { chosen, says, saysElsewhere } from '../src/lib/picker.mjs';
 
 const ua = (system, browser = 'Chrome/143.0.0.0 Safari/537.36') => `Mozilla/5.0 (${system}) ${browser}`;
 const MAC = 'Macintosh; Intel Mac OS X 10_15_7', LINUX = 'X11; Linux x86_64', WIN = 'Windows NT 10.0; Win64; x64';
@@ -52,6 +52,13 @@ test('a processor counts only for its own system', () => {
   assert.deepEqual(chosen('mac', found), { panel: 'mac', chip: 'arm64' });
   assert.deepEqual(chosen('linux', found), { panel: 'linux', chip: '' });
   assert.equal(chosen('mac', { os: 'mac', arch: null, panel: 'mac' }).chip, '');
+});
+
+test('after another choice, the line about the computer does not speak against it', () => {
+  assert.equal(saysElsewhere(detect({ userAgent: ua(MAC, 'Safari/605') })), 'Your computer looks like a Mac.');
+  assert.equal(saysElsewhere(detect({ userAgent: ua(LINUX) })), 'Your computer looks like it runs Linux.');
+  assert.equal(saysElsewhere(detect({ userAgent: ua(WIN) })), 'Your computer looks like it runs Windows.');
+  assert.equal(saysElsewhere(detect({})), 'We could not tell which system this is.');
 });
 
 test('Windows with and without a Windows file', () => {

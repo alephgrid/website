@@ -43,7 +43,7 @@ const early = `(() => { const page = document.currentScript.parentElement; page.
     <script is:inline set:html={early} />
     <header class="head">
       <h1 class="h1">Download Alephgrid</h1>
-      <p class="txt which">Version {v} · {releases.current.released} · <a href={url('/releases/')}>What changed</a></p>
+      <p class="txt which"><span class="nb">Version {v} ·</span> <span class="nb">{releases.current.released} ·</span> <a href={url('/releases/')}>What changed</a></p>
       <div class="sysbar">
         <nav class="sys" aria-label="Choose a system">
           {systems.slice(0, 3).map((s) => <a href={`#${s.id}`} data-pick={s.panel}>{s.name}</a>)}
@@ -90,9 +90,7 @@ const early = `(() => { const page = document.currentScript.parentElement; page.
       <section class="block" data-for={parts.native} aria-labelledby="windows">
         <div class="side"><h2 id="windows">Windows</h2></div>
         <div class="body">
-          <p class="txt">For 64-bit Windows on Intel or AMD processors. We tested on Windows Server 2022 only, not on Windows 10 or 11.</p>
-          <Files os="windows" />
-          <p class="txt">On an Arm processor? <a href="#windows-arm" data-pick="windows-arm64">There is no build for it yet</a>.</p>
+          <Files os="windows">For 64-bit Windows on Intel or AMD processors. We tested on Windows Server 2022 only, not on Windows 10 or 11. Windows on Arm? <a href="#windows-arm" data-pick="windows-arm64">Use Docker</a>. There is no native build for Arm.</Files>
           <h3 class="h3">Or let PowerShell check and unpack it</h3>
           <Code title="PowerShell" label="PowerShell install command" lines={[powershell]} data-wrap />
           <p class="txt">This line downloads the zip, stops if its SHA-256 is wrong, and unpacks the program into your own user folder. It needs no administrator rights. Open a new terminal and start it with <code>alephgrid --data-dir "$HOME\alephgrid-data"</code>.</p>

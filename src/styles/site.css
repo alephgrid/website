@@ -567,7 +567,7 @@ main{grid-column:2;border-inline:1px solid var(--line);min-width:0}
   .stage pre.sql{font-size:12px;letter-spacing:-.03em}.tabwrap .code pre{letter-spacing:-.02em}
   .mini tr>:first-child{display:none}
   .tabs:not(.tabwrap .tabs) .alts li{padding-inline:12px}
-  .tabs [role=tablist]{flex-wrap:nowrap}.tabs [role=tab]{padding-inline:8px!important;flex:none}.tabs [role=tablist]{padding-left:12px!important}.tabs:not(.tabwrap .tabs) [role=tablist]{padding-left:6px!important}
+  .tabs [role=tab]{padding-inline:8px!important;flex:none}.tabs [role=tablist]{padding-left:12px!important}.tabs:not(.tabwrap .tabs) [role=tablist]{padding-left:6px!important}
 }
 @media (max-width:352px){
   .fx .tablebox{margin-inline:calc(var(--inset)*-1)}.fx .tablebox::before{inset:0}.sum{min-width:0;border-inline:0}.tiny{display:none}
@@ -615,7 +615,7 @@ main{grid-column:2;border-inline:1px solid var(--line);min-width:0}
 .sys a:hover,.sys [aria-current]{color:var(--ink)}
 [data-panel=mac] .sys [data-pick=mac],[data-panel=linux] .sys [data-pick=linux],[data-panel^=windows] .sys [data-pick=windows]{color:var(--ink);border-color:var(--accent)}
 [data-panel=phone] .sys{display:none}
-.sysbar [data-said]{color:var(--ink-2)}
+.sysbar [data-said]{margin-left:auto;font-size:14px;color:var(--ink-2)}
 [data-panel=mac] [data-for]:not([data-for~=mac]),[data-panel=linux] [data-for]:not([data-for~=linux]),[data-panel=windows] [data-for]:not([data-for~=windows]),[data-panel=windows-arm64] [data-for]:not([data-for~=windows-arm64]),[data-panel=phone] [data-for]:not([data-for~=phone]){display:none}
 [data-chip=arm64] [data-arch=x64],[data-chip=x64] [data-arch=arm64],[data-chip=wait] [data-arch]:not([data-likely]),:is([data-chip=arm64],[data-chip=x64],[data-chip=wait]) .ask,.other{display:none}
 [data-chip=arm64] [data-other=x64],[data-chip=x64] [data-other=arm64],[data-chip=wait] [data-other]:not([data-likely]){display:block}
@@ -642,6 +642,7 @@ main{grid-column:2;border-inline:1px solid var(--line);min-width:0}
 .run{max-width:100%}.run code{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .under{display:block;font-size:13px;line-height:18px;color:var(--ink-3);white-space:normal}
 .side .act{margin-top:20px}
+@media (min-width:561px){.ways th:first-child{width:46%}}
 @media (min-width:561px){.sums :is(th,td):nth-child(2){text-align:right;padding-right:24px}}
 /* From here the column is wide enough for a whole checksum. */
 @media (min-width:1200px){.sums code{white-space:nowrap}}
@@ -666,7 +667,17 @@ main{grid-column:2;border-inline:1px solid var(--line);min-width:0}
 @media (max-width:560px){
   .txt code.nb{white-space:normal;overflow-wrap:anywhere}
   [data-download] .alts code{white-space:normal;overflow-wrap:anywhere}
+  main .code[data-wrap] pre{white-space:pre-wrap!important;overflow-wrap:anywhere!important}
+  .hero .runson{margin-top:-8px;margin-bottom:24px}
+  .files .copy{margin-right:0}
+  /* Every way to install can be seen: the tabs take a second line when one is not enough. */
+  .tabs [role=tablist]{flex-wrap:wrap}.tabs [role=tab]{flex:none}
+  /* Two buttons side by side, under the title that says Download: one line each. Readers still hear it all. */
+  [data-download]:not([data-chip=arm64],[data-chip=x64],[data-chip=wait]) .offer .long{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  /* Each step has a line of its own above its three times. */
+  .times :is(table,thead,tbody){display:block}.times tr{display:grid;grid-template-columns:repeat(3,1fr)}
+  .times thead th:first-child{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .times tbody th{grid-column:1/-1;border:0;padding:12px 0 0}.times tbody td{padding-top:2px}
   .copy.no span{display:inline!important}.alts .copy.no{width:auto;padding:0 8px}
   [data-for=phone] .copy span{display:none}[data-for=phone] .run{gap:8px}[data-for=phone] .run code{font-size:12px;letter-spacing:-.02em}
 }
-@media (max-width:374px){.files .copy{margin-right:13px}}
