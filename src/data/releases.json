@@ -1,24 +1,14 @@
 {
   "comment": "Release manifest: the single source of truth for every download control on the site. CI must never show a channel as ready unless its entry here is published:true with a real url and sha256. See docs/RELEASING.md and docs/LAUNCH.md.",
   "current": {
-    "version": "0.6.0",
-    "maturity": "third release",
-    "label": "v0.6.0 · released 27 December 2026",
-    "date": "2026-12-27",
+    "version": "0.7.0-rc.1",
+    "maturity": "fourth release",
+    "label": "v0.7.0-rc.1 · released 31 December 2026",
+    "date": "2026-12-31",
     "notes": "/releases/",
-    "released": "27 December 2026"
+    "released": "31 December 2026"
   },
-  "next": {
-    "comment": "The release that is on its way, or null. Name here the systems it adds.",
-    "version": "0.7.0",
-    "adds": [
-      "windows"
-    ],
-    "prerelease": {
-      "version": "0.7.0-rc.1",
-      "url": "https://github.com/alephgrid/alephgrid/releases/tag/v0.7.0-rc.1"
-    }
-  },
+  "next": null,
   "channels": [
     {
       "id": "source",
@@ -36,48 +26,58 @@
       "name": "Binaries (GitHub Releases)",
       "platforms": [
         "Linux x86_64 + arm64",
-        "macOS Apple silicon + Intel"
+        "macOS Apple silicon + Intel",
+        "Windows x86_64"
       ],
       "published": true,
-      "notes": "tar.gz downloads with SHA256SUMS (not yet signed)",
-      "url": "https://github.com/alephgrid/alephgrid/releases/tag/v0.6.0",
-      "checksums": "https://github.com/alephgrid/alephgrid/releases/download/v0.6.0/SHA256SUMS",
+      "notes": "tar.gz downloads, and a zip for Windows, with SHA256SUMS (not yet signed)",
+      "url": "https://github.com/alephgrid/alephgrid/releases/tag/v0.7.0-rc.1",
+      "checksums": "https://github.com/alephgrid/alephgrid/releases/download/v0.7.0-rc.1/SHA256SUMS",
       "artifacts": [
         {
           "os": "linux",
           "arch": "x64",
           "platform": "Linux x86_64",
-          "file": "alephgrid-0.6.0-x86_64-unknown-linux-gnu.tar.gz",
-          "url": "https://github.com/alephgrid/alephgrid/releases/download/v0.6.0/alephgrid-0.6.0-x86_64-unknown-linux-gnu.tar.gz",
-          "sha256": "bc542e816b175e222ace3947991013ebd6dd02f5c6e090f77b86e4e56d441da9",
-          "size": 47689578
+          "file": "alephgrid-0.7.0-rc.1-x86_64-unknown-linux-gnu.tar.gz",
+          "url": "https://github.com/alephgrid/alephgrid/releases/download/v0.7.0-rc.1/alephgrid-0.7.0-rc.1-x86_64-unknown-linux-gnu.tar.gz",
+          "sha256": "7e8559d24506d5ae59b4b5bb0fa3e4822057198f45b61a3d4c080c4602d86ecb",
+          "size": 48219834
         },
         {
           "os": "linux",
           "arch": "arm64",
           "platform": "Linux arm64",
-          "file": "alephgrid-0.6.0-aarch64-unknown-linux-gnu.tar.gz",
-          "url": "https://github.com/alephgrid/alephgrid/releases/download/v0.6.0/alephgrid-0.6.0-aarch64-unknown-linux-gnu.tar.gz",
-          "sha256": "4bd28cebcfd05530e25b72b70bdb5c9a66e4477de10f4f06cc29fbaf972fb7fc",
-          "size": 44062389
+          "file": "alephgrid-0.7.0-rc.1-aarch64-unknown-linux-gnu.tar.gz",
+          "url": "https://github.com/alephgrid/alephgrid/releases/download/v0.7.0-rc.1/alephgrid-0.7.0-rc.1-aarch64-unknown-linux-gnu.tar.gz",
+          "sha256": "a45594499c43fa7de527a4b4de534b43059f464b5e7663806e78210e322f6881",
+          "size": 44279953
         },
         {
           "os": "mac",
           "arch": "arm64",
           "platform": "macOS Apple silicon",
-          "file": "alephgrid-0.6.0-aarch64-apple-darwin.tar.gz",
-          "url": "https://github.com/alephgrid/alephgrid/releases/download/v0.6.0/alephgrid-0.6.0-aarch64-apple-darwin.tar.gz",
-          "sha256": "afa764bc185519356328063c3ee6f1c7ceca98cd0b99944b63b612cc0eda77b8",
-          "size": 42187842
+          "file": "alephgrid-0.7.0-rc.1-aarch64-apple-darwin.tar.gz",
+          "url": "https://github.com/alephgrid/alephgrid/releases/download/v0.7.0-rc.1/alephgrid-0.7.0-rc.1-aarch64-apple-darwin.tar.gz",
+          "sha256": "c4beacdc89aa8a5913be4ebefb0440dc0565ea605fafc18dda5cbc380c727f99",
+          "size": 42343929
         },
         {
           "os": "mac",
           "arch": "x64",
           "platform": "macOS Intel",
-          "file": "alephgrid-0.6.0-x86_64-apple-darwin.tar.gz",
-          "url": "https://github.com/alephgrid/alephgrid/releases/download/v0.6.0/alephgrid-0.6.0-x86_64-apple-darwin.tar.gz",
-          "sha256": "44e3dbe26dba1dca9d8c0366bc09f4a12bf83db03741eec3c8bc61ee633decd5",
-          "size": 45829100
+          "file": "alephgrid-0.7.0-rc.1-x86_64-apple-darwin.tar.gz",
+          "url": "https://github.com/alephgrid/alephgrid/releases/download/v0.7.0-rc.1/alephgrid-0.7.0-rc.1-x86_64-apple-darwin.tar.gz",
+          "sha256": "659e7154c4973f80eb2f0bf30c0d766d758a983accd95f115072f89342690e89",
+          "size": 46069800
+        },
+        {
+          "os": "windows",
+          "arch": "x64",
+          "platform": "Windows x86_64",
+          "file": "alephgrid-0.7.0-rc.1-x86_64-pc-windows-msvc.zip",
+          "url": "https://github.com/alephgrid/alephgrid/releases/download/v0.7.0-rc.1/alephgrid-0.7.0-rc.1-x86_64-pc-windows-msvc.zip",
+          "sha256": "c7a3a58e9a7d63a2bb5f20ed8ebeb76b2da034170beb80c153eaf7ecae17a9b8",
+          "size": 45633999
         }
       ]
     },
@@ -90,7 +90,8 @@
       "command": "npx alephgrid",
       "platforms": [
         "macOS",
-        "Linux"
+        "Linux",
+        "Windows x86_64"
       ]
     },
     {
@@ -98,11 +99,12 @@
       "name": "PyPI — uvx alephgrid",
       "published": true,
       "notes": "also pipx install / pip install; wheels only, pip 20.3+",
-      "url": "https://pypi.org/project/alephgrid/0.6.0/",
+      "url": "https://pypi.org/project/alephgrid/0.7.0rc1/",
       "command": "uvx alephgrid",
       "platforms": [
         "macOS 11+",
-        "Linux (glibc 2.31+)"
+        "Linux (glibc 2.31+)",
+        "Windows x86_64"
       ]
     },
     {
@@ -114,21 +116,23 @@
       ],
       "published": true,
       "url": "https://github.com/alephgrid/alephgrid/pkgs/container/alephgrid",
-      "image": "ghcr.io/alephgrid/alephgrid:0.6.0",
-      "digest": "sha256:b85af4b7da2b077c9e9dc5164e41ce18a29aaf6237d6158810ada75b09e9fe6f",
+      "image": "ghcr.io/alephgrid/alephgrid:0.7.0-rc.1",
+      "digest": "sha256:PLACEHOLDER-FILLED-BY-scripts/release-data.mjs",
       "notes": "runs as UID 10001; sign-in is on by default"
     },
     {
       "id": "homebrew",
       "name": "Homebrew tap",
       "published": false,
-      "notes": "no date yet"
+      "notes": "for macOS",
+      "command": "brew install alephgrid/tap/alephgrid",
+      "switch": "The pages show this line when published is true. Set it only after an install that worked."
     },
     {
       "id": "winget",
-      "name": "Windows installer / WinGet",
+      "name": "WinGet",
       "published": false,
-      "notes": "needs native Windows build"
+      "notes": "no date yet"
     },
     {
       "id": "helm",

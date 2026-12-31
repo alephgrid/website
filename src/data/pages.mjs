@@ -14,7 +14,7 @@ export const pages = {
   install: {
     path: '/install/',
     title: 'Install Alephgrid',
-    description: `Install Alephgrid ${v} with npx, uvx, pipx, pip or Docker, download a checksummed binary for macOS or Linux, or build from source.`,
+    description: `Install Alephgrid ${v} with npx, uvx, pipx, pip or Docker, download a checksummed binary for macOS, Linux or Windows, or build from source.`,
   },
   download: {
     path: '/download/',

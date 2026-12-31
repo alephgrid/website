@@ -22,6 +22,8 @@ call returns one value.
 
 ## Turn Python on
 
+Python functions do not work in the Windows program, because the sandbox they run in does not exist there. Use Docker or WSL.
+
 Python is off until the person who runs the server gives it a **runtime**: a folder that names a Python interpreter
 and the packages it may use. You need Python 3.9 or later (CPython) on that computer.
 

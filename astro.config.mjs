@@ -8,6 +8,7 @@ import { llmsDescription, llmsDetails } from './src/lib/llms.mjs';
 import { categories, root as functionsRoot, functions, isReviewed, slugOf } from './src/lib/function-catalog.mjs';
 import markdownTwins from './src/integrations/markdown-twins.mjs';
 import docsIndex from './src/integrations/docs-index.mjs';
+import releaseGuard from './src/integrations/release-guard.mjs';
 import plainLlmsHeader from './src/integrations/plain-llms-header.mjs';
 
 // Cloudflare Workers static hosting: the site serves at the root of
@@ -40,6 +41,7 @@ export default defineConfig({
   // "thereleases page"). Keep the pre-7 HTML compression.
   compressHTML: true,
   integrations: [
+    releaseGuard(), // first: no build with data that is not final
     markdownTwins({ site, base }),
     docsIndex({ site }), // after the twins: it reads them
     plainLlmsHeader(),

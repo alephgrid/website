@@ -6,6 +6,7 @@ import Code from '../components/Code.astro';
 import Close from '../components/Close.astro';
 import releases from '../data/releases.json';
 import DownloadTable from '../components/DownloadTable.astro';
+import { windowsGuide } from '../lib/downloads.mjs';
 import { url } from '../data/nav';
 
 const v = releases.current.version;
@@ -16,7 +17,7 @@ const image = releases.channels.find((c) => c.id === 'docker')?.image;
 <SiteLayout page {...pages.install}>
   <header class="head">
     <h1 class="h1">Install Alephgrid</h1>
-    <p class="lead">Alephgrid is one program for macOS and Linux, with its screens built in. npm, PyPI and Docker all give you the same program, so use the tool you already have. On Windows, use Docker or&nbsp;WSL.</p>
+    <p class="lead">Alephgrid is one program for macOS, Linux and Windows, with its screens built in. npm, PyPI and Docker all give you the same program, so use the tool you already have.</p>
   </header>
 
   <section class="block" aria-labelledby="start">
@@ -30,11 +31,12 @@ const image = releases.channels.find((c) => c.id === 'docker')?.image;
 
   {binaries?.published && binaries.artifacts && (
     <section class="block" id="downloads" aria-labelledby="files">
-      <div class="side"><h2 id="files">Downloads</h2><p>Linux builds need glibc 2.31 or newer. macOS builds need macOS 11 or newer.</p></div>
+      <div class="side"><h2 id="files">Downloads</h2><p>Linux builds need glibc 2.31 or newer. macOS builds need macOS 11 or newer. The Windows build is for 64-bit Windows on Intel or AMD processors.</p></div>
       <div class="body">
         <p class="txt">The <a href={url('/download/')}>download page</a> finds the file for your computer and shows how to check and start it.</p>
         <p class="txt">Check an archive against <a href={binaries.checksums}>SHA256SUMS</a>. The archives are not yet signed. Every file, with a list of its components (SBOM), is on the <a href={binaries.url}>GitHub release</a>.</p>
         <DownloadTable />
+        <p class="txt">We tested the Windows build on Windows Server 2022 only. Windows may warn about it, and Smart App Control may block it. Python functions and ADBC drivers do not work there. The <a href={windowsGuide}>Windows guide</a> has the details.</p>
       </div>
     </section>
   )}

@@ -10,7 +10,7 @@ import Rows from '../components/Rows.astro';
 import releases from '../data/releases.json';
 import { url, repo } from '../data/nav';
 import { detect } from '../lib/detect.mjs';
-import { binaries, docker, dockerLines, filesFor, hasWindows, npm, powershell, pypi, windowsGuide } from '../lib/downloads.mjs';
+import { binaries, docker, dockerLines, filesFor, hasWindows, homebrew, npm, powershell, pypi, windowsGuide } from '../lib/downloads.mjs';
 
 const v = releases.current.version;
 const next = releases.next;
@@ -54,7 +54,7 @@ const early = `(() => { const page = document.currentScript.parentElement; page.
     <section class="block" data-for="mac" aria-labelledby="mac">
       <div class="side"><h2 id="mac">macOS</h2><p>macOS 11 or newer, on Apple silicon or Intel.</p></div>
       <div class="body">
-        <Rows rows={commands} />
+        <Rows rows={homebrew ? [...commands, ['With Homebrew', homebrew.command]] : commands} />
         <p class="txt">With neither, download the program. To see which file you need, open the Apple menu and choose <b>About This Mac</b>. It names the chip: Apple or Intel.</p>
         <Files os="mac" />
         <p class="txt">Then, in the folder of the download. Compare the first answer with the SHA-256 above.</p>

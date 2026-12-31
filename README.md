@@ -35,6 +35,9 @@ Hosting is **Cloudflare Workers static assets** (`wrangler.jsonc`), with one sma
 - `src/data/releases.json` is the single source of truth for install/download UI. A channel shows
   as ready **only** when `published: true` with real artifacts; never make a channel look ready by
   editing page copy.
+- After a release is public, run `node scripts/release-data.mjs`. The top of the file shows how, and where the sums, the
+  sizes and the image digest come from. A build stops while the data is a pre-release or has a placeholder. To look at
+  such data on your own computer: `ALLOW_PRERELEASE_DATA=1 npm run build`. Never set that where the site is deployed.
 - No fabricated stats, logos, sponsor lists or benchmark counters. Pictures are captures of
   the real app in `src/assets/home/` and `src/assets/docs/`. A picture of unreleased work carries the `Preview` mark,
   which is explained once under the hero buttons. Drop the mark when the version ships.
@@ -129,7 +132,7 @@ These are copies. When the product changes, change them here too.
 | `src/content/docs/docs/**` | Written for the site. The long guides it links to are in `docs/` there |
 | `src/data/function-catalog.json` | `crates/alephgrid-core/data/function_catalog.json` |
 | `src/data/functions.json`, `src/content/docs/docs/reference/functions/` | Written by `npm run functions` from the copy above |
-| `src/data/releases.json` | Each release's version, files, sizes and SHA-256 sums |
+| `src/data/releases.json` | Written by `scripts/release-data.mjs`. Each release's version, files, sizes and SHA-256 sums |
 | `public/.well-known/mcp/server.json` | The entry in the MCP registry |
 | `src/assets/alephgrid-*.svg`, `public/favicon.svg` | `assets/brand/` |
 | `src/assets/home/`, `src/assets/docs/` | Pictures of the running app |

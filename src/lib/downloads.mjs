@@ -10,10 +10,15 @@ export const binaries = channel('github-binaries');
 export const docker = channel('docker');
 export const npm = channel('npm');
 export const pypi = channel('pypi');
+/** Undefined until releases.json says that it is published. */
+export const homebrew = channel('homebrew');
 /** @type {{ os: string, arch: string, platform: string, file: string, url: string, sha256: string, size: number }[]} */
 export const artifacts = binaries?.artifacts ?? [];
 export const filesFor = (/** @type {string} */ os) => artifacts.filter((a) => a.os === os);
 export const hasWindows = filesFor('windows').length > 0;
+
+/** "macOS, Linux, Windows", from the files that exist. */
+export const systemNames = [['mac', 'macOS'], ['linux', 'Linux'], ['windows', 'Windows']].filter(([os]) => filesFor(os).length).map(([, name]) => name).join(', ');
 
 /** 42187842 is "42.2 MB". */
 export const megabytes = (/** @type {number} */ bytes) => `${(bytes / 1e6).toFixed(1)} MB`;
