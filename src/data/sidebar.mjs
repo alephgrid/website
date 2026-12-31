@@ -92,6 +92,7 @@ export const sidebar = [
       { label: 'Formula compatibility', slug: 'docs/reference/formulas' },
       { label: 'Keyboard shortcuts', slug: 'docs/reference/keyboard' },
       { label: 'File compatibility', slug: 'docs/reference/files' },
+      { label: 'Limits and systems', slug: 'docs/reference/limits' },
       { label: 'Versioning policy', slug: 'docs/reference/versioning' },
       { label: 'Read these docs from your agent', slug: 'docs/docs-mcp' },
       functionReference,

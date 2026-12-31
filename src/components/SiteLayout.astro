@@ -8,6 +8,7 @@ import SiteHeader from './SiteHeader.astro';
 import SiteFooter from './SiteFooter.astro';
 import { url } from '../data/nav';
 import { pages } from '../data/pages.mjs';
+import { cards } from '../data/cards.mjs';
 import { markdownPath } from '../lib/markdown-path.mjs';
 import { toJsonLd } from '../lib/json-ld';
 import sans from '../fonts/Geist-Variable.woff2?url';
@@ -28,7 +29,9 @@ const {
   jsonLd,
 } = Astro.props;
 
-const ogImage = new URL(url('/opengraph.png'), Astro.site);
+const card = Object.entries(cards).find(([path]) => url(path) === Astro.url.pathname)?.[1];
+const ogImage = new URL(url(`/${card?.file ?? 'opengraph.png'}`), Astro.site);
+const ogAlt = card ? `Alephgrid: ${card.headline.join(' ')}` : 'Alephgrid: the spreadsheet that opens 20 million rows';
 const canonical = new URL(Astro.url.pathname, Astro.site);
 // The 404 page has no Markdown twin.
 const markdown = Object.values(pages).some((p) => url(p.path) === Astro.url.pathname) && new URL(markdownPath(Astro.url.pathname, url('/')), Astro.site);
@@ -57,11 +60,13 @@ const markdown = Object.values(pages).some((p) => url(p.path) === Astro.url.path
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Alephgrid: the spreadsheet that opens 20 million rows" />
+    <meta property="og:image:alt" content={ogAlt} />
     <meta property="og:url" content={canonical} />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
     {jsonLd && <script is:inline type="application/ld+json" set:html={toJsonLd(jsonLd)} />}
+    {/* Without scripts, every tab and every name is shown. */}
+    <noscript><style is:inline>.tabs [role=tablist],.btn.more{display:none!important}[role=tabpanel][hidden]{display:block!important}.tabs [data-name]::before{content:attr(data-name);display:block;padding:16px 0 8px;font-weight:500}.wall:not(.open){max-height:none!important}.wall:not(.open) i{display:inline!important}</style></noscript>
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>

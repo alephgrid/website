@@ -19,7 +19,8 @@ const organization = (site: URL | undefined) => ({
   sameAs: [repo],
 });
 
-export const homeJsonLd = (site: URL | undefined) => ({
+/** @param screenshot The address of the picture in the hero. */
+export const homeJsonLd = (site: URL | undefined, screenshot: string) => ({
   '@context': 'https://schema.org',
   '@graph': [
     organization(site),
@@ -39,6 +40,10 @@ export const homeJsonLd = (site: URL | undefined) => ({
       applicationCategory: 'BusinessApplication',
       operatingSystem: systemNames,
       softwareVersion: releases.current.version,
+      softwareRequirements: 'macOS 11 or newer, Linux with glibc 2.31 or newer, or 64-bit Windows',
+      dateModified: releases.current.date,
+      releaseNotes: at('/releases/', site),
+      screenshot: new URL(screenshot, site).href,
       offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD' },
       license: 'https://www.apache.org/licenses/LICENSE-2.0',
       url: at('/', site),

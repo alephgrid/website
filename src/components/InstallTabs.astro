@@ -16,7 +16,7 @@ const tabs: Tab[] = [
   ready('npm') && {
     key: 'npm', label: 'npm',
     rows: [['Start it', 'npx alephgrid'], ['Start with your file', 'npx alephgrid orders.parquet'], ['Install, then start', 'npm install -g alephgrid && alephgrid']],
-    note: 'Needs Node 18 or newer, on macOS, Linux or Windows. The package holds the native program for your computer.',
+    note: 'Needs Node 18 or newer, on macOS 11 or newer, Linux with glibc 2.31 or newer, or 64-bit Windows. The package holds the native program for your computer.',
   },
   ready('pypi') && {
     key: 'py', label: 'Python',
@@ -36,7 +36,7 @@ const tabs: Tab[] = [
   ready('docker') && {
     key: 'docker', label: 'Docker',
     lines: dockerLines,
-    note: 'For amd64 and arm64. The image asks people to sign in: open http://localhost:7878/setup and enter the code.',
+    note: 'For amd64 and arm64. Only your own computer can reach it. The image asks for a sign-in: open http://localhost:7878/setup and enter the code that the last line prints.',
   },
   ready('github-binaries') && {
     key: 'dl', label: 'Download',
@@ -55,7 +55,7 @@ const tabs: Tab[] = [
     {tabs.map((t, i) => <button role="tab" type="button" id={`t-${t.key}`} aria-controls={`p-${t.key}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? undefined : -1}>{t.label}</button>)}
   </div>
   {tabs.map((t, i) => (
-    <div role="tabpanel" id={`p-${t.key}`} aria-labelledby={`t-${t.key}`} hidden={i !== 0}>
+    <div role="tabpanel" id={`p-${t.key}`} data-name={t.label} aria-labelledby={`t-${t.key}`} hidden={i !== 0}>
       {t.rows && <ul class="alts">{t.rows.map(([what, cmd]) => <li><span>{what}</span><code data-cmd>{cmd}</code><Copy label={cmd} /></li>)}</ul>}
       {t.lines && <Code label={`${t.label} commands`} lines={t.lines} />}
       <p class="note" set:html={t.note} />

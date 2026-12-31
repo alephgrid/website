@@ -48,7 +48,7 @@ export default defineConfig({
     starlight({
       title: 'Alephgrid',
       description:
-        'An open-source spreadsheet for data that doesn’t fit in a spreadsheet. Big tables stream from DuckDB instead of loading into memory; sheets use Excel formulas; SQL when you want it. Runs on your machine; your data never leaves it.',
+        'An open-source spreadsheet for data that doesn’t fit in a spreadsheet. Big tables stream from DuckDB instead of loading into memory; sheets use Excel formulas; SQL when you want it. Workbooks stay on your computer or server. An AI assistant or agent that you connect sends what it reads to its model provider.',
       logo: {
         light: './src/assets/alephgrid-horizontal-primary.svg',
         dark: './src/assets/alephgrid-horizontal-inverse.svg',
