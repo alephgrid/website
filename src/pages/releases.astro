@@ -24,7 +24,9 @@ const known: [string, string, ...number[]][] = [
   </header>
 
   <section class="block" aria-labelledby="next">
-    <div class="side"><h2 id="next">{v}</h2><p>{releases.current.released}</p></div>
+    <div class="side"><h2 id="next">{v}</h2><p>{releases.current.released}</p>
+      <div class="act"><a class="btn solid" href={url('/download/')}>Download {v}</a><a class="btn" href={changelog}>Changelog</a></div>
+    </div>
     <div class="body">
       <h3 class="h3">What changed</h3>
       <p class="txt">This release fills in the everyday spreadsheet tools. Pivot tables now sit on a sheet, beside your cells. You can print with a preview and page setup. There are ten more chart types, a solver, scenarios and forecast sheets. Format cells puts number, alignment, font, border and fill in one dialog.</p>
@@ -35,14 +37,9 @@ const known: [string, string, ...number[]][] = [
       <p class="txt">Back up before you upgrade. The storage format stays the same, but a workbook that uses the new tools may not open in 0.5.1. The changelog lists <a href={`${changelog}#read-before-upgrading`}>what else to check first</a>.</p>
       <h3 class="h3">Known issues</h3>
       <ul class="dl" data-sel="out">
-        {known.map(([what, text, ...ids]) => <li><span>{what}</span><p>{text} {ids.map((id, i) => <Fragment>{i > 0 && ', '}<a href={`${repo}/issues/${id}`}>#{id}</a></Fragment>)}</p></li>)}
+        {known.map(([what, text, ...ids]) => <li><span>{what}</span><p>{text} {ids.map((id, i) => <Fragment>{i > 0 && ', '}<a href={`${repo}/issues/${id}`}>{i ? 'issue' : 'Issue'} {id}</a></Fragment>)}</p></li>)}
       </ul>
-      <p class="txt">The changelog has <a href={`${changelog}#known-issues`}>the issues listed at the release</a>. The others are in the <a href={`${repo}/issues`}>issues on GitHub</a>.</p>
-      <div class="act" style="margin-top:32px">
-        <a class="btn solid" href={url('/download/')}>Download {v}</a>
-        <a class="btn" href={`${repo}/releases/tag/v${v}`}>Release on GitHub</a>
-        <a class="btn" href={changelog}>Full changelog</a>
-      </div>
+      <p class="txt">The changelog has <a href={`${changelog}#known-issues`}>the issues listed at the release</a>. The others are in the <a href={`${repo}/issues`}>issues on GitHub</a>. The files are in the <a href={`${repo}/releases/tag/v${v}`}>GitHub release</a>.</p>
     </div>
   </section>
 
@@ -76,14 +73,13 @@ const known: [string, string, ...number[]][] = [
     <div class="body">
       <table class="tbl stackrow" role="table" data-sel="out">
         <caption class="sr">Ways to install, and which are ready</caption>
-        <thead><tr role="row"><th scope="col">Way to install</th><th scope="col">Status</th><th scope="col">Platforms</th><th scope="col">Notes</th></tr></thead>
+        <thead><tr role="row"><th scope="col">Way to install</th><th scope="col">Status</th><th scope="col">Notes</th></tr></thead>
         <tbody>
           {releases.channels.map((c) => (
             <tr role="row">
-              <td role="cell">{c.url ? <a href={c.url}>{c.name.replace(' — ', ': ')}</a> : c.name}</td>
+              <td role="cell">{c.url ? <a href={c.url}>{c.name.replace(' — ', ': ')}</a> : c.name}{c.published && c.platforms && <span class="under"> For {c.platforms.join(', ')}</span>}</td>
               <td role="cell"><span class={c.published ? 'ready' : 'planned'}>{c.published ? 'Ready' : 'Planned'}</span></td>
-              <td role="cell">{c.published && c.platforms ? c.platforms.join(', ') : 'None yet'}</td>
-              <td role="cell">{c.published ? (c.requires ?? c.notes) : c.id === 'winget' ? 'Needs a native Windows build first' : 'No date yet'}</td>
+              <td role="cell">{c.published ? (c.requires ?? c.notes) : c.id === 'winget' ? `Needs a native Windows build first${releases.next?.adds.includes('windows') ? `: that comes with ${releases.next.version}` : ''}` : 'No date yet'}</td>
             </tr>
           ))}
         </tbody>

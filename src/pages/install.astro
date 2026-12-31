@@ -16,7 +16,7 @@ const image = releases.channels.find((c) => c.id === 'docker')?.image;
 <SiteLayout page {...pages.install}>
   <header class="head">
     <h1 class="h1">Install Alephgrid</h1>
-    <p class="lead">Alephgrid is one program for macOS and Linux, with its screens built in. npm, PyPI and Docker all give you the same program, so use the tool you already have. On Windows, use Docker or&nbsp;WSL.</p>
+    <p class="lead">Alephgrid is one program for macOS and Linux, with its screens built in. npm, PyPI and Docker all give you the same program, so use the tool you already have. To get a file for your computer, use the <a href={url('/download/')}>download page</a>. On Windows, use Docker or&nbsp;WSL.</p>
   </header>
 
   <section class="block" aria-labelledby="start">
@@ -46,9 +46,9 @@ const image = releases.channels.find((c) => c.id === 'docker')?.image;
     <div class="body">
       <p class="txt">The Docker image starts with sign-in turned on. The log prints a one-time code that creates the first administrator. Everyone else signs in with a password or single sign-on.</p>
       <div data-sel="out"><Code label="Docker commands for a team" lines={['$ docker run -d --name alephgrid \\', '    --restart unless-stopped -p 127.0.0.1:7878:7878 \\', '    -v alephgrid-data:/data \\', `    ${image}`, '$ docker logs alephgrid | grep setup']} /></div>
-      <p class="txt">Then open <code class="nb">http://127.0.0.1:7878/setup</code> on that computer and enter the code. With <code class="nb">127.0.0.1:</code> in front of the port, only that computer can reach it. To let a team in, put HTTPS in front: <a href={url('/docs/self-hosting/')}>self-hosting</a> shows how. Backups and upgrades are in <a href={url('/docs/operations/')}>operations</a>.</p>
+      <p class="txt">These commands are a first try on one computer. Open <code class="nb">http://127.0.0.1:7878/setup</code> in a browser on that computer and enter the code. Nobody else can reach it. For a team server, follow <a href={url('/docs/self-hosting/')}>Self-hosting</a> instead. There you set the public address and HTTPS before people sign in. Backups and upgrades are in <a href={url('/docs/operations/')}>operations</a>.</p>
     </div>
   </section>
 
-  <Close title="Installed? Make your first workbook" install={false} />
+  <Close install={false} />
 </SiteLayout>
