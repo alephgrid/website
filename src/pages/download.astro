@@ -152,7 +152,7 @@ const early = `(() => { const page = document.currentScript.parentElement; page.
         <ol class="four three">
           <li><h3>Start it</h3><p>Run the command, or start the program you unpacked. Keep the terminal open while you work. Ctrl+C there stops it. <a href={`${start}#install-and-start`}>Install and start</a></p></li>
           <li><h3>A page opens</h3><p>It is the home screen, normally at <code>http://127.0.0.1:7878</code>. You need no account. <a href={`${start}#import-a-file`}>Import a file</a></p></li>
-          <li><h3>Your data stays here</h3><p>Workbooks are kept in <code>alephgrid-data</code>, in the folder you started from.{hasWindows && <Fragment> With the Windows commands above, that folder is in your user folder.</Fragment>} <a href={`${url('/docs/operations/')}#what-is-on-disk`}>What is on disk</a></p></li>
+          <li><h3>Your data stays here</h3><p>Workbooks are kept in <code>alephgrid-data</code>, in the folder you started from.{hasWindows && <Fragment> The Windows commands with <code class="nb">--data-dir</code> keep them in your user folder.</Fragment>} <a href={`${url('/docs/operations/')}#what-is-on-disk`}>What is on disk</a></p></li>
         </ol>
       </div>
     </section>
