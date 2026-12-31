@@ -24,7 +24,7 @@ const tabs: Tab[] = [
     note: 'macOS 11 or newer, Linux with glibc 2.31 or newer, or 64-bit Windows. No Python code runs; the wheel holds the same program.',
   },
   hasWindows && {
-    key: 'win', label: 'Windows',
+    key: 'win', label: 'Windows', title: 'PowerShell',
     lines: [powershell], wrap: true,
     note: `Run it in PowerShell. Then open a new terminal and start Alephgrid with <code>alephgrid --data-dir "$HOME\\alephgrid-data"</code>. For Windows without Node or Python, on Intel or AMD processors. It checks the SHA-256 of the download and needs no administrator rights. The program is not code-signed yet: <a href="${windowsGuide}">what Windows may show</a>.`,
   },
