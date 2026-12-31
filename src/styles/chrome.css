@@ -55,6 +55,8 @@
   .footer .who{padding-block:32px}
   .footer .sets{border-left:0;border-top:1px solid var(--line)}
 }
+/* Six links do not fit beside search. Contribute, the last, stays in the footer. */
+@media (min-width:901px) and (max-width:1359px){.nav nav>ul li:last-child{display:none}}
 /* The version gives its place to the button, which says Download. */
 @media (min-width:901px) and (max-width:1000px){.nav a.ver{display:none}}
 @media (max-width:900px){
