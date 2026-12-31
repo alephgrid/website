@@ -8,6 +8,17 @@
     "notes": "/releases/",
     "released": "27 December 2026"
   },
+  "next": {
+    "comment": "The release that is on its way, or null. Name here the systems it adds.",
+    "version": "0.7.0",
+    "adds": [
+      "windows"
+    ],
+    "prerelease": {
+      "version": "0.7.0-rc.1",
+      "url": "https://github.com/alephgrid/alephgrid/releases/tag/v0.7.0-rc.1"
+    }
+  },
   "channels": [
     {
       "id": "source",
@@ -33,28 +44,40 @@
       "checksums": "https://github.com/alephgrid/alephgrid/releases/download/v0.6.0/SHA256SUMS",
       "artifacts": [
         {
+          "os": "linux",
+          "arch": "x64",
           "platform": "Linux x86_64",
           "file": "alephgrid-0.6.0-x86_64-unknown-linux-gnu.tar.gz",
           "url": "https://github.com/alephgrid/alephgrid/releases/download/v0.6.0/alephgrid-0.6.0-x86_64-unknown-linux-gnu.tar.gz",
-          "sha256": "bc542e816b175e222ace3947991013ebd6dd02f5c6e090f77b86e4e56d441da9"
+          "sha256": "bc542e816b175e222ace3947991013ebd6dd02f5c6e090f77b86e4e56d441da9",
+          "size": 47689578
         },
         {
+          "os": "linux",
+          "arch": "arm64",
           "platform": "Linux arm64",
           "file": "alephgrid-0.6.0-aarch64-unknown-linux-gnu.tar.gz",
           "url": "https://github.com/alephgrid/alephgrid/releases/download/v0.6.0/alephgrid-0.6.0-aarch64-unknown-linux-gnu.tar.gz",
-          "sha256": "4bd28cebcfd05530e25b72b70bdb5c9a66e4477de10f4f06cc29fbaf972fb7fc"
+          "sha256": "4bd28cebcfd05530e25b72b70bdb5c9a66e4477de10f4f06cc29fbaf972fb7fc",
+          "size": 44062389
         },
         {
+          "os": "mac",
+          "arch": "arm64",
           "platform": "macOS Apple silicon",
           "file": "alephgrid-0.6.0-aarch64-apple-darwin.tar.gz",
           "url": "https://github.com/alephgrid/alephgrid/releases/download/v0.6.0/alephgrid-0.6.0-aarch64-apple-darwin.tar.gz",
-          "sha256": "afa764bc185519356328063c3ee6f1c7ceca98cd0b99944b63b612cc0eda77b8"
+          "sha256": "afa764bc185519356328063c3ee6f1c7ceca98cd0b99944b63b612cc0eda77b8",
+          "size": 42187842
         },
         {
+          "os": "mac",
+          "arch": "x64",
           "platform": "macOS Intel",
           "file": "alephgrid-0.6.0-x86_64-apple-darwin.tar.gz",
           "url": "https://github.com/alephgrid/alephgrid/releases/download/v0.6.0/alephgrid-0.6.0-x86_64-apple-darwin.tar.gz",
-          "sha256": "44e3dbe26dba1dca9d8c0366bc09f4a12bf83db03741eec3c8bc61ee633decd5"
+          "sha256": "44e3dbe26dba1dca9d8c0366bc09f4a12bf83db03741eec3c8bc61ee633decd5",
+          "size": 45829100
         }
       ]
     },

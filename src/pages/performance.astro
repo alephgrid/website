@@ -73,14 +73,30 @@ const space: [string, string, string, string][] = [
     </div>
   </section>
 
+  <section class="block" aria-labelledby="fit">
+    <div class="side"><h2 id="fit">Will my file fit?</h2><p>What these measurements can tell you, and what they cannot</p></div>
+    <div class="body">
+      <dl class="kinds wide lined" data-sel="out">
+        <div><dt>16 GB of memory</dt><dd>100 million rows with 10 columns worked, with the default settings. The most memory used was 13 GB, in the sort by long text.</dd></div>
+        <div><dt>128 GB of memory</dt><dd>1 billion rows with the same columns worked. The most memory used was 106 GB, in the same sort.</dd></div>
+        <div><dt>Disk</dt><dd>The workbook took 0.65 GB at 20 million rows, 3.1 GB at 100 million and 30 GB at 1 billion. The Parquet files were about the same size. Uploads and exports need temporary space as well. The free disk that a CSV import needs was not measured.</dd></div>
+        <div><dt>CSV files</dt><dd>We measured one file, with 20 million rows. The import took 61 s on the 16 GB machine. The size of the file was not recorded. We have not measured a larger one.</dd></div>
+        <div><dt>Not measured</dt><dd>Computers with less than 16 GB, and tables with many more columns or much longer text.</dd></div>
+      </dl>
+      <p class="txt">There is no fixed limit on the number of rows. One upload does have a limit, about 32 GiB with the default settings: see <a href={`${url('/docs/connect/files/')}#limits-and-known-issues`}>Files</a>. All limits are on <a href={url('/docs/reference/limits/')}>one page</a>.</p>
+    </div>
+  </section>
+
   <section class="block" aria-labelledby="results">
     <div class="side"><h2 id="results">Results</h2><p>20 and 100 million rows on the 16 GB machine, 1 billion on the server</p></div>
     <div class="body">
-      <table class="tbl num" role="table" data-sel="out">
+      <div class="wide" data-sel="out"><div class="scroll" data-name="Time for each step at 20 million, 100 million and 1 billion rows">
+      <table class="tbl num" role="table">
         <caption class="sr">Time for each step at 20 million, 100 million and 1 billion rows</caption>
         <thead><tr role="row"><th scope="col">Step</th>{sizes.map((s, i) => <th scope="col">{s}<small>{machines[i]}</small></th>)}</tr></thead>
         <tbody>{steps.map(([what, ...cells]) => <tr role="row"><th scope="row">{what}</th>{cells.map((c) => <td role="cell">{c}</td>)}</tr>)}</tbody>
       </table>
+      </div></div>
       <p class="txt">"To repeat" means the step was measured, but on a workbook that an earlier test step had changed. Those numbers are not shown.</p>
       <p class="txt">On the 16 GB machine at 100 million rows, a page took 14 to 17 ms right after the import and up to 96 ms after the heavy steps.</p>
     </div>
@@ -89,11 +105,13 @@ const space: [string, string, string, string][] = [
   <section class="block" aria-labelledby="formulas">
     <div class="side"><h2 id="formulas">Formulas over the whole table</h2><p>SUMIFS with 3 conditions. Time until every cell has its value</p></div>
     <div class="body">
-      <table class="tbl num" role="table" data-sel="out">
+      <div class="wide" data-sel="out"><div class="scroll" data-name="Time to calculate 1, 100 and 1,000 formulas over the whole table">
+      <table class="tbl num" role="table">
         <caption class="sr">Time to calculate 1, 100 and 1,000 formulas over the whole table</caption>
         <thead><tr role="row"><th scope="col">Formulas</th>{sizes.map((s, i) => <th scope="col">{s}<small>{machines[i]}</small></th>)}</tr></thead>
         <tbody>{formulas.map(([what, ...cells]) => <tr role="row"><th scope="row">{what}</th>{cells.map((c) => <td role="cell">{c}</td>)}</tr>)}</tbody>
       </table>
+      </div></div>
       <p class="txt">On the server, 1,000 formulas over 100 million rows took 111 s, and 10,000 formulas over 20 million rows took 361 s. 10,000 formulas over 100 million rows did not finish.</p>
       <p class="txt">Every set that finished was checked against a direct query of the data, up to 1,999 cells per set. No value was wrong.</p>
     </div>
@@ -102,22 +120,26 @@ const space: [string, string, string, string][] = [
   <section class="block" aria-labelledby="agents">
     <div class="side"><h2 id="agents">Agents</h2><p>Over MCP, on the 16 GB machine</p></div>
     <div class="body">
-      <table class="tbl num" role="table" data-sel="out">
+      <div class="wide" data-sel="out"><div class="scroll" data-name="Time for an agent's steps at 20 million and 100 million rows">
+      <table class="tbl num" role="table">
         <caption class="sr">Time for an agent's steps at 20 million and 100 million rows</caption>
         <thead><tr role="row"><th scope="col">Step</th>{sizes.slice(0, 2).map((s) => <th scope="col">{s}</th>)}</tr></thead>
         <tbody>{agents.map(([what, ...cells]) => <tr role="row"><th scope="row">{what}</th>{cells.map((c) => <td role="cell">{c}</td>)}</tr>)}</tbody>
       </table>
+      </div></div>
     </div>
   </section>
 
   <section class="block" aria-labelledby="people">
     <div class="side"><h2 id="people">Several people at once</h2><p>The middle value. Each person waits 0.25 to 1.75 s between actions</p></div>
     <div class="body">
-      <table class="tbl num" role="table" data-sel="out">
+      <div class="wide" data-sel="out"><div class="scroll" data-name="Response time with 10 and 50 people working at once">
+      <table class="tbl num" role="table">
         <caption class="sr">Response time with 10 and 50 people working at once</caption>
         <thead><tr role="row"><th scope="col">Step</th><th scope="col">20M rows<small>16 GB</small></th><th scope="col">20M rows<small>128 GB</small></th><th scope="col">100M rows<small>128 GB</small></th></tr></thead>
         <tbody>{people.map(([what, ...cells]) => <tr role="row"><th scope="row">{what}</th>{cells.map((c) => <td role="cell">{c}</td>)}</tr>)}</tbody>
       </table>
+      </div></div>
       <p class="txt">No request failed in these runs. The test ran on the same machine as the server, so there is no real network in these numbers.</p>
     </div>
   </section>
@@ -125,21 +147,24 @@ const space: [string, string, string, string][] = [
   <section class="block" aria-labelledby="space">
     <div class="side"><h2 id="space">Memory and disk</h2><p>The Parquet source files are about the same size as the workbooks</p></div>
     <div class="body">
-      <table class="tbl num" role="table" data-sel="out">
+      <div class="wide" data-sel="out"><div class="scroll" data-name="Disk space and memory at each size">
+      <table class="tbl num" role="table">
         <caption class="sr">Disk space and memory at each size</caption>
         <thead><tr role="row"><th scope="col">Measure</th>{sizes.map((s, i) => <th scope="col">{s}<small>{machines[i]}</small></th>)}</tr></thead>
         <tbody>{space.map(([what, ...cells]) => <tr role="row"><th scope="row">{what}</th>{cells.map((c) => <td role="cell">{c}</td>)}</tr>)}</tbody>
       </table>
+      </div></div>
     </div>
   </section>
 
   <section class="block" aria-labelledby="how">
     <div class="side"><h2 id="how">How it was measured</h2><p>Two machines, one program file</p></div>
     <div class="body">
-      <p class="txt">The build was a development build of 0.6.0 from two days before the release, made for speed (the release profile). The same program file ran on both machines.</p>
+      <p class="txt">Measured on 25 December 2026. The build was a development build of 0.6.0 from two days before the release, made for speed (the release profile), from commit <a href={`${repo}/commit/c47b13a`}>c47b13a</a>. The same program file ran on both machines.</p>
       <p class="txt">The data is a made-up table of orders with 10 columns: ids, dates, regions, products, numbers and a note of 20 to 60 characters.</p>
       <p class="txt">Both machines ran Debian 12 on Google Cloud. The laptop-class machine had 4 virtual processors, 16 GB of memory, a 200 GB network disk and the default settings. The server had 12 virtual processors, 128 GB of memory and local NVMe disks, and ran with <code>--request-timeout 1800 --job-timeout 1800 --temp-budget 900GiB</code>.</p>
-      <p class="txt">Each step ran 3 times and the tables show the middle value. The test scripts are not in the repository yet. To try a big table on your own machine, start Alephgrid with <code class="nb">--demo-rows 20000000</code>.</p>
+      <p class="txt">Each step ran 3 times and the tables show the middle value. The scripts and the single results of this run are not published. The repository has <a href={`${repo}/tree/main/tools/bench`}>newer timing scripts</a>, which also compare the results of two versions.</p>
+      <p class="txt">To try a big table on your own machine, start Alephgrid with <code class="nb">--demo-rows 20000000</code>. That table holds made-up flights, not the orders measured here, so your times will differ.</p>
     </div>
   </section>
 

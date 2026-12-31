@@ -42,7 +42,7 @@ Hosting is **Cloudflare Workers static assets** (`wrangler.jsonc`), with one sma
 
 ## Content layout
 
-- `src/pages/*.astro` — landing, install, releases, contribute, support (marketing chrome).
+- `src/pages/*.astro` — landing, download, install, releases, contribute, support (marketing chrome).
 - `src/content/docs/docs/**` — documentation (Starlight chrome, sidebar in `astro.config.mjs`).
 - `src/content/docs/blog/**` — blog posts (starlight-blog; add `title`, `date`, `authors`, `excerpt`).
 - `src/components/` — header, footer and code boxes used by every page; `docs/` holds the Starlight
@@ -50,12 +50,16 @@ Hosting is **Cloudflare Workers static assets** (`wrangler.jsonc`), with one sma
 - Pictures in the docs: `Figure.astro` and `Clip.astro` in `src/components/docs/`, used from an `.mdx`
   page by the name of the capture. Both need alt text. They show the app at its own size, never larger.
 - `src/data/sidebar.mjs` — the docs sidebar. A new docs page must be listed here, or the build stops.
+- `src/pages/download.astro` — the download page. `src/lib/detect.mjs` works out the visitor's system in the browser,
+  and `npm test` checks it. `src/lib/downloads.mjs` reads the files from `releases.json`: the Windows part appears
+  when the data has a Windows file. Until then it points to `next` in the same file.
 - `src/data/pages.mjs` — titles and descriptions of the marketing pages.
 - Styles: `src/styles/tokens.css` (colours, fonts, spacing), `chrome.css` (header and footer),
   `site.css` (marketing pages), `custom.css` (docs and blog). Black and white with one emerald
   accent. Dark by default; the docs also offer light.
 - Fonts: Geist and Geist Mono in `src/fonts/`, with their OFL licence.
 - Share picture: edit `scripts/og.html`, then `PLAYWRIGHT_FROM=../alephgrid/web/package.json npm run og`.
+  Pages with a headline of their own: edit `src/data/cards.mjs`, then `node scripts/make-page-og.mjs`.
   Playwright comes from a checkout of the product repository beside this one.
 - Icons: `npm run icons`, from `public/favicon.svg`.
 
@@ -126,7 +130,7 @@ These are copies. When the product changes, change them here too.
 | `src/content/docs/docs/**` | Written for the site. The long guides it links to are in `docs/` there |
 | `src/data/function-catalog.json` | `crates/alephgrid-core/data/function_catalog.json` |
 | `src/data/functions.json`, `src/content/docs/docs/reference/functions/` | Written by `npm run functions` from the copy above |
-| `src/data/releases.json` | Each release's version, files and SHA-256 sums |
+| `src/data/releases.json` | Each release's version, files, sizes and SHA-256 sums |
 | `public/.well-known/mcp/server.json` | The entry in the MCP registry |
 | `src/assets/alephgrid-*.svg`, `public/favicon.svg` | `assets/brand/` |
 | `src/assets/home/`, `src/assets/docs/` | Pictures of the running app |

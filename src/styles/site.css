@@ -33,6 +33,7 @@ main{grid-column:2;border-inline:1px solid var(--line);min-width:0}
 .txt a,.lead a{white-space:nowrap}
 .txt a:hover,.lead a:hover,.note a:hover{text-decoration-color:var(--ink)}
 .note{font-size:13px;line-height:20px;color:var(--ink-3);max-width:88ch;text-wrap:pretty}
+.txt code{font-size:.88em;color:var(--ink)}
 .pad{padding:var(--gap) var(--inset)}
 .nb{white-space:nowrap}
 /* Heading on the left, explanation on the right, on one baseline. */
@@ -68,7 +69,8 @@ main{grid-column:2;border-inline:1px solid var(--line);min-width:0}
 .hero .head{padding:52px var(--inset) 40px}
 .hero .lead{margin-top:20px;max-width:78ch}
 .hero .act{margin-top:24px}
-.now{margin-top:24px;display:grid;gap:8px;font-size:14px;line-height:22px;color:var(--ink-2)}.now div{display:grid;grid-template-columns:72px 1fr;gap:12px;align-items:baseline}.now .chip{width:72px;text-align:center}.now b{font-weight:500;color:var(--ink)}
+.runson{margin-top:12px}
+.now{margin-top:24px;display:grid;gap:8px;font-size:14px;line-height:22px;color:var(--ink-2)}.now :is(dt,dd){display:inline}.now dt{font-weight:500;color:var(--ink)}.now dt::after{content:". "}
 .stand{padding:40px 48px 16px;background:#04100b url(../assets/home/backdrop.webp) right center/cover;isolation:isolate}
 .stand::before{z-index:2}
 .shade{position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse 62% 70% at 50% 46%,rgba(0,0,0,.8) 40%,rgba(0,0,0,.42) 100%)}
@@ -219,7 +221,7 @@ main{grid-column:2;border-inline:1px solid var(--line);min-width:0}
 .when th:first-child,.when thead td{width:28%}
 .today{padding:56px var(--inset) 32px}
 .today .txt{margin-top:8px;max-width:86ch}
-.steps{counter-reset:s;display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line)}
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
 .steps li{counter-increment:s;padding:28px var(--inset) 28px}.steps li+li{border-left:1px solid var(--line)}
 .steps .h4{font-size:16px;line-height:24px;margin-bottom:4px;font-weight:500}
 .steps .h4::before{content:counter(s) ". "}
@@ -242,10 +244,10 @@ main{grid-column:2;border-inline:1px solid var(--line);min-width:0}
 
 /* Functions */
 .wall{margin-top:40px;font:400 12px/21px var(--mono);color:var(--ink-3);word-spacing:.55em}
-.wall i{font-style:normal}
+.wall i{font-style:normal}.wall:not(.open) i{display:none}
 .wall a{text-decoration:none}
 .wall b{font-weight:500;color:var(--accent);text-decoration:underline;text-decoration-color:rgba(52,195,143,.5);text-underline-offset:4px}
-.btn.more{display:none}
+.btn.more{margin-top:24px}
 
 .funcs .lead{text-wrap:balance}
 
@@ -261,13 +263,15 @@ main{grid-column:2;border-inline:1px solid var(--line);min-width:0}
 .tabs [role=tab]:hover{color:var(--ink)}
 .tabs [role=tab][aria-selected=true]{color:var(--ink);border-color:var(--accent)}
 .tabs [role=tab]:focus-visible{outline-offset:-2px}
+/* Six tabs need 480 px and have 459 between 901 and 1000 px. */
+@media (min-width:901px) and (max-width:1000px){.tabs [role=tab]{padding-inline:12px}}
 .tabs .code{border:0;border-bottom:1px solid var(--line);border-radius:0;background:none}
 .tabs .note{padding:14px 16px 16px}
 .alts li{display:grid;grid-template-columns:148px minmax(0,1fr) auto;align-items:center;gap:4px 16px;min-height:56px;padding:8px 8px 8px 16px;border-bottom:1px solid var(--line);font-size:14px}
 .alts li span:first-child{color:var(--ink-2)}.alts code{font-size:13px;overflow-wrap:anywhere}
 
 /* Inner pages */
-.page .head{padding:104px var(--inset) 72px}
+.page .head{padding:72px var(--inset) 56px}
 .page .head .lead{margin-top:20px}.page .head .act{margin-top:28px}
 .block{display:grid;grid-template-columns:4fr 8fr;border-top:1px solid var(--line)}
 .block>.side{padding:56px var(--inset) 0}
@@ -275,7 +279,8 @@ main{grid-column:2;border-inline:1px solid var(--line);min-width:0}
 .block .side p{margin-top:8px;font-size:14px;line-height:22px;color:var(--ink-3);text-wrap:balance}.block .side .chip{margin-top:12px}
 /* The first line of the right column stands on the heading's baseline. */
 .block>.body{padding:60px var(--inset) 64px;border-left:1px solid var(--line);min-width:0}
-.block>.body:has(>.dl:first-child,>.tbl:first-child){padding-top:48px}
+.block>.body:has(>.dl:first-child,>.tbl:first-child,>.wide:first-child){padding-top:48px}
+.block .body>.h3{margin-top:36px}.block .body>.h3:first-child{margin-top:0}.block .body>.h3+*{margin-top:8px}.block .body>.h3+.dl{margin-top:16px}
 .block>.body:has(>.dl:last-child,>.kinds:last-child){padding-bottom:56px}
 .block>.body>*+*{margin-top:20px}
 .block .body>.txt{font-size:17px;line-height:27px}.dl p{text-wrap:pretty}
@@ -292,7 +297,7 @@ main{grid-column:2;border-inline:1px solid var(--line);min-width:0}
 .tbl .ready,.tbl .planned{white-space:nowrap}
 .tbl.num tbody th{color:var(--ink)}.tbl.num td,.tbl.num thead th:not(:first-child){text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;padding-right:0;padding-left:16px}
 .tbl.num td:last-child{color:inherit}.tbl.num thead small{display:block;font-size:12px;line-height:16px}.tbl.num thead th{vertical-align:bottom}
-.times .tbl{margin-top:44px}.times .tbl td{font-size:17px}
+.times .wide{margin-top:44px}.facts a{color:inherit;text-underline-offset:3px}.times .tbl td{font-size:17px}
 .tbl .ready::before,.tbl .planned::before{content:"";display:inline-block;width:8px;height:8px;margin-right:8px;border-radius:50%;border:1.5px solid var(--ink-3)}
 .tbl .ready::before{background:var(--accent);border-color:var(--accent)}
 .tbl a,.lost a{display:inline-block;padding-block:3px;margin-block:-3px}
@@ -390,7 +395,7 @@ main{grid-column:2;border-inline:1px solid var(--line);min-width:0}
   .cmd{padding-bottom:48px}
   .inst .head{padding-block:80px 40px}.inst .say{padding:28px var(--inset) 32px}
   .page .head{padding-block:64px 48px}
-  .block>.side{padding-top:48px}.block>.body,.block>.body:has(>.dl:first-child,>.tbl:first-child){padding-block:20px 48px}
+  .block>.side{padding-top:48px}.block>.body,.block>.body:has(>.dl:first-child,>.tbl:first-child,>.wide:first-child){padding-block:20px 48px}
   .block .side p{max-width:62ch}
 }
 @media (max-width:560px){
@@ -417,7 +422,7 @@ main{grid-column:2;border-inline:1px solid var(--line);min-width:0}
   .lost th{width:44px;padding-right:10px}.lost th,.lost td{height:auto;padding-block:14px}.lost td{padding-inline:14px;font-size:15px}.lost td:nth-child(2){width:38%}
   .four{display:block}.four li{padding:16px 20px 18px}.four li+li{border-top:1px solid var(--line)}.four li:nth-child(even){border-left:0}
   .timehead{display:block}.replay,.timehead .btn{margin-top:20px}
-  .tbl.num{font-size:14px}.tbl.num td,.tbl.num thead th:not(:first-child){padding-left:10px}.times .tbl{margin-top:28px}.times .tbl td{font-size:14px}.tbl.num tbody th{white-space:normal}
+  .tbl.num{font-size:14px}.tbl.num td,.tbl.num thead th:not(:first-child){padding-left:10px}.times .wide{margin-top:28px}.times .tbl td{font-size:14px}.tbl.num tbody th{white-space:normal}
   .bars .what{font-size:15px}
   .field li{font-size:12px;line-height:18px;padding-top:6px;padding-left:12px}
   .win .title{height:40px}.win{padding:0 5px 5px;border-radius:12px}
@@ -442,7 +447,7 @@ main{grid-column:2;border-inline:1px solid var(--line);min-width:0}
   .meta{display:grid;gap:4px}
   .stackrow,.stackrow tbody{display:block}.stackrow thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   .stackrow tr{display:grid;grid-template-columns:1fr auto;gap:2px 16px;padding:14px 0;border-bottom:1px solid var(--line)}
-  .stackrow td,.stackrow tbody th{border:0;padding:0}.stackrow td:nth-child(3){grid-column:1/-1;font-size:14px}
+  .stackrow td,.stackrow tbody th{border:0;padding:0}.stackrow td:nth-child(n+3){grid-column:1/-1;font-size:14px}
   .tbl td:first-child{white-space:normal}
   .dl li{display:block}.dl li>*{display:block}.dl code{margin-top:6px}.dl li span{margin-bottom:2px}
 }
@@ -547,7 +552,7 @@ main{grid-column:2;border-inline:1px solid var(--line);min-width:0}
   .when{margin-top:28px;border-top:0}.when td{position:relative}.when tbody td::before{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.when tr{padding-block:12px}
   .today{padding-block:36px 20px}.steps li{padding-block:18px}.cmd{padding-block:24px 36px}
   /* Six whole lines of names, then the button for the rest. */
-  .wall{margin-top:24px}.wall:not(.open){max-height:126px;overflow:hidden}
+  .wall{margin-top:24px}.wall:not(.open):not(:focus-within){max-height:126px;overflow:hidden}
   .inst .head{padding-block:56px 28px}.inst .say{padding-block:24px}
   .alts .copy{width:44px}.tabwrap .alts code{letter-spacing:-.03em}
 }
@@ -564,7 +569,7 @@ main{grid-column:2;border-inline:1px solid var(--line);min-width:0}
   .stage pre.sql{font-size:12px;letter-spacing:-.03em}.tabwrap .code pre{letter-spacing:-.02em}
   .mini tr>:first-child{display:none}
   .tabs:not(.tabwrap .tabs) .alts li{padding-inline:12px}
-  .tabs [role=tablist]{flex-wrap:nowrap}.tabs [role=tab]{padding-inline:8px!important;flex:none}.tabs [role=tablist]{padding-left:12px!important}.tabs:not(.tabwrap .tabs) [role=tablist]{padding-left:6px!important}
+  .tabs [role=tab]{padding-inline:8px!important;flex:none}.tabs [role=tablist]{padding-left:12px!important}.tabs:not(.tabwrap .tabs) [role=tablist]{padding-left:6px!important}
 }
 @media (max-width:352px){
   .fx .tablebox{margin-inline:calc(var(--inset)*-1)}.fx .tablebox::before{inset:0}.sum{min-width:0;border-inline:0}.tiny{display:none}
@@ -594,7 +599,87 @@ main{grid-column:2;border-inline:1px solid var(--line);min-width:0}
 @media (min-width:901px) and (max-width:1100px){.sum .edge th:nth-child(4){width:29%}}
 /* More to the right: a fade, which the script takes away at the end of the scroll. The second layer keeps the line under a code block whole. */
 @media (max-width:1100px){
-  .grid .scroll.cut{mask-image:linear-gradient(to left,transparent,#000 16px)}
+  :is(.grid,.wide) .scroll.cut{mask-image:linear-gradient(to left,transparent,#000 16px)}
   main :is(pre,.alts code).cut{mask:linear-gradient(to left,transparent,#000 32px),linear-gradient(#000,#000) bottom/100% 1px no-repeat}
   .cut:focus-visible{mask:none!important}
+}
+
+@media (min-width:901px) and (max-width:1279px){.steps{grid-template-columns:1fr 1fr}.steps li:nth-child(odd){border-left:0}.steps li:nth-child(n+3){border-top:1px solid var(--line)}}
+
+/* The download page. Without a script every system is on the page, and the row of systems is a row of links to
+   them. The script names one system in data-panel, and the others leave. data-chip is the processor: one file
+   and its solid button when it is known, two plain buttons when it is not. */
+.page [data-download] .head{padding-bottom:0}
+.which{margin-top:16px}
+.sysbar{display:flex;align-items:center;gap:0 24px;margin-top:28px}
+.sys{display:flex;gap:24px}
+.sys a{display:flex;align-items:center;height:48px;margin-bottom:-1px;border-bottom:2px solid transparent;font-size:16px;color:var(--ink-2);text-decoration:none;transition:color .15s}
+.sys a:hover,.sys [aria-current]{color:var(--ink)}
+[data-panel=mac] .sys [data-pick=mac],[data-panel=linux] .sys [data-pick=linux],[data-panel^=windows] .sys [data-pick=windows]{color:var(--ink);border-color:var(--accent)}
+[data-panel=phone] .sys{display:none}
+.sysbar [data-said]{margin-left:auto;font-size:14px;color:var(--ink-2)}
+[data-panel=mac] [data-for]:not([data-for~=mac]),[data-panel=linux] [data-for]:not([data-for~=linux]),[data-panel=windows] [data-for]:not([data-for~=windows]),[data-panel=windows-arm64] [data-for]:not([data-for~=windows-arm64]),[data-panel=phone] [data-for]:not([data-for~=phone]){display:none}
+[data-chip=arm64] [data-arch=x64],[data-chip=x64] [data-arch=arm64],[data-chip=wait] [data-arch]:not([data-likely]),:is([data-chip=arm64],[data-chip=x64],[data-chip=wait]) .ask,.other{display:none}
+[data-chip=arm64] [data-other=x64],[data-chip=x64] [data-other=arm64],[data-chip=wait] [data-other]:not([data-likely]){display:block}
+[data-chip=wait] .offer{visibility:hidden}
+[data-download]:not([data-chip=arm64],[data-chip=x64],[data-chip=wait]) .offer .btn[data-arch]{background:transparent;border-color:var(--line-2);color:var(--ink)}
+[data-download]:not([data-chip=arm64],[data-chip=x64],[data-chip=wait]) .offer .btn[data-arch]:hover{background:var(--hover)}
+.offer{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.block .body>.tabs+.txt,.block .body>.does+.txt{margin-top:16px}.does+.does{margin-top:24px}.does .txt{margin-bottom:12px}
+.txt b{font-weight:500;color:var(--ink)}
+.offer .txt{font-size:17px;line-height:27px}
+/* A file: its name and size, and its checksum with the copy button at the end, in line with those of the rows below. */
+.files{display:grid;gap:20px}
+.files li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2px 16px}
+.files .what{font-size:14px;line-height:20px;overflow-wrap:anywhere}
+.files .sha{font-size:12px;line-height:18px;color:var(--ink-3)}.files code{overflow-wrap:anywhere}
+.files .copy{grid-area:1/2/3/3;margin-right:9px}
+.four.three{grid-template-columns:repeat(3,1fr)}.four.three li:nth-child(n){border-top:0}.four.three li+li{border-left:1px solid var(--line)}
+.four.three a{color:var(--ink);white-space:nowrap;text-underline-offset:3px;text-decoration-color:var(--ink-3)}.four.three a:hover{text-decoration-color:var(--ink)}
+.sums td:nth-child(2){font-variant-numeric:tabular-nums}.sums :is(th,td):nth-child(2){white-space:nowrap}
+.sums td:last-child{padding-right:0}
+.sums code{display:block;margin-top:4px;font-size:12px;line-height:18px;color:var(--ink-3);overflow-wrap:anywhere}.sums a{overflow-wrap:anywhere}
+.code[data-wrap] pre{white-space:pre-wrap;overflow-wrap:anywhere}
+/* An address in a chip never leaves it. */
+.run{max-width:100%}.run code{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.under{display:block;font-size:13px;line-height:18px;color:var(--ink-3);white-space:normal}
+.side .act{margin-top:20px}
+@media (min-width:561px){.ways th:first-child{width:46%}}
+@media (min-width:561px){.sums :is(th,td):nth-child(2){text-align:right;padding-right:24px}}
+/* From here the column is wide enough for a whole checksum. */
+@media (min-width:1200px){.sums code{white-space:nowrap}}
+@media (max-width:1199px){
+  /* The label and the copy button share a line, and the checksum has the next one. */
+  .files .what{grid-column:1/-1}.files .sha{display:contents}
+  .files .sha>span{font-size:12px;line-height:18px;color:var(--ink-3)}.files code{grid-column:1/-1;grid-row:3;font-size:12px;line-height:18px;color:var(--ink-3)}
+  .files .copy{grid-area:2/2}
+}
+@media (max-width:1100px){.four.three{grid-template-columns:1fr}.four.three li+li:nth-child(n){border-left:0;border-top:1px solid var(--line)}}
+@media (max-width:900px){
+  .page [data-download] .head{padding-top:40px}
+  .sysbar{display:block;margin-top:16px}.sys{border-bottom:1px solid var(--line)}
+  .sysbar [data-said]{min-height:24px;margin-block:12px}
+  /* The chosen system stands in the row above, so its heading is left to screen readers. */
+  [data-panel]:not([data-panel=""]) :is(#mac,#linux,#windows,#windows-arm,#phone){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  [data-panel]:not([data-panel=""]) .block>.side:has(:is(#mac,#linux,#windows,#windows-arm,#phone)){padding:0}
+  [data-panel]:not([data-panel=""]) .block:has(>.side>:is(#mac,#linux,#windows,#windows-arm,#phone)){border-top:0}
+  [data-panel]:not([data-panel=""]) .side:has(>:is(#mac,#linux,#windows,#windows-arm,#phone))+.body{padding-top:8px}
+  .files .copy{margin-right:17px}
+}
+@media (max-width:560px){
+  .txt code.nb{white-space:normal;overflow-wrap:anywhere}
+  [data-download] .alts code{white-space:normal;overflow-wrap:anywhere}
+  main .code[data-wrap] pre{white-space:pre-wrap!important;overflow-wrap:anywhere!important}
+  .hero .runson{margin-top:-8px;margin-bottom:24px}
+  .files .copy{margin-right:0}
+  /* Every way to install can be seen: the tabs take a second line when one is not enough. */
+  .tabs [role=tablist]{flex-wrap:wrap}.tabs [role=tab]{flex:none}
+  /* Two buttons side by side, under the title that says Download: one line each. Readers still hear it all. */
+  [data-download]:not([data-chip=arm64],[data-chip=x64],[data-chip=wait]) .offer .long{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  /* Each step has a line of its own above its three times. */
+  .times :is(table,thead,tbody){display:block}.times tr{display:grid;grid-template-columns:repeat(3,1fr)}
+  .times thead th:first-child{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .times tbody th{grid-column:1/-1;border:0;padding:12px 0 0}.times tbody td{padding-top:2px}
+  .copy.no span{display:inline!important}.alts .copy.no{width:auto;padding:0 8px}
+  [data-for=phone] .copy span{display:none}[data-for=phone] .run{gap:8px}[data-for=phone] .run code{font-size:12px;letter-spacing:-.02em}
 }

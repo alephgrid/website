@@ -1,3 +1,4 @@
+import { edge } from '../lib/edge.mjs';
 import { LAST, record } from '../lib/orders.js';
 
 (() => {
@@ -138,11 +139,12 @@ import { LAST, record } from '../lib/orders.js';
   /* Click a cell, read its formula. Values are the app's own. */
   const sum = $('.sum');
   if (sum) {
-    const line = $('.fline'), now = $('.fnow'), res = $('.explain .res'), txt = $('.explain .txt');
+    const line = $('.fline'), now = $('.fnow'), res = $('.explain .res'), txt = $('.explain .txt'), spoken = $('[data-spoken]');
     const paint = (f) => f.replace(/(Orders\[\w+\])|([=(),/:])/g, (m, ref) => `<span class="${ref ? 'a' : 'p'}">${m}</span>`);
     const pick = (b) => {
       $$('button', sum).forEach((x) => { x.setAttribute('aria-pressed', String(x === b)); x.tabIndex = x === b ? 0 : -1; });
       line.innerHTML = now.innerHTML = paint(b.dataset.f).replace(/>,<\/span>/g, '>,</span><wbr>'); res.textContent = b.textContent.trim(); txt.textContent = b.dataset.t;
+      if (spoken) spoken.textContent = b.dataset.f; // the coloured formula is hidden from screen readers
     };
     // On phones the first tap also puts the formula under the table, and the answer comes into view.
     $$('button', sum).forEach((b) => b.addEventListener('click', () => {
@@ -210,13 +212,8 @@ import { LAST, record } from '../lib/orders.js';
   });
 
   /* What scrolls sideways fades at the right edge until its end is reached. */
-  const edge = (e) => {
-    const cut = e.scrollLeft + e.clientWidth < e.scrollWidth - 1;
-    e.classList.toggle('cut', cut);
-    if (cut && !e.hasAttribute('tabindex')) { e.tabIndex = 0; e.setAttribute('role', 'region'); e.setAttribute('aria-label', 'Command'); }
-  };
   const watch = new ResizeObserver((all) => all.forEach((x) => edge(x.target)));
-  $$('.grid .scroll, main pre, .alts code').forEach((e) => { watch.observe(e); e.addEventListener('scroll', () => edge(e), { passive: true }); });
+  $$('.grid .scroll, .wide .scroll, main pre, .alts code').forEach((e) => { watch.observe(e); e.addEventListener('scroll', () => edge(e), { passive: true }); });
 
   const told = $('#told');
   $$('.copy').forEach((b) => b.addEventListener('click', async () => {
@@ -225,7 +222,8 @@ import { LAST, record } from '../lib/orders.js';
     try { await navigator.clipboard.writeText(text); } catch { ok = false; }
     word.textContent = ok ? 'Copied' : 'Select it';
     b.classList.toggle('ok', ok);
+    b.classList.toggle('no', !ok); // shows the word where phones hide it
     told.textContent = ok ? 'Copied' : 'Could not copy. Select the text instead.';
-    setTimeout(() => { word.textContent = 'Copy'; b.classList.remove('ok'); told.textContent = ''; }, 1600);
+    setTimeout(() => { word.textContent = 'Copy'; b.classList.remove('ok', 'no'); told.textContent = ''; }, ok ? 1600 : 4000);
   }));
 })();

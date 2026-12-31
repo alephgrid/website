@@ -1,0 +1,7 @@
+---
+// Commands in rows: what it is for, the command, and a copy button. A third text is a short name for the
+// button, for commands that are too long to be read out.
+import Copy from './Copy.astro';
+const { rows } = Astro.props as { rows: [string, string, string?][] };
+---
+<div class="tabs"><ul class="alts">{rows.map(([what, cmd, name = cmd]) => <li><span>{what}</span><code data-cmd>{cmd}</code><Copy label={name} /></li>)}</ul></div>

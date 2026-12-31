@@ -3,6 +3,7 @@
 // published; the pip and Docker commands were checked against the published files on release day.
 import releases from '../data/releases.json';
 import { url } from '../data/nav';
+import { dockerLines } from '../lib/downloads.mjs';
 import Copy from './Copy.astro';
 import Code from './Code.astro';
 
@@ -10,12 +11,12 @@ const v = releases.current.version;
 const ready = (id: string) => releases.channels.some((c) => c.id === id && c.published);
 const mac = `alephgrid-${v}-aarch64-apple-darwin`;
 
-type Tab = { key: string; label: string; rows?: [string, string][]; lines?: string[]; note: string };
+type Tab = { key: string; label: string; title?: string; rows?: [string, string][]; lines?: string[]; wrap?: boolean; note: string };
 const tabs: Tab[] = [
   ready('npm') && {
     key: 'npm', label: 'npm',
     rows: [['Start it', 'npx alephgrid'], ['Start with your file', 'npx alephgrid orders.parquet'], ['Install, then start', 'npm install -g alephgrid && alephgrid']],
-    note: 'Needs Node 18 or newer, on macOS or Linux. The package holds the native program for your computer.',
+    note: 'Needs Node 18 or newer, on macOS 11 or newer, or Linux with glibc 2.31 or newer. The package holds the native program for your computer.',
   },
   ready('pypi') && {
     key: 'py', label: 'Python',
@@ -24,13 +25,13 @@ const tabs: Tab[] = [
   },
   ready('docker') && {
     key: 'docker', label: 'Docker',
-    lines: ['$ docker run -d --name alephgrid \\', '    -p 7878:7878 -v alephgrid-data:/data \\', `    ghcr.io/alephgrid/alephgrid:${v}`, '$ docker logs alephgrid | grep setup'],
-    note: 'For amd64 and arm64. The image asks people to sign in: open http://localhost:7878/setup and enter the code.',
+    lines: dockerLines, wrap: true,
+    note: 'For amd64 and arm64. Only your own computer can reach it. The image asks for a sign-in: open http://localhost:7878/setup and enter the setup code from the log. No code there yet? Run the last line again.',
   },
   ready('github-binaries') && {
     key: 'dl', label: 'Download',
     lines: ['$ BASE=https://github.com/alephgrid/alephgrid', `$ BASE=$BASE/releases/download/v${v}`, `$ FILE=${mac}`, '$ curl -LO $BASE/$FILE.tar.gz', '$ curl -LO $BASE/SHA256SUMS', '$ shasum -a 256 -c SHA256SUMS --ignore-missing', '$ tar xzf $FILE.tar.gz', '$ ./$FILE/alephgrid'],
-    note: `Shown for macOS on Apple silicon. <a href="${url('/install/')}#downloads">See all four downloads</a>. Each has a checksum; none is signed yet.`,
+    note: `Shown for macOS on Apple silicon. <a href="${url('/download/')}">Find the file for your computer</a>. Each has a checksum; none is signed yet.`,
   },
   {
     key: 'src', label: 'Source',
@@ -44,9 +45,9 @@ const tabs: Tab[] = [
     {tabs.map((t, i) => <button role="tab" type="button" id={`t-${t.key}`} aria-controls={`p-${t.key}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? undefined : -1}>{t.label}</button>)}
   </div>
   {tabs.map((t, i) => (
-    <div role="tabpanel" id={`p-${t.key}`} aria-labelledby={`t-${t.key}`} hidden={i !== 0}>
+    <div role="tabpanel" id={`p-${t.key}`} data-name={t.label} aria-labelledby={`t-${t.key}`} hidden={i !== 0}>
       {t.rows && <ul class="alts">{t.rows.map(([what, cmd]) => <li><span>{what}</span><code data-cmd>{cmd}</code><Copy label={cmd} /></li>)}</ul>}
-      {t.lines && <Code label={`${t.label} commands`} lines={t.lines} />}
+      {t.lines && <Code title={t.title} label={`${t.label} commands`} lines={t.lines} data-wrap={t.wrap} />}
       <p class="note" set:html={t.note} />
     </div>
   ))}
