@@ -10,7 +10,7 @@ import Rows from '../components/Rows.astro';
 import releases from '../data/releases.json';
 import { url, repo } from '../data/nav';
 import { detect, find } from '../lib/detect.mjs';
-import { artifacts, binaries, buttonFor, docker, dockerLogs, dockerRun, filesFor, hasWindows, homebrew, install, installed, npm, powershell, powershellScript, pypi, windowsGuide, windowsParts } from '../lib/downloads.mjs';
+import { artifacts, binaries, buttonFor, docker, dockerLogs, dockerRun, filesFor, hasWindows, homebrew, install, installed, npm, powershell, powershellScript, pypi, windowsGuide, windowsParts, withHomebrew } from '../lib/downloads.mjs';
 import { systems } from '../lib/picker.mjs';
 
 const v = releases.current.version;
@@ -60,13 +60,14 @@ const early = `(() => { const page = document.currentScript.parentElement; page.
           <ul class="lines">
             <li>Downloads the file for this computer.</li>
             <li>Checks its SHA-256.</li>
+            <li>Runs the program once to read its version.</li>
             <li>Puts it in your home folder. No administrator rights.</li>
           </ul>
-          <p class="txt">Then start it with <code class="nb">{installed}</code>. The script says when the short name <code>alephgrid</code> is enough. <a href={url('/install.sh')}>Read the script</a></p>
+          <p class="txt">Then start it with <code class="nb">{installed}</code>. The script says when the short name <code>alephgrid</code> is enough. It also prints how to update and remove it. The lines that remove it leave your workbooks alone. <a href={url('/install.sh')}>Read the script</a></p>
           <h3 class="h3">Or, if you have one of these</h3>
-          <Rows rows={os === 'mac' && homebrew ? [...commands, ['With Homebrew', homebrew.command]] : commands} />
+          <Rows rows={os === 'mac' && homebrew ? [[withHomebrew, homebrew.command], ...commands] : commands} />
           {os === 'mac'
-            ? <p class="txt">Needs macOS 11 or newer.</p>
+            ? <p class="txt">{homebrew && <Fragment>After Homebrew, start it with <code>alephgrid</code>. The others start it at once. </Fragment>}Needs macOS 11 or newer.</p>
             : <p class="txt">Needs glibc 2.31 or newer. For a server that runs all the time, use the <a href={`${url('/docs/self-hosting/')}#install-it`}>server script</a>.</p>}
           <h3 class="h3" id={`${os}-file`}>Download the file yourself</h3>
           {os === 'mac'
@@ -198,6 +199,7 @@ const early = `(() => { const page = document.currentScript.parentElement; page.
       <div class="side"><h2 id="packages">Package managers</h2><p>All of them give you the same program.</p></div>
       <div class="body">
         <Rows rows={[
+          homebrew && [withHomebrew.replace('With ', ''), homebrew.command],
           npm && ['npm, to keep it', 'npm install -g alephgrid'],
           pypi && ['pipx', 'pipx install alephgrid'],
           pypi && ['pip', 'pip install alephgrid'],

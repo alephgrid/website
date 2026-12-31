@@ -3,7 +3,7 @@
 // published; the pip and Docker commands were checked against the published files on release day.
 import releases from '../data/releases.json';
 import { url } from '../data/nav';
-import { dockerLines, install, installed } from '../lib/downloads.mjs';
+import { dockerLines, homebrew, install, installed } from '../lib/downloads.mjs';
 import Copy from './Copy.astro';
 import Code from './Code.astro';
 
@@ -14,7 +14,12 @@ const tabs: Tab[] = [
   ready('github-binaries') && {
     key: 'sh', label: 'Script',
     lines: [`$ ${install}`, `$ ${installed}`], wrap: true,
-    note: `For macOS 11 or newer, or Linux with glibc 2.31 or newer. It downloads the file for your computer, checks its SHA-256 and puts it in your home folder. No administrator rights. <a href="${url('/install.sh')}">Read the script</a>, or put <code>-s -- --dry-run</code> after <code>sh</code> to see each step first. You can also <a href="${url('/download/')}">download the file yourself</a>.`,
+    note: `For macOS 11 or newer, or Linux with glibc 2.31 or newer. It downloads the file for your computer, checks its SHA-256, runs it once to read its version, and puts it in your home folder. No administrator rights. <a href="${url('/install.sh')}">Read the script</a>, or put <code>-s -- --dry-run</code> after <code>sh</code> to see each step first. You can also <a href="${url('/download/')}">download the file yourself</a>.`,
+  },
+  homebrew && {
+    key: 'brew', label: 'Homebrew',
+    rows: [['Install it', homebrew.command], ['Start it', 'alephgrid'], ['Update it', 'brew upgrade alephgrid']],
+    note: `For macOS 11 or newer. Homebrew installs version ${homebrew.version}, and checks its SHA-256.`,
   },
   ready('npm') && {
     key: 'npm', label: 'npm',

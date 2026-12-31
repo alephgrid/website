@@ -6,18 +6,20 @@
 #
 # What it does:
 #   1. Finds out which file this computer needs.
-#   2. Downloads that file from the release on GitHub, and from nowhere else.
+#   2. Downloads that file from the release on GitHub.
 #   3. Compares its SHA-256 with the one written below. If they differ, it deletes the file and stops.
-#   4. Unpacks it into ~/.local/share/alephgrid/@VERSION@, and links ~/.local/bin/alephgrid to the program.
+#   4. Unpacks it, and runs the program once with --version, to see that it starts on this computer.
+#   5. Puts it in ~/.local/share/alephgrid/@VERSION@, and links ~/.local/bin/alephgrid to it.
 #
 # It uses no sudo, changes none of your shell's files, starts nothing in the background and reports
 # nothing to anyone. For a server that runs all the time there is another script: @SITE@docs/self-hosting/
 #
 # Made from src/install/install.sh of https://github.com/alephgrid/website when the site is built.
-set -eu
 
 version='@VERSION@'
 base_url='@BASE_URL@'
+# What a release file holds, all of it plain files. removal() names them.
+files='alephgrid CHANGELOG.md LICENSE NOTICE README.md THIRD-PARTY-NOTICES.md'
 
 # The SHA-256 of each file, from the release.
 sum_for() {
@@ -95,10 +97,25 @@ sha256_of() {
 download() {
   if have curl; then
     if [ -t 2 ]; then loud=--progress-bar; else loud=-sS; fi
-    curl -fL "$loud" --proto '=https' --proto-redir '=https' --retry 3 -o "$2" "$1" </dev/null
+    curl -fL "$loud" --connect-timeout 20 --proto '=https' --proto-redir '=https' --retry 3 -o "$2" "$1" </dev/null
   else
     wget -O "$2" "$1" </dev/null
   fi
+}
+
+# True when a folder holds nothing but files of ours: an earlier run that was stopped before the program was in place.
+unfinished() {
+  for one in "$1"/* "$1"/.*; do
+    if [ ! -e "$one" ] && [ ! -L "$one" ]; then continue; fi
+    case " . .. $files " in *" ${one##*/} "*) ;; *) return 1 ;; esac
+  done
+}
+
+# The lines that remove a version. They name our files and nothing else, and rmdir leaves a folder that is not
+# empty: Alephgrid keeps workbooks in the folder it is started from, and that may be this one.
+removal() {
+  say "  (cd $(typed "$1") && rm -f $files)"
+  say "  rmdir $(typed "$1")"
 }
 
 clean_up() {
@@ -107,6 +124,7 @@ clean_up() {
 }
 
 main() {
+  set -eu
   dry_run=0 archive='' root='' work='' stage=''
   while [ $# -gt 0 ]; do
     case "$1" in
@@ -126,7 +144,7 @@ main() {
   done
 
   case "${HOME:-}" in /*) ;; *) die "HOME is not set, so there is no home folder to install into." ;; esac
-  if [ "$(id -u)" = 0 ] && [ -n "${SUDO_USER:-}" ]; then die "run this without sudo. It installs into your own home folder."; fi
+  if [ "$(id -u)" = 0 ] && [ -n "${SUDO_USER:-}${DOAS_USER:-}" ]; then die "run this without sudo or doas. It installs into your own home folder."; fi
   if [ -z "$root" ]; then
     case "${XDG_DATA_HOME:-}" in /*) root="$XDG_DATA_HOME/alephgrid" ;; *) root="$HOME/.local/share/alephgrid" ;; esac
   fi
@@ -152,19 +170,27 @@ main() {
   if [ -L "$link" ]; then before=$(readlink "$link"); fi
   if [ -L "$link" ] || [ -e "$link" ]; then
     case "$before" in
-      "$root"/*/alephgrid) ;;
-      *) die "$link is there already${before:+ (it leads to $before)}, and it does not belong to $root. Remove it the way it was installed, then run this again. Nothing was changed." ;;
+      "$root"/*/*/alephgrid) ours=0 ;;
+      "$root"/*/alephgrid) ours=1 ;;
+      *) ours=0 ;;
     esac
+    if [ "$ours" = 0 ] || [ -d "$link" ]; then
+      die "$link is there already${before:+ (it leads to $before)}, and it does not belong to $root. Remove it the way it was installed, then run this again. Nothing was changed."
+    fi
   fi
-  if [ -e "$folder" ] && [ ! -f "$folder/alephgrid" ]; then die "$folder is there already, and it is not Alephgrid. Nothing was changed."; fi
+  if [ -L "$folder" ] || { [ -e "$folder" ] && [ ! -f "$folder/alephgrid" ] && ! { [ -d "$folder" ] && unfinished "$folder"; }; }; then
+    die "$folder is there already, with something else in it. Move it to another place, then run this again. Nothing was changed."
+  fi
 
   if [ "$dry_run" = 1 ]; then
     say "Dry run: nothing is downloaded or changed."
     say
     if [ -n "$archive" ]; then say "Would use       $archive"; else say "Would download  $base_url/$file"; fi
     say "Would check     SHA-256 $expected"
-    say "Would unpack    into $folder"
-    say "Would link      $link"
+    say "Would unpack    it in a temporary folder"
+    say "Would run       alephgrid --version, once, to see that it starts"
+    say "Would put       the program in $folder"
+    say "Would link      $link to it"
     exit 0
   fi
 
@@ -175,7 +201,7 @@ main() {
   work=$(mktemp -d "${TMPDIR:-/tmp}/alephgrid.XXXXXX") || die "could not make a temporary folder."
   if [ -n "$archive" ]; then
     say "Using $archive"
-    cp "$archive" "$work/$file" || die "could not read $archive. Nothing was installed."
+    cp -- "$archive" "$work/$file" || die "could not read $archive. Nothing was installed."
   else
     say "Downloading $base_url/$file"
     download "$base_url/$file" "$work/$file" || die "the download did not work. Nothing was installed."
@@ -192,12 +218,20 @@ main() {
   stage=$(mktemp -d "$root/.new.XXXXXX") || die "could not write to $root."
   tar -xzof "$work/$file" -C "$stage" || die "could not unpack the file. Nothing was installed."
   if [ ! -f "$stage/$name/alephgrid" ] || [ -L "$stage/$name/alephgrid" ]; then die "the file has no program in it. Nothing was installed."; fi
-  reported=$("$stage/$name/alephgrid" --version </dev/null 2>/dev/null) || reported=''
-  [ "$reported" = "alephgrid $version" ] || die "the program does not start on this computer. Nothing was installed."
+  for one in "$stage/$name"/*; do
+    if [ ! -f "$one" ] || [ -L "$one" ]; then die "the file holds something other than plain files. Nothing was installed."; fi
+  done
+  reported=$("$stage/$name/alephgrid" --version </dev/null 2>"$work/why") ||
+    die "the program does not start on this computer. Nothing was installed.
+$(head -n 5 "$work/why")"
+  [ "$reported" = "alephgrid $version" ] || die "the program in the file says that it is \"$reported\", not \"alephgrid $version\". Nothing was installed."
 
-  # File by file, so that anything else in the folder stays, and a running Alephgrid is not disturbed.
-  mkdir -p "$folder"
-  for one in "$stage/$name"/*; do mv -f "$one" "$folder/" || die "could not write to $folder."; done
+  if [ ! -e "$folder" ]; then
+    mv "$stage/$name" "$folder" || die "could not write to $root." # one step: all of it or nothing
+  else
+    # File by file, so that anything else in the folder stays, and a running Alephgrid is not disturbed.
+    for one in "$stage/$name"/*; do mv -f "$one" "$folder/" || die "could not write to $folder."; done
+  fi
   ln -s "$folder/alephgrid" "$stage/link"
   mv -f "$stage/link" "$link" || die "could not write $link."
 
@@ -226,12 +260,17 @@ main() {
   say "            Your browser opens, normally at http://127.0.0.1:7878. Ctrl+C in the terminal stops it."
   say "            Workbooks are kept in alephgrid-data, in the folder you start it from."
   say "Update it:  run the same install command again. Back up your workbooks first."
-  say "Remove it:  rm $(typed "$link")"
-  say "            rm -r $(typed "$folder")"
+  say
+  say "To remove it:"
+  say "  rm $(typed "$link")"
+  removal "$folder"
   if [ -n "$before" ] && [ "$before" != "$folder/alephgrid" ] && [ -f "$before" ]; then
     say
-    say "The version you had is still there. To remove it: rm -r $(typed "${before%/alephgrid}")"
+    old=${before%/alephgrid}
+    say "Version ${old##*/}, which you had before, is still there. To remove it:"
+    removal "$old"
   fi
+  say "If rmdir says that a folder is not empty, it was left as it is: your workbooks may be in it."
 }
 
 # The last line, and in braces: a download that was cut off runs nothing.

@@ -1,7 +1,7 @@
 // The installer at /install.sh. It runs here with made-up archives and a made-up home folder. Small stand-ins for
 // uname, curl and others come first on its PATH, so it never reaches the network or this computer's own folders.
 import assert from 'node:assert/strict';
-import { spawnSync } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { chmodSync, existsSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, readlinkSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -11,11 +11,12 @@ import releases from '../src/data/releases.json' with { type: 'json' };
 import { installScript } from '../src/lib/install-script.mjs';
 
 const HOME = 'https://alephgrid.dev/';
-const real = installScript(releases, HOME);
+const real = installScript(releases, HOME, true); // the release branch tests its pre-release data too
 const all = mkdtempSync(join(tmpdir(), 'install test ')); // with spaces, as some people's folders have
 after(() => rmSync(all, { recursive: true, force: true }));
 
 const program = (path, text) => { writeFileSync(path, `#!/bin/sh\n${text}\n`); chmodSync(path, 0o755); };
+const FILES = ['alephgrid', 'CHANGELOG.md', 'LICENSE', 'NOTICE', 'README.md', 'THIRD-PARTY-NOTICES.md']; // tools/release/package.sh of the product
 const MAC = { s: 'Darwin', m: 'arm64' }, LINUX = { s: 'Linux', m: 'x86_64', libc: 'glibc 2.36' };
 const TARGETS = { 'mac-arm64': 'aarch64-apple-darwin', 'mac-x64': 'x86_64-apple-darwin', 'linux-x64': 'x86_64-unknown-linux-gnu', 'linux-arm64': 'aarch64-unknown-linux-gnu' };
 
@@ -37,11 +38,12 @@ function computer({ s, m, libc = '', rosetta = '0', macos = '15.1' } = MAC) {
 }
 
 /** Made-up release data and an archive that goes with it. */
-function release(version, { says = `alephgrid ${version}`, target = TARGETS['mac-arm64'] } = {}) {
+function release(version, { says = `alephgrid ${version}`, target = TARGETS['mac-arm64'], more = () => {} } = {}) {
   const dir = mkdtempSync(join(all, 'release ')), name = `alephgrid-${version}-${target}`;
   mkdirSync(join(dir, name));
   program(join(dir, name, 'alephgrid'), `echo '${says}'`);
-  writeFileSync(join(dir, name, 'LICENSE'), version);
+  for (const file of FILES.slice(1)) writeFileSync(join(dir, name, file), version);
+  more(join(dir, name));
   const archive = join(dir, `${name}.tar.gz`);
   assert.equal(spawnSync('tar', ['-czf', archive, '-C', dir, name]).status, 0);
   const sha256 = createHash('sha256').update(readFileSync(archive)).digest('hex');
@@ -50,8 +52,10 @@ function release(version, { says = `alephgrid ${version}`, target = TARGETS['mac
     return { file, sha256: t === target ? sha256 : '0'.repeat(64), url: `https://github.com/alephgrid/alephgrid/releases/download/v${version}/${file}` };
   });
   const data = { current: { version }, channels: [{ id: 'github-binaries', published: true, artifacts }] };
-  return { archive, data, sha256, script: installScript(data, HOME) };
+  return { archive, data, sha256, script: installScript(data, HOME, true) };
 }
+/** The lines it prints to remove things. */
+const removal = (out) => [...out.matchAll(/^ {2}((?:rm|rmdir|\(cd) .*)$/gm)].map((m) => m[1]);
 const shells = ['sh', 'dash', 'bash'].filter((s) => spawnSync(s, ['-c', ':']).status === 0);
 
 test('it holds the version and the checksums of the release data, and nothing is left to fill in', () => {
@@ -73,7 +77,7 @@ test('it names no other host than this site and GitHub, and never calls sudo', (
 });
 
 test('data that is not fit for a script stops the build', () => {
-  const change = (f) => { const { data } = release('1.0.0'); f(data, data.channels[0].artifacts[0]); return () => installScript(data, HOME); };
+  const change = (f) => { const { data } = release('1.0.0'); f(data, data.channels[0].artifacts[0]); return () => installScript(data, HOME, false); };
   assert.throws(change((d) => { d.current.version = "1.0.0'; rm -rf ~; '"; }), /not a version/);
   assert.throws(change((d, a) => { a.sha256 = ''; }), /no SHA-256/);
   assert.throws(change((d, a) => { a.url = a.url.replace('https:', 'http:'); }), /another address/);
@@ -148,8 +152,24 @@ test('the lines it prints to start and remove it work', () => {
   const { out } = pc.run(script, ['--archive', archive]);
   const sh = (line) => spawnSync('sh', ['-c', line], { encoding: 'utf8' });
   assert.equal(sh(out.match(/^Start it: +(.*)$/m)[1]).stdout, 'alephgrid 1.0.0\n');
-  for (const [, line] of out.matchAll(/^(?:Remove it:)? +(rm .*)$/gm)) assert.equal(sh(line).status, 0, line);
+  assert.equal(removal(out).length, 3);
+  for (const line of removal(out)) assert.equal(sh(line).status, 0, line);
   assert.ok(!existsSync(pc.link) && !existsSync(join(pc.programs, '1.0.0')));
+});
+
+test('no printed line can delete workbooks, in this version or the one before', () => {
+  for (const line of real.split('\n')) if (/\brm -\w*r/.test(line)) assert.match(line, /^  if \[ -n "\$(work|stage)" \]; then rm -rf "\$\1"; fi$/);
+  const pc = computer(), old = release('1.0.0'), next = release('1.1.0');
+  const work = (version) => { const dir = join(pc.programs, version, 'alephgrid-data'); mkdirSync(dir); writeFileSync(join(dir, 'book'), 'mine'); return join(dir, 'book'); };
+  pc.run(old.script, ['--archive', old.archive]);
+  const books = [work('1.0.0')];
+  const { out } = pc.run(next.script, ['--archive', next.archive]);
+  books.push(work('1.1.0'));
+  assert.equal(removal(out).length, 5);
+  assert.match(out, /If rmdir says that a folder is not empty, it was left as it is: your workbooks may be in it\./);
+  for (const line of removal(out)) assert.equal(spawnSync('sh', ['-c', line]).status === 0, !line.startsWith('rmdir'), line);
+  for (const book of books) assert.equal(readFileSync(book, 'utf8'), 'mine');
+  for (const version of ['1.0.0', '1.1.0']) assert.deepEqual(readdirSync(join(pc.programs, version)), ['alephgrid-data']);
 });
 
 test('with its folder on the PATH, the short name is enough', () => {
@@ -165,7 +185,7 @@ test('an update leads to the new version and says where the old one is', () => {
   const { code, out, err } = pc.run(next.script, ['--archive', next.archive]);
   assert.equal(code, 0, err);
   assert.equal(spawnSync(pc.link, { encoding: 'utf8' }).stdout, 'alephgrid 1.1.0\n');
-  assert.match(out, /The version you had is still there. To remove it: rm -r '.*1\.0\.0'/);
+  assert.match(out, /Version 1\.0\.0, which you had before, is still there\./);
 });
 
 test('an alephgrid from another tool is left alone', () => {
@@ -188,7 +208,12 @@ test('--dir puts the program there, and refuses a folder with something else in 
   assert.equal(readlinkSync(pc.link).endsWith('my apps/1.0.0/alephgrid'), true);
   const other = computer();
   mkdirSync(join(other.root, 'x/1.0.0'), { recursive: true });
-  assert.match(other.run(script, ['--archive', archive, '--dir', 'x']).err, /it is not Alephgrid/);
+  for (const name of ['mine', '.mine']) {
+    writeFileSync(join(other.root, 'x/1.0.0', name), '');
+    assert.match(other.run(script, ['--archive', archive, '--dir', 'x']).err, /with something else in it/);
+    assert.deepEqual(readdirSync(join(other.root, 'x/1.0.0')), [name]);
+    rmSync(join(other.root, 'x/1.0.0', name));
+  }
 });
 
 test('it downloads over HTTPS only, from the address in the data', () => {
@@ -231,9 +256,64 @@ test('a program that does not start, or is another version, is not installed', (
   const pc = computer(), { archive, script } = release('1.0.0', { says: 'alephgrid 0.9.0' });
   const { code, err } = pc.run(script, ['--archive', archive]);
   assert.equal(code, 1);
-  assert.match(err, /does not start on this computer/);
+  assert.match(err, /says that it is "alephgrid 0\.9\.0", not "alephgrid 1\.0\.0"/);
   assert.ok(!existsSync(pc.link));
   assert.deepEqual(readdirSync(pc.programs), []);
+  const broken = release('1.0.0', { more: (dir) => program(join(dir, 'alephgrid'), 'echo "a library is missing" >&2; exit 1') });
+  assert.match(pc.run(broken.script, ['--archive', broken.archive]).err, /does not start on this computer.*\na library is missing/);
+});
+
+test('an install that was stopped half way is finished by the next run', () => {
+  for (const there of [[], ['LICENSE'], ['LICENSE', 'NOTICE', 'CHANGELOG.md']]) {
+    const pc = computer(), { archive, script } = release('1.0.0'), folder = join(pc.programs, '1.0.0');
+    mkdirSync(folder, { recursive: true });
+    for (const file of there) writeFileSync(join(folder, file), 'old');
+    const { code, err } = pc.run(script, ['--archive', archive]);
+    assert.equal(code, 0, err);
+    assert.deepEqual(readdirSync(folder).sort(), [...FILES].sort());
+    assert.equal(readFileSync(join(folder, 'LICENSE'), 'utf8'), '1.0.0');
+  }
+});
+
+test('Ctrl+C and a closed terminal during the download leave nothing behind', async () => {
+  for (const signal of ['SIGINT', 'SIGTERM', 'SIGHUP']) {
+    const pc = computer();
+    program(join(pc.stubs, 'curl'), `echo started > '${pc.root}/calls'\nsleep 1`);
+    const child = spawn('sh', ['-s'], { cwd: pc.root, stdio: ['pipe', 'ignore', 'ignore'], env: { HOME: pc.home, TMPDIR: pc.tmp, PATH: `${pc.stubs}:${process.env.PATH}` } });
+    const closed = new Promise((done) => child.on('close', done));
+    child.stdin.end(real);
+    for (let i = 0; i < 500 && !existsSync(join(pc.root, 'calls')); i += 1) await new Promise((done) => setTimeout(done, 20));
+    child.kill(signal);
+    const code = await closed;
+    assert.ok(code > 128, `${signal}: ${code}`);
+    pc.untouched();
+  }
+});
+
+test('a link that leads to a folder, or deeper than a version, is not ours', () => {
+  const { archive, script } = release('1.0.0');
+  const folder = (at) => mkdirSync(at, { recursive: true });
+  for (const [to, make] of [['0.9.0/alephgrid', folder], ['a/b/alephgrid', (at) => { folder(join(at, '..')); writeFileSync(at, ''); }]]) {
+    const pc = computer();
+    make(join(pc.programs, to));
+    folder(join(pc.home, '.local/bin'));
+    symlinkSync(join(pc.programs, to), pc.link);
+    assert.match(pc.run(script, ['--archive', archive]).err, /is there already/);
+    assert.equal(readlinkSync(pc.link), join(pc.programs, to));
+  }
+});
+
+test('an archive with a folder in it is refused: the lines that remove a version name plain files only', () => {
+  const pc = computer(), { archive, script } = release('1.0.0', { more: (dir) => mkdirSync(join(dir, 'docs')) });
+  assert.match(pc.run(script, ['--archive', archive]).err, /other than plain files/);
+  assert.ok(!existsSync(pc.link));
+});
+
+test('a pre-release is refused, unless this is a look on your own computer', () => {
+  const { data } = release('1.0.0-rc.1');
+  assert.throws(() => installScript(data, HOME, false), /is a pre-release/);
+  assert.match(installScript(data, HOME, true), /^version='1\.0\.0-rc\.1'$/m);
+  assert.throws(() => installScript(release('1.0.0').data, 'http://example.com/'), /not an address/);
 });
 
 test('sudo, an unknown option and an option without its value are refused', () => {

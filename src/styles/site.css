@@ -258,7 +258,7 @@ main{grid-column:2;border-inline:1px solid var(--line);min-width:0}
 .inst .txt{margin-top:16px}
 .inst .tabwrap{grid-column:6/13;border-left:1px solid var(--line);background:var(--raise)}
 .meta{display:flex;flex-wrap:wrap;gap:4px 24px;padding:18px var(--inset);border-top:1px solid var(--line);font-size:13px;line-height:20px;color:var(--ink-2)}
-.tabs [role=tablist]{display:flex;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+.tabs [role=tablist]{display:flex;flex-wrap:wrap;border-bottom:1px solid var(--line)}
 .tabs [role=tab]{height:44px;padding:0 16px;border:0;background:none;color:var(--ink-2);font-size:14px;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;transition:color .15s}
 .tabs [role=tab]:hover{color:var(--ink)}
 .tabs [role=tab][aria-selected=true]{color:var(--ink);border-color:var(--accent)}
