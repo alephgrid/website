@@ -23,7 +23,9 @@ const image = releases.channels.find((c) => c.id === 'docker')?.image;
     <div class="side"><h2 id="start">Start it</h2><p>Version {v}, released {releases.current.released}.</p></div>
     <div class="body">
       <div data-sel="out"><InstallTabs /></div>
-      <p class="txt">Started with npm, Python, a download or from source, Alephgrid needs no sign-in. It prints its address, normally <code class="nb">http://127.0.0.1:7878</code>, and keeps workbooks in <code class="nb">./alephgrid-data</code>. The Docker image asks you to sign in.</p>
+      <p class="txt">Started with npm, Python, a download or from source, Alephgrid needs no sign-in, and your browser opens on the home screen. Use that window. If you type the address into another one, you can look but not make changes; <code class="nb">alephgrid open</code>, in a second terminal in the same folder, opens a window that can. The Docker image opens no window and asks you to sign in.</p>
+      <p class="txt">Keep the terminal open while you work, and press Ctrl+C there to stop. Workbooks are in <code class="nb">alephgrid-data</code>, inside the folder you started from. Start in the same folder next time, or the list is empty.</p>
+      <p class="txt">Not sure that your file fits? See <a href={`${url('/performance/')}#fit`}>what was measured</a>.</p>
       <p class="txt">Add <code class="nb">--demo-rows 20000000</code> to the start command for a sample table of 20&nbsp;million flights.</p>
     </div>
   </section>

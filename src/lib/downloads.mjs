@@ -24,7 +24,8 @@ export const buttonFor = (/** @type {{ os: string, arch: string }} */ { os, arch
     : os === 'mac' ? `Download for ${arch === 'arm64' ? 'Apple silicon' : 'Intel'}`
     : `Download for ${arch === 'arm64' ? 'arm64' : 'x86_64'}`;
 
-export const dockerLines = ['$ docker run -d --name alephgrid \\', '    -p 7878:7878 -v alephgrid-data:/data \\', `    ghcr.io/alephgrid/alephgrid:${v}`, '$ docker logs alephgrid | grep setup'];
+/** With 127.0.0.1 in front of the port, only this computer can reach it. Without it, Docker opens the port to the whole network. */
+export const dockerLines = ['$ docker run -d --name alephgrid \\', '    -p 127.0.0.1:7878:7878 \\', '    -v alephgrid-data:/data \\', `    ghcr.io/alephgrid/alephgrid:${v}`, '$ docker logs alephgrid | grep setup'];
 
 /** The line for PowerShell, from docs/OPERATIONS.md of the product. */
 export const powershell = `& ([scriptblock]::Create((irm https://raw.githubusercontent.com/alephgrid/alephgrid/v${v}/tools/install.ps1))) -Version ${v}`;
