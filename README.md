@@ -53,6 +53,9 @@ Hosting is **Cloudflare Workers static assets** (`wrangler.jsonc`), with one sma
 - `src/pages/download.astro` — the download page. `src/lib/detect.mjs` works out the visitor's system in the browser,
   and `npm test` checks it. `src/lib/downloads.mjs` reads the files from `releases.json`: the Windows part appears
   when the data has a Windows file. Until then it points to `next` in the same file.
+- `src/install/install.sh` — the installer that the site serves at `/install.sh`. `src/integrations/install-script.mjs`
+  writes the version, the addresses and the checksums from `releases.json` into it when the site is built. `npm test`
+  runs it with made-up archives, never with a download.
 - `src/data/pages.mjs` — titles and descriptions of the marketing pages.
 - Styles: `src/styles/tokens.css` (colours, fonts, spacing), `chrome.css` (header and footer),
   `site.css` (marketing pages), `custom.css` (docs and blog). Black and white with one emerald

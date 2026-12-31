@@ -14,7 +14,7 @@ The limits that people ask about first, on one page. Each tool has more limits, 
 | Windows | Docker or WSL. There is no Windows program in 0.6.0 |
 | Docker | An amd64 or arm64 computer |
 
-`npx alephgrid` also needs Node 18 or newer. The [download page](/download/) has a file for each system.
+`npx alephgrid` also needs Node 18 or newer. The [download page](/download/) has a command and a file for each system.
 
 ## Files and tables
 

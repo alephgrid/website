@@ -3,16 +3,19 @@
 // published; the pip and Docker commands were checked against the published files on release day.
 import releases from '../data/releases.json';
 import { url } from '../data/nav';
-import { dockerLines } from '../lib/downloads.mjs';
+import { dockerLines, install, installed } from '../lib/downloads.mjs';
 import Copy from './Copy.astro';
 import Code from './Code.astro';
 
-const v = releases.current.version;
 const ready = (id: string) => releases.channels.some((c) => c.id === id && c.published);
-const mac = `alephgrid-${v}-aarch64-apple-darwin`;
 
 type Tab = { key: string; label: string; title?: string; rows?: [string, string][]; lines?: string[]; wrap?: boolean; note: string };
 const tabs: Tab[] = [
+  ready('github-binaries') && {
+    key: 'sh', label: 'Script',
+    lines: [`$ ${install}`, `$ ${installed}`], wrap: true,
+    note: `For macOS 11 or newer, or Linux with glibc 2.31 or newer. It downloads the file for your computer, checks its SHA-256 and puts it in your home folder. No administrator rights. <a href="${url('/install.sh')}">Read the script</a>, or put <code>-s -- --dry-run</code> after <code>sh</code> to see each step first. You can also <a href="${url('/download/')}">download the file yourself</a>.`,
+  },
   ready('npm') && {
     key: 'npm', label: 'npm',
     rows: [['Start it', 'npx alephgrid'], ['Start with your file', 'npx alephgrid orders.parquet'], ['Install, then start', 'npm install -g alephgrid && alephgrid']],
@@ -27,11 +30,6 @@ const tabs: Tab[] = [
     key: 'docker', label: 'Docker',
     lines: dockerLines, wrap: true,
     note: 'For amd64 and arm64. Only your own computer can reach it. The image asks for a sign-in: open http://localhost:7878/setup and enter the setup code from the log. No code there yet? Run the last line again.',
-  },
-  ready('github-binaries') && {
-    key: 'dl', label: 'Download',
-    lines: ['$ BASE=https://github.com/alephgrid/alephgrid', `$ BASE=$BASE/releases/download/v${v}`, `$ FILE=${mac}`, '$ curl -LO $BASE/$FILE.tar.gz', '$ curl -LO $BASE/SHA256SUMS', '$ shasum -a 256 -c SHA256SUMS --ignore-missing', '$ tar xzf $FILE.tar.gz', '$ ./$FILE/alephgrid'],
-    note: `Shown for macOS on Apple silicon. <a href="${url('/download/')}">Find the file for your computer</a>. Each has a checksum; none is signed yet.`,
   },
   {
     key: 'src', label: 'Source',

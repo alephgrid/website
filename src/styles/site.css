@@ -608,7 +608,7 @@ main{grid-column:2;border-inline:1px solid var(--line);min-width:0}
 
 /* The download page. Without a script every system is on the page, and the row of systems is a row of links to
    them. The script names one system in data-panel, and the others leave. data-chip is the processor: one file
-   and its solid button when it is known, two plain buttons when it is not. */
+   when it is known, two when it is not. */
 .page [data-download] .head{padding-bottom:0}
 .which{margin-top:16px}
 .sysbar{display:flex;align-items:center;gap:0 24px;margin-top:28px}
@@ -622,8 +622,8 @@ main{grid-column:2;border-inline:1px solid var(--line);min-width:0}
 [data-chip=arm64] [data-arch=x64],[data-chip=x64] [data-arch=arm64],[data-chip=wait] [data-arch]:not([data-likely]),:is([data-chip=arm64],[data-chip=x64],[data-chip=wait]) .ask,.other{display:none}
 [data-chip=arm64] [data-other=x64],[data-chip=x64] [data-other=arm64],[data-chip=wait] [data-other]:not([data-likely]){display:block}
 [data-chip=wait] .offer{visibility:hidden}
-[data-download]:not([data-chip=arm64],[data-chip=x64],[data-chip=wait]) .offer .btn[data-arch]{background:transparent;border-color:var(--line-2);color:var(--ink)}
-[data-download]:not([data-chip=arm64],[data-chip=x64],[data-chip=wait]) .offer .btn[data-arch]:hover{background:var(--hover)}
+/* What a script does, a line each. */
+.lines{display:grid;gap:4px;font-size:17px;line-height:27px;color:var(--ink-2)}.block .body>.code+.lines,.block .body>.lines+.txt{margin-top:16px}
 .offer{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
 .block .body>.tabs+.txt,.block .body>.does+.txt{margin-top:16px}.does+.does{margin-top:24px}.does .txt{margin-bottom:12px}
 .txt b{font-weight:500;color:var(--ink)}

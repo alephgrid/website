@@ -12,6 +12,8 @@ export const binaries = channel('github-binaries');
 export const docker = channel('docker');
 export const npm = channel('npm');
 export const pypi = channel('pypi');
+/** Undefined until releases.json says that it is published. */
+export const homebrew = channel('homebrew');
 /** @type {{ os: string, arch: string, platform: string, file: string, url: string, sha256: string, size: number }[]} */
 export const artifacts = [...(binaries?.artifacts ?? [])].sort((a, b) => place(a) - place(b));
 export const filesFor = (/** @type {string} */ os) => artifacts.filter((a) => a.os === os);
@@ -52,6 +54,12 @@ export const dockerRun = `docker run -d --name alephgrid -p 127.0.0.1:7878:7878 
 export const dockerLogs = 'docker logs alephgrid';
 export const dockerLines = [dockerRun, dockerLogs];
 
+/** Installs it on macOS and Linux. The script is src/install/install.sh. */
+export const install = 'curl -fsSL https://alephgrid.dev/install.sh | sh';
+/** Where the script puts it. This works also when that folder is not on the PATH, as on a new Mac. */
+export const installed = '~/.local/bin/alephgrid';
+
 /** The line for PowerShell, from docs/OPERATIONS.md of the product. */
 export const powershell = `& ([scriptblock]::Create((irm https://raw.githubusercontent.com/alephgrid/alephgrid/v${v}/tools/install.ps1))) -Version ${v}`;
+export const powershellScript = `${repo}/blob/v${v}/tools/install.ps1`;
 export const windowsGuide = `${repo}/blob/v${v}/docs/OPERATIONS.md#windows`;
