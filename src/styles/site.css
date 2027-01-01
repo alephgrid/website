@@ -727,3 +727,6 @@ main{grid-column:2;border-inline:1px solid var(--line);min-width:0}
 }
 /* Seven tabs at 14px need 338px and their padding: 506 of the 517px there are at 1001px. */
 @media (min-width:1001px) and (max-width:1279px){.tabs :has(>:nth-child(7))>[role=tab]{padding-inline:12px}}
+
+/* A table that opens a block stands on the baseline of its heading, as a paragraph does. */
+@media (min-width:1101px){.block>.body:has(>.tbl:first-child,>.wide:first-child){padding-top:45px}}
