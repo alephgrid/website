@@ -1,6 +1,6 @@
 ---
 title: Connect your data
-description: Every source Alephgrid 0.6.0 can read, how to choose one, the difference between a copy and a connected table, refreshing, schedules and security.
+description: Every source Alephgrid 0.7.0 can read, how to choose one, the difference between a copy and a connected table, refreshing, schedules and security.
 ---
 
 Alephgrid reads files, databases and online services. Everything arrives as a **Table**: a block of
@@ -9,7 +9,7 @@ a source and explains what all of them share. Each source then has a page of its
 
 ## Which source to use
 
-| Your data is in | Use | State in 0.6.0 |
+| Your data is in | Use | State in 0.7.0 |
 |---|---|---|
 | A CSV, Parquet, Arrow, JSON, XLSX or ODS file | [Files](../files/) | Ready |
 | PostgreSQL | [Postgres](../postgres/) | Ready. Can send changes back |
@@ -79,7 +79,7 @@ Before you add a database table, choose one of two:
 change when the table is refreshed. That is why a connected table stays fast to sort and filter, and
 why it works when the database is down.
 
-You can sort a live table, filter it and use it in formulas. In 0.6.0 **Add column** is off for a live table: to
+You can sort a live table, filter it and use it in formulas. For now **Add column** is off for a live table: to
 calculate on every row, use an editable copy, or let the query make the column. If you type in a cell, Alephgrid says
 "This table is connected to Postgres and is read-only."
 You can change your mind later: **Make an editable copy** keeps the live table and adds a second one

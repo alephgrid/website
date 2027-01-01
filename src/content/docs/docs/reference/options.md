@@ -1,11 +1,11 @@
 ---
 title: Every server option
-description: All 110 options of the alephgrid server in 0.6.0, in the words of its own help text, each with its environment variable and default.
+description: All 110 options of the alephgrid server in 0.7.0, in the words of its own help text, each with its environment variable and default.
 tableOfContents:
   maxHeadingLevel: 2
 ---
 
-This page lists all 110 options of `alephgrid` 0.6.0. It is made from what `alephgrid --help` prints, so the words
+This page lists all 110 options of `alephgrid` 0.7.0. It is made from what `alephgrid --help` prints, so the words
 are the program's own. [CLI and configuration](../cli/) explains the options most people need, in groups, and the other
 commands of the program.
 
@@ -542,13 +542,13 @@ Variable: `ALEPHGRID_MASTER_KEY_FILE`
 
 ### `--master-key-keychain <SERVICE[/ACCOUNT]>`
 
-Keep the master key in the OS keychain (macOS keychain, or the Secret Service through secret-tool on Linux) under SERVICE[/ACCOUNT]; made at first start
+Keep the master key in the OS keychain (macOS keychain, or the Secret Service through secret-tool on Linux; not on Windows yet) under SERVICE[/ACCOUNT]; made at first start
 
 Variable: `ALEPHGRID_MASTER_KEY_KEYCHAIN`
 
 ### `--master-key-command <CMD>`
 
-Run this command (sh -c) at start; its first line is the master key in 64 hex characters (Vault, 1Password, a hardware token)
+Run this command (sh -c; cmd /C on Windows) at start; its first line is the master key in 64 hex characters (Vault, 1Password, a hardware token)
 
 Variable: `ALEPHGRID_MASTER_KEY_COMMAND`
 

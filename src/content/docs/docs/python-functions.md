@@ -288,7 +288,8 @@ That is wrong for a function that reads the clock or uses chance, because its re
 the same. Tick **Result can change by itself** for such a function. Its results are still kept.
 
 :::note
-0.6.0 has no button that calculates them again, and **Calculate now** (F9) does not do it either. Give the function one
+For now there is no button that calculates them again
+([#177](https://github.com/alephgrid/alephgrid/issues/177)), and **Calculate now** (F9) does not do it either. Give the function one
 more argument and point it to a cell, as in `=PICK_ONE(A2, $H$1)`. Change that cell when you want new results.
 :::
 

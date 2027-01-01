@@ -638,6 +638,7 @@ main{grid-column:2;border-inline:1px solid var(--line);min-width:0}
 .sums td:last-child{padding-right:0}
 .sums code{display:block;margin-top:4px;font-size:12px;line-height:18px;color:var(--ink-3);overflow-wrap:anywhere}.sums a{overflow-wrap:anywhere}
 .code[data-wrap] pre{white-space:pre-wrap;overflow-wrap:anywhere}
+.code .whole{white-space:nowrap}
 /* An address in a chip never leaves it. */
 .run{max-width:100%}.run code{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .under{display:block;font-size:13px;line-height:18px;color:var(--ink-3);white-space:normal}
