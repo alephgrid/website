@@ -68,7 +68,7 @@ There is no command that adds a connection. The command line only decides
 ## What you get
 
 **Live, read-only** gives a table that stays connected. You can sort it, filter it
-and use it in formulas. In 0.6.0 **Add column** is off for such a table: to calculate on every row, use an
+and use it in formulas. For now **Add column** is off for such a table: to calculate on every row, use an
 editable copy, or let the query make the column. **Copy into the workbook** gives an ordinary table that you can edit. The
 [overview](../overview/#live-table-or-copy) compares them, and explains
 [refreshes and schedules](../overview/#refresh-and-schedules).

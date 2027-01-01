@@ -102,7 +102,8 @@ A server started with `--features governance` shows nine more tools. With them a
 | `proposal_status` | Whether a proposal is pending, approved or rejected |
 | `request_approval` | A named person, by email, to look at a waiting change now. Asking approves nothing |
 
-That is every tool in 0.6.0: 33 without `governance`, 42 with it. The
+That is every tool in 0.7.0: 33 without `governance`, 42 with it. An agent that uses a **Read only** key
+sees only the tools that read. The
 [MCP guide](https://github.com/alephgrid/alephgrid/blob/main/docs/MCP.md) describes the arguments of each.
 
 Replies show the first 100 rows with the row count, a truncation flag and a **handle**

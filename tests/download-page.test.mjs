@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { detect, find } from '../src/lib/detect.mjs';
-import { artifacts, dockerLines, hasWindows, runsOn, windowsParts } from '../src/lib/downloads.mjs';
+import { artifacts, dockerLines, hasWindows, powershell, runsOn, unbroken, windowsParts } from '../src/lib/downloads.mjs';
 import { edge } from '../src/lib/edge.mjs';
 import { chosen, says, saysElsewhere } from '../src/lib/picker.mjs';
 
@@ -95,4 +95,11 @@ test('a box can be focused only while it scrolls', () => {
   at.tabindex = '0'; // set by the page, not by the script
   edge(box);
   assert.equal(at.tabindex, '0');
+});
+
+test('the PowerShell line keeps its version on one line, and is copied as it is', () => {
+  const parts = unbroken(powershell);
+  assert.equal(parts.map((p) => p.text).join(''), powershell);
+  assert.match(powershell, /^[\x20-\x7e]+$/, 'no special spaces or hyphens');
+  assert.deepEqual(parts.filter((p) => p.whole).map((p) => p.text), [powershell.slice(powershell.lastIndexOf('-Version'))]);
 });

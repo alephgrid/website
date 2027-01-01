@@ -1,6 +1,6 @@
 ---
 title: Keyboard shortcuts
-description: Every keyboard shortcut in Alephgrid 0.6.0, by task, with the keys that browsers also use. Mod is Cmd on macOS and Ctrl elsewhere.
+description: Every keyboard shortcut in Alephgrid 0.7.0, by task, with the keys that browsers also use. Mod is Cmd on macOS and Ctrl elsewhere.
 ---
 
 **Mod** is Cmd (⌘) on macOS and Ctrl on Windows and Linux. **Alt** is Option on macOS. Where a table says Ctrl, it

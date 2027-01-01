@@ -69,5 +69,7 @@ export const windowsStart = 'alephgrid --data-dir "$HOME\\alephgrid-data"';
 
 /** The line for PowerShell, from docs/OPERATIONS.md of the product. */
 export const powershell = `& ([scriptblock]::Create((irm https://raw.githubusercontent.com/alephgrid/alephgrid/v${v}/tools/install.ps1))) -Version ${v}`;
+/** The parts of a command, for a box that may break it: what begins with "-Version" stays on one line. */
+export const unbroken = (line) => line.split(/(-Version \S+)/).filter(Boolean).map((text) => ({ text, whole: text.startsWith('-Version ') }));
 export const powershellScript = `${repo}/blob/v${v}/tools/install.ps1`;
 export const windowsGuide = `${repo}/blob/v${v}/docs/OPERATIONS.md#windows`;

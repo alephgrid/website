@@ -51,12 +51,13 @@ import SiteFooter from '../SiteFooter.astro';
   });
 
   // Row numbers follow the scroll, as on the other pages. The selected cell is the heading being read.
-  const ROW = 32, TOP = 94;
+  const ROW = 32, root = getComputedStyle(document.documentElement);
   const rows = [...document.querySelectorAll<HTMLElement>('.gutter span')];
   const letters = [...document.querySelectorAll<HTMLElement>('.strip .cols span')], name = document.querySelector('.strip .name');
   const heads = [...document.querySelectorAll<HTMLElement>('h1#_top, .sl-markdown-content h2, .sl-markdown-content h3')];
   const draw = () => {
     if (!rows[0]?.offsetParent) return;
+    const TOP = parseFloat(root.getPropertyValue('--nav')) + parseFloat(root.getPropertyValue('--strip')) + 2;
     const first = Math.round(1 + Math.max(0, scrollY) / ROW), mid = TOP + 128;
     const boxes = heads.map((h) => h.getBoundingClientRect()).filter((b) => b.height);
     const box = boxes.filter((b) => b.top < mid).pop() ?? boxes[0];

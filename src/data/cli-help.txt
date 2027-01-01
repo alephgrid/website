@@ -479,12 +479,12 @@ Options:
           [env: ALEPHGRID_MASTER_KEY_FILE=]
 
       --master-key-keychain <SERVICE[/ACCOUNT]>
-          Keep the master key in the OS keychain (macOS keychain, or the Secret Service through secret-tool on Linux) under SERVICE[/ACCOUNT]; made at first start
+          Keep the master key in the OS keychain (macOS keychain, or the Secret Service through secret-tool on Linux; not on Windows yet) under SERVICE[/ACCOUNT]; made at first start
           
           [env: ALEPHGRID_MASTER_KEY_KEYCHAIN=]
 
       --master-key-command <CMD>
-          Run this command (sh -c) at start; its first line is the master key in 64 hex characters (Vault, 1Password, a hardware token)
+          Run this command (sh -c; cmd /C on Windows) at start; its first line is the master key in 64 hex characters (Vault, 1Password, a hardware token)
           
           [env: ALEPHGRID_MASTER_KEY_COMMAND=]
 
