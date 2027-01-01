@@ -10,9 +10,12 @@ import { LAST, record } from '../lib/orders.js';
      middle, and arrive so that the last heading stands on the table's last row. */
   const gutter = $('.gutter'), name = $('.strip .name'), letters = $$('.strip .cols span'), sels = $$('[data-sel]'), lastRow = $('[data-last]'), lost = $('.lost');
   if (gutter) {
-    const ROW = 32;
+    const ROW = 32, root = getComputedStyle(document.documentElement);
+    // The height of the header with its strip of letters, without the two lines. It is lower on wide windows.
+    let bar = 0;
     let spans = [], end = 0, gate = 0, gateRow = 0, from = 1;
     const size = () => {
+      bar = parseFloat(root.getPropertyValue('--nav')) + parseFloat(root.getPropertyValue('--strip'));
       const n = Math.max(1, Math.floor(gutter.clientHeight / ROW));
       gutter.replaceChildren(...Array.from({ length: gutter.offsetParent ? n : 0 }, () => document.createElement('span')));
       spans = [...gutter.children];
@@ -20,12 +23,12 @@ import { LAST, record } from '../lib/orders.js';
         // The broken cell stands on row 404, and the table's lines on the gutter's lines.
         const head = lost.previousElementSibling;
         head.style.paddingBottom = '';
-        const y = lost.getBoundingClientRect().top + scrollY - 94, up = Math.ceil(y / ROW) * ROW;
+        const y = lost.getBoundingClientRect().top + scrollY - bar - 2, up = Math.ceil(y / ROW) * ROW;
         head.style.paddingBottom = parseFloat(getComputedStyle(head).paddingBottom) + up - y + 'px';
         from = 404 - up / ROW;
       } else if (lost) lost.previousElementSibling.style.paddingBottom = '';
       if (lastRow) {
-        const box = lastRow.getBoundingClientRect(), head = gutter.offsetParent ? 93 : 88;
+        const box = lastRow.getBoundingClientRect(), head = gutter.offsetParent ? bar + 1 : bar;
         end = box.top + scrollY - head + 16;          // where the last row sits, measured under the header
         gate = Math.max(1, end - innerHeight + head);  // from here on rows are consecutive again
         gateRow = LAST - (end - gate) / ROW;
@@ -40,7 +43,7 @@ import { LAST, record } from '../lib/orders.js';
     };
     const draw = () => {
       const y = Math.max(0, scrollY), first = Math.round(rowAt(y));
-      const top = gutter.offsetParent ? 93 : 88, mid = top + (innerHeight - top) * .45;
+      const top = gutter.offsetParent ? bar + 1 : bar, mid = top + (innerHeight - top) * .45;
       let here = null, best = Infinity;
       sels.forEach((e) => {
         const r = e.getBoundingClientRect(), d = r.top > mid ? r.top - mid : r.bottom < mid ? mid - r.bottom : 0;

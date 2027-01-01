@@ -1,5 +1,5 @@
 /* Header, footer, column letters and buttons: the parts every page shares, docs included. */
-.across{display:grid;grid-template-columns:minmax(var(--rail),1fr) minmax(0,1296px) minmax(var(--rail),1fr)}
+.across{display:grid;grid-template-columns:minmax(var(--rail),1fr) minmax(0,var(--sheet)) minmax(var(--rail),1fr)}
 .icon{width:16px;height:16px;flex:none}
 .skip{position:absolute;left:-999px;top:8px;background:var(--solid);color:var(--solid-ink);padding:8px 16px;border-radius:var(--r);z-index:50}
 .skip:focus{left:16px}
@@ -101,3 +101,10 @@
 /* A short window, such as a zoomed page or a phone on its side: the header scrolls away. */
 @media (max-height:500px){.top{position:static}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+/* One step down: see tokens.css. */
+@media (min-width:1101px){
+  .nav{gap:24px}.nav nav>ul{gap:20px}.nav a.ver{margin-left:-12px}
+  .btn{height:38px;padding:0 16px;font-size:14px}.btn.sm{padding:0 13px;font-size:13px}
+  .footer{font-size:13px;line-height:22px}.footer h2{font-size:13px;line-height:22px}
+  .footer .who,.footer .sets>nav{padding-block:36px}
+}

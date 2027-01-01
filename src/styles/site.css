@@ -158,7 +158,7 @@ main{grid-column:2;border-inline:1px solid var(--line);min-width:0}
 .field .foot{padding-block:16px 40px}
 
 /* Two product cells */
-/* The second column fits the filter menu at its own size. Below 1440 the chart loses its panel, not its scale. */
+/* The second column fits the filter menu at its own size. On a wide page the chart loses its panel, not its scale. */
 .pair{display:grid;grid-template-columns:minmax(0,1fr) 432px}
 .pair>div{padding:var(--gap) var(--inset) 72px;display:flex;flex-direction:column;min-width:0}
 .pair>div+div{border-left:1px solid var(--line)}
@@ -682,3 +682,48 @@ main{grid-column:2;border-inline:1px solid var(--line);min-width:0}
   .copy.no span{display:inline!important}.alts .copy.no{width:auto;padding:0 8px}
   [data-for=phone] .copy span{display:none}[data-for=phone] .run{gap:8px}[data-for=phone] .run code{font-size:12px;letter-spacing:-.02em}
 }
+
+/* One step down in type and spacing: see tokens.css. Below 1101px nothing changes. Running text is at least 15px,
+   tables and small text at least 13px. Captures of the app keep their own scale. */
+@media (min-width:1101px){
+  body{font-size:15px;line-height:23px}
+  .sec{--gap:68px}.sec.big{--gap:88px}.sec.quiet{--gap:56px}
+  .h1{font-size:clamp(56px,5.2vw,76px)}
+  .h2{font-size:clamp(36px,3.3vw,48px)}
+  :is(.pair,.data,.runs,.close) .h2{font-size:clamp(26px,1.9vw,28px)}
+  .h3{font-size:18px;line-height:26px}
+  .lead,.block .body>.txt,.offer .txt{font-size:16px;line-height:25px}
+  .duo.in{padding-bottom:40px}.field .duo.in{padding-bottom:36px}
+  .run{height:38px;font-size:13px}
+
+  .hero .head{padding-block:44px 34px}.hero .lead{margin-top:18px}.hero .act{margin-top:22px}
+  .now{margin-top:20px;gap:6px;line-height:21px}
+  .stand{padding:36px 40px 14px}
+  .facts div{padding-block:24px 26px}.facts dt{font-size:23px;line-height:29px}.facts dd{font-size:13px;line-height:20px}
+  .foot{padding-bottom:56px}
+  .fline{margin-top:34px;font-size:clamp(20px,2.7vw,37px)}.fgrid{margin-top:34px}
+  .sum{font-size:13px}.explain{padding-left:48px}.explain .res{font-size:clamp(30px,2.8vw,42px)}
+  .chart,.times .wide{margin-top:38px}.bars li{height:56px}.bars .val{font-size:24px}.times .tbl td{font-size:15px}.times .note{margin-top:28px}
+  .pair{grid-template-columns:minmax(0,1fr) 424px}.pair>div{padding-bottom:60px}.pair figure{margin-top:30px}
+  .data .show{padding:var(--gap) 40px 60px}.data .say{padding-bottom:60px;padding-left:36px}
+  .kinds{margin-top:30px}.kinds div{padding-block:10px}
+  .asks button{padding-block:20px}.asks b{font-size:20px;line-height:26px}.asks span{font-size:14px;line-height:21px}
+  .stage{min-height:520px}.result th,.result td{height:34px}.hold .ask{font-size:34px;line-height:40px}.hold .txt{font-size:15px}
+  .when th,.when td{padding-block:12px}.today{padding-block:48px 28px}.steps li{padding-block:24px}.steps .h4{font-size:15px;line-height:23px}.cmd{padding-block:28px 56px}
+  .runs .say{padding-bottom:60px}.runs .box{padding:var(--gap) 40px 60px}.term pre{font-size:13px;line-height:24px}
+  .wall{margin-top:34px}
+  .inst .head{padding-block:96px 56px}.inst .say{padding-block:34px}.meta{padding-block:16px}.alts li{min-height:52px}
+
+  .page .head{padding-block:60px 48px}.page .head .lead{margin-top:18px}.page .head .act{margin-top:24px}
+  /* The first line of the right column still stands on the heading's baseline. */
+  .block>.side{padding-top:48px}.block .side h2{font-size:24px;line-height:30px}.block .side p{font-size:13px;line-height:21px}
+  .block>.body{padding-block:52px 56px}.block>.body:has(>.dl:first-child,>.tbl:first-child,>.wide:first-child){padding-top:40px}
+  .block>.body:has(>.dl:last-child,>.kinds:last-child){padding-bottom:48px}
+  .block>.body>*+*{margin-top:18px}.block .body>.h3{margin-top:32px}.block .body>*+[data-sel=out],.block [data-sel=out]+*{margin-top:28px}
+  .block .kinds{margin-top:24px}.does+.does{margin-top:22px}
+  .tbl{font-size:14px;line-height:22px}.tbl thead th{font-size:13px}.tbl th,.tbl td{padding-block:10px}.dl li{padding-block:12px}
+  .node h3{font-size:16px;line-height:24px}.close{padding-block:60px}
+  .sysbar{margin-top:24px}.sys a{font-size:15px}.sysbar [data-said]{font-size:13px}
+}
+/* Seven tabs at 14px need 338px and their padding: 506 of the 517px there are at 1001px. */
+@media (min-width:1001px) and (max-width:1279px){.tabs :has(>:nth-child(7))>[role=tab]{padding-inline:12px}}
