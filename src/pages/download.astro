@@ -44,6 +44,7 @@ const early = `(() => { const page = document.currentScript.parentElement; page.
     <header class="head">
       <h1 class="h1">Download Alephgrid</h1>
       <p class="txt which"><span class="nb">Version {v} ·</span> <span class="nb">{releases.current.released} ·</span> <a href={url('/releases/')}>What changed</a></p>
+      {v === '0.7.0' && <p class="txt"><b>Known issue in 0.7.0:</b> cutting and pasting cells, or dragging them to another place, can remove brackets from other formulas in the workbook, and their results change. Until 0.7.1 is out, copy, paste and then clear the old cells. If you have just cut and pasted, press Undo at once. <a href={`${repo}/issues/459`}>What happens, and what to check</a></p>}
       <div class="sysbar">
         <nav class="sys" aria-label="Choose a system">
           {systems.slice(0, 3).map((s) => <a href={`#${s.id}`} data-pick={s.panel}>{s.name}</a>)}
