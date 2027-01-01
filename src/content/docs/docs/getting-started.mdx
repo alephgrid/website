@@ -10,7 +10,7 @@ import Figure from '../../../components/docs/Figure.astro';
 
 Pick the tool you already have. One command downloads Alephgrid and starts it.
 
-With Node 18 or newer, on macOS or Linux:
+With Node 18 or newer, on macOS, Linux or Windows:
 
 ```bash
 npx alephgrid
@@ -22,8 +22,16 @@ With uv:
 uvx alephgrid
 ```
 
-With neither, use a download from the [install page](../../install/#downloads). On Windows, use WSL or
-Docker; the Docker image asks you to sign in, and the install page shows how.
+With neither, on macOS or Linux, this installs it in your home folder:
+
+```bash
+curl -fsSL https://alephgrid.dev/install.sh | sh
+```
+
+It ends with the line that starts Alephgrid. The [download page](../../download/) says what the script does.
+
+On Windows, the download page has a line for PowerShell. The program is not code-signed yet, so Windows may
+warn about it; the page says what to do.
 
 Your browser opens on the home screen.
 

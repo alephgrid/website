@@ -7,7 +7,7 @@ A lake connection lets an **agent** read data where it lies, without a table in 
 rows of its question as a result. It can then propose to keep them as a table.
 
 :::caution
-These connections are experimental and have not been tried with the real services. On a fresh install of 0.6.0,
+These connections are experimental and have not been tried with the real services. On a fresh install of 0.7.0,
 Iceberg, S3 and Lance do not work, because `alephgrid extensions install` cannot download what they need: the
 address answers "not found". Athena and Databricks SQL do not use that download.
 :::
@@ -36,7 +36,7 @@ People cannot open these in **Get data**, except [S3](../s3/). For a table that 
    alephgrid --features warehouses,teams
    ```
 
-2. For Iceberg, S3 and Lance, install the extensions once. This is the step that fails for 0.6.0:
+2. For Iceberg, S3 and Lance, install the extensions once. This is the step that fails for 0.7.0:
 
    ```sh
    alephgrid extensions install --dir ./alephgrid-data/extensions
@@ -87,7 +87,7 @@ cannot be repeated exactly.
 
 ## Limits and known issues
 
-- Not tried with the real services. The extension download fails for 0.6.0.
+- Not tried with the real services. The extension download fails for 0.7.0.
 - 10,000,000 rows, and ten minutes for one read in Alephgrid.
 - With `--disable-sql`, an agent can read a table but cannot send a query over it.
 
@@ -95,7 +95,7 @@ cannot be repeated exactly.
 
 | Message | What to do |
 |---|---|
-| "The iceberg extension is not installed: run `alephgrid extensions install`" | Install the extensions. For 0.6.0 this fails: see the note at the top |
+| "The iceberg extension is not installed: run `alephgrid extensions install`" | Install the extensions. For 0.7.0 this fails: see the note at the top |
 | "… must use https; http endpoints need --allow-private-lake-endpoints" | Use `https`, or start the server with that flag |
 | "Auth is one of …" | Type one of the words that the message lists |
 

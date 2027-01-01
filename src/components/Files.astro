@@ -10,7 +10,7 @@ const pair = files.length > 1;
 const only = (arch: string, i: number) => (pair ? { 'data-arch': arch, 'data-likely': i === 0 || undefined } : {});
 ---
 <div class="offer">
-  <div class="act">{files.map((a, i) => <a class="btn solid" href={a.url} {...only(a.arch, i)}><span>{pair && <span class="long">Download for </span>}{pair ? buttonFor(a).replace('Download for ', '') : buttonFor(a)}</span></a>)}</div>
+  <div class="act">{files.map((a, i) => <a class="btn" href={a.url} {...only(a.arch, i)}><span>{pair && <span class="long">Download for </span>}{pair ? buttonFor(a).replace('Download for ', '') : buttonFor(a)}</span></a>)}</div>
   {Astro.slots.has('default') && <p class:list={['txt', pair && 'ask']}><slot /></p>}
   <ul class="files">
     {files.map((a, i) => (

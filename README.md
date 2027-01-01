@@ -12,7 +12,7 @@ Workers Builds' default Node (24.x) already satisfies this.
 ```bash
 npm ci
 npm run dev        # http://localhost:4321/
-npm run build      # static output in dist/
+npm run build      # runs the tests, then writes dist/
 npm run preview
 ```
 
@@ -30,11 +30,36 @@ Hosting is **Cloudflare Workers static assets** (`wrangler.jsonc`), with one sma
 - `SITE_BASE` defaults to `/`; set it only for a host that serves under a subpath (e.g. a
   GitHub Pages project site). Every internal link is base-relative either way.
 
+## What protects `/install.sh`
+
+People run this file as they get it, so a wrong one does real harm.
+
+- **The build runs the tests first.** `npm run build` is `npm test`, then `astro build`. When a test fails, nothing is
+  built, so nothing is deployed. The tests need no network. They do need `sh`, `tar` and `gzip`. Do not use
+  `npx astro build` for a deploy: it leaves the tests out.
+- **Before a release, look into each archive.** `tar -tzf FILE` must list one folder with exactly six files: `alephgrid`,
+  `CHANGELOG.md`, `LICENSE`, `NOTICE`, `README.md` and `THIRD-PARTY-NOTICES.md`. The script refuses anything else. When
+  the archives change on purpose, change `files` in `src/install/install.sh` too.
+- **The data is checked again** when the script is written: a missing file, a wrong address, something that is not a
+  SHA-256, or a pre-release stops the build. `ALLOW_PRERELEASE_DATA=1` allows a pre-release for a look on your own
+  computer. Never set it where the site is deployed.
+- **The script checks the program** with the SHA-256 written into it. That protects against a changed file on GitHub. It
+  does not protect against a changed website: whoever can push to `main` or deploy can change what people run.
+- **Everybody can read it.** The pages link to it with "Read the script", and it is served as plain text.
+- **After a deploy, compare it** with the one built from the same commit. This prints nothing when they are the same:
+
+  ```bash
+  npm run build && curl -fsS https://alephgrid.dev/install.sh | cmp - dist/install.sh
+  ```
+
 ## Honesty rules
 
 - `src/data/releases.json` is the single source of truth for install/download UI. A channel shows
   as ready **only** when `published: true` with real artifacts; never make a channel look ready by
   editing page copy.
+- After a release is public, run `node scripts/release-data.mjs`. The top of the file shows how, and where the sums, the
+  sizes and the image digest come from. A build stops while the data is a pre-release or has a placeholder. To look at
+  such data on your own computer: `ALLOW_PRERELEASE_DATA=1 npm run build`. Never set that where the site is deployed.
 - No fabricated stats, logos, sponsor lists or benchmark counters. Pictures are captures of
   the real app in `src/assets/home/` and `src/assets/docs/`. A picture of unreleased work carries the `Preview` mark,
   which is explained once under the hero buttons. Drop the mark when the version ships.
@@ -53,6 +78,11 @@ Hosting is **Cloudflare Workers static assets** (`wrangler.jsonc`), with one sma
 - `src/pages/download.astro` — the download page. `src/lib/detect.mjs` works out the visitor's system in the browser,
   and `npm test` checks it. `src/lib/downloads.mjs` reads the files from `releases.json`: the Windows part appears
   when the data has a Windows file. Until then it points to `next` in the same file.
+- `src/install/install.sh` — the installer that the site serves at `/install.sh`. `src/integrations/install-script.mjs`
+  writes the version, the addresses and the checksums from `releases.json` into it when the site is built. `npm test`
+  runs it with made-up archives, never with a download.
+- Homebrew in `releases.json` has a `version` of its own, because the tap is updated by hand after a release. Until that
+  is changed too, the pages say which version Homebrew still installs.
 - `src/data/pages.mjs` — titles and descriptions of the marketing pages.
 - Styles: `src/styles/tokens.css` (colours, fonts, spacing), `chrome.css` (header and footer),
   `site.css` (marketing pages), `custom.css` (docs and blog). Black and white with one emerald
@@ -130,7 +160,7 @@ These are copies. When the product changes, change them here too.
 | `src/content/docs/docs/**` | Written for the site. The long guides it links to are in `docs/` there |
 | `src/data/function-catalog.json` | `crates/alephgrid-core/data/function_catalog.json` |
 | `src/data/functions.json`, `src/content/docs/docs/reference/functions/` | Written by `npm run functions` from the copy above |
-| `src/data/releases.json` | Each release's version, files, sizes and SHA-256 sums |
+| `src/data/releases.json` | Written by `scripts/release-data.mjs`. Each release's version, files, sizes and SHA-256 sums |
 | `public/.well-known/mcp/server.json` | The entry in the MCP registry |
 | `src/assets/alephgrid-*.svg`, `public/favicon.svg` | `assets/brand/` |
 | `src/assets/home/`, `src/assets/docs/` | Pictures of the running app |

@@ -24,7 +24,7 @@ When it works, `https://grid.example.com` shows a sign-in page, and two people s
 
 :::note[What we ran]
 We ran the program itself with version 0.6.0 on a Mac, behind a small HTTPS proxy written for the test. The files for
-systemd, Docker, Caddy and nginx come from the project at version 0.6.0. We read them, but **did not run them** for this
+systemd, Docker, Caddy and nginx come from the project at version 0.6.0, and are the same in 0.7.0. We read them, but **did not run them** for this
 page.
 :::
 
@@ -51,15 +51,18 @@ alephgrid --auth accounts --data-dir ./try-team --no-browser
 |---|---|
 | The install script | The program, a service, a settings file and backups every 6 hours. For Linux with systemd. |
 | [Docker](#with-docker) | The same in a container |
-| [npm, Python or a download](../../install/) | Only the program. You make the service yourself. |
+| [The short command, npm, Python or a download](../../install/) | Only the program. You make the service yourself. |
+
+The install script here is `tools/install.sh` in the repository. The one at `alephgrid.dev/install.sh` is for one person's
+computer: it makes no service and no backups.
 
 The script needs an x86-64 or arm64 computer, glibc 2.31 or newer, `sudo`, and `curl` or `wget`. Get it and look at what it
 would do:
 
 ```bash
-git clone --depth 1 --branch v0.6.0 https://github.com/alephgrid/alephgrid
+git clone --depth 1 --branch v0.7.0 https://github.com/alephgrid/alephgrid
 cd alephgrid
-sh tools/install.sh --version 0.6.0 --public-url https://grid.example.com --dry-run
+sh tools/install.sh --version 0.7.0 --public-url https://grid.example.com --dry-run
 ```
 
 `--dry-run` prints every step and changes nothing. Run it again without `--dry-run` to install. The script downloads the
@@ -139,7 +142,7 @@ The two examples below come from the project's files. We did not run them.
 ### Caddy
 
 This is the project's
-[Caddyfile](https://github.com/alephgrid/alephgrid/blob/v0.6.0/deploy/team/Caddyfile), changed for a proxy on the same
+[Caddyfile](https://github.com/alephgrid/alephgrid/blob/v0.7.0/deploy/team/Caddyfile), changed for a proxy on the same
 computer:
 
 ```
@@ -154,7 +157,7 @@ It needs no more. Caddy gets the certificate and renews it, passes WebSockets an
 ### nginx
 
 This is the main part of the project's
-[nginx.conf](https://github.com/alephgrid/alephgrid/blob/v0.6.0/deploy/hosted/nginx.conf). You need a certificate first. The
+[nginx.conf](https://github.com/alephgrid/alephgrid/blob/v0.7.0/deploy/hosted/nginx.conf). You need a certificate first. The
 full file also sends people from `http` to `https`.
 
 ```nginx
@@ -291,16 +294,16 @@ lost. It also does not restart a service that is running. So keep a copy, and st
 
 ## With Docker
 
-The image is `ghcr.io/alephgrid/alephgrid:0.6.0`, for amd64 and arm64. Accounts are on in it, and the data is in `/data`.
+The image is `ghcr.io/alephgrid/alephgrid:0.7.0`, for amd64 and arm64. Accounts are on in it, and the data is in `/data`.
 We did not run the commands in this section.
 
 ### Alephgrid and HTTPS together
 
-The project has a [compose file for a team](https://github.com/alephgrid/alephgrid/tree/v0.6.0/deploy/team). It starts
+The project has a [compose file for a team](https://github.com/alephgrid/alephgrid/tree/v0.7.0/deploy/team). It starts
 Alephgrid and Caddy, and only Caddy can be reached from outside.
 
 ```bash
-git clone --depth 1 --branch v0.6.0 https://github.com/alephgrid/alephgrid
+git clone --depth 1 --branch v0.7.0 https://github.com/alephgrid/alephgrid
 cd alephgrid/deploy/team
 cp .env.example .env
 ```
@@ -320,7 +323,7 @@ docker compose logs alephgrid | grep -i 'setup code'
   alone does not reach the program, unless `compose.yaml` names it.
 - To upgrade, make a backup, change `ALEPHGRID_VERSION` in `.env`, and run `docker compose up -d` again.
 
-There is a [second setup](https://github.com/alephgrid/alephgrid/tree/v0.6.0/deploy/hosted) that keeps the master key and the
+There is a [second setup](https://github.com/alephgrid/alephgrid/tree/v0.7.0/deploy/hosted) that keeps the master key and the
 backups in folders outside the data, and passes every line of `.env` on.
 
 ### Only the container
@@ -334,7 +337,7 @@ docker run -d --name alephgrid \
   -e ALEPHGRID_PUBLIC_URL=https://grid.example.com \
   -e ALEPHGRID_BACKUP_DIR=/backups -e ALEPHGRID_BACKUP_EVERY=6h \
   -v alephgrid-data:/data -v alephgrid-backups:/backups \
-  ghcr.io/alephgrid/alephgrid:0.6.0
+  ghcr.io/alephgrid/alephgrid:0.7.0
 docker logs alephgrid | grep -i 'setup code'
 ```
 
@@ -426,12 +429,13 @@ More messages of a running server are on [Operations](../operations/#when-someth
   `--temp-budget`.
 - The server sends no invitations or lost passwords by mail. You pass the links on yourself.
 - One server uses one folder. Do not start a second one on it, and do not keep it on a network disk.
-- There is no program for Windows yet. The project's advice there is the container image. We did not try it.
+- On Windows, Alephgrid is a program that you start, not a service, and the install script on this page does not work there.
+  See [the project's notes on Windows](https://github.com/alephgrid/alephgrid/blob/v0.7.0/docs/OPERATIONS.md#windows).
 
 ## Next
 
 - [Collaboration and teams](../teams/): invite people, roles, links and single sign-on.
 - [Operations](../operations/): backups, upgrades and memory.
 - [CLI and configuration](../reference/cli/) and [every option](../reference/options/).
-- The project's guides for [operations](https://github.com/alephgrid/alephgrid/blob/v0.6.0/docs/OPERATIONS.md) and
-  [hosting](https://github.com/alephgrid/alephgrid/blob/v0.6.0/docs/HOSTED.md) go deeper.
+- The project's guides for [operations](https://github.com/alephgrid/alephgrid/blob/v0.7.0/docs/OPERATIONS.md) and
+  [hosting](https://github.com/alephgrid/alephgrid/blob/v0.7.0/docs/HOSTED.md) go deeper.

@@ -12,10 +12,17 @@ export const binaries = channel('github-binaries');
 export const docker = channel('docker');
 export const npm = channel('npm');
 export const pypi = channel('pypi');
+export const homebrew = channel('homebrew');
+/** The tap is updated by hand after a release. Until then the pages say which version it installs. */
+export const homebrewBehind = Boolean(homebrew && homebrew.version !== v);
+export const withHomebrew = `With Homebrew${homebrewBehind ? ` (${homebrew?.version})` : ''}`;
 /** @type {{ os: string, arch: string, platform: string, file: string, url: string, sha256: string, size: number }[]} */
 export const artifacts = [...(binaries?.artifacts ?? [])].sort((a, b) => place(a) - place(b));
 export const filesFor = (/** @type {string} */ os) => artifacts.filter((a) => a.os === os);
 export const hasWindows = filesFor('windows').length > 0;
+
+/** "macOS, Linux, Windows", from the files that exist. */
+export const systemNames = [['mac', 'macOS'], ['linux', 'Linux'], ['windows', 'Windows']].filter(([os]) => filesFor(os).length).map(([, name]) => name).join(', ');
 
 /**
  * Which parts of the download page a Windows visitor sees. Without a Windows file, everybody on Windows gets Docker
@@ -52,6 +59,15 @@ export const dockerRun = `docker run -d --name alephgrid -p 127.0.0.1:7878:7878 
 export const dockerLogs = 'docker logs alephgrid';
 export const dockerLines = [dockerRun, dockerLogs];
 
+/** Installs it on macOS and Linux. The script is src/install/install.sh. */
+export const install = 'curl -fsSL https://alephgrid.dev/install.sh | sh';
+/** Where the script puts it. This works also when that folder is not on the PATH, as on a new Mac. */
+export const installed = '~/.local/bin/alephgrid';
+
+/** How to start it after the PowerShell line. This is what tools/install.ps1 prints. */
+export const windowsStart = 'alephgrid --data-dir "$HOME\\alephgrid-data"';
+
 /** The line for PowerShell, from docs/OPERATIONS.md of the product. */
 export const powershell = `& ([scriptblock]::Create((irm https://raw.githubusercontent.com/alephgrid/alephgrid/v${v}/tools/install.ps1))) -Version ${v}`;
+export const powershellScript = `${repo}/blob/v${v}/tools/install.ps1`;
 export const windowsGuide = `${repo}/blob/v${v}/docs/OPERATIONS.md#windows`;

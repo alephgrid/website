@@ -11,10 +11,15 @@ The limits that people ask about first, on one page. Each tool has more limits, 
 |---|---|
 | macOS | macOS 11 or newer, on Apple silicon or Intel |
 | Linux | glibc 2.31 or newer, on x86_64 or arm64 |
-| Windows | Docker or WSL. There is no Windows program in 0.6.0 |
+| Windows | 64-bit, on Intel or AMD. Tested on Windows Server 2022 only. There is no build for Arm processors |
 | Docker | An amd64 or arm64 computer |
 
-`npx alephgrid` also needs Node 18 or newer. The [download page](/download/) has a file for each system.
+On Windows, Python functions and ADBC drivers do not work, and the data folder must be on a drive that keeps
+access lists, such as NTFS. The
+[operations guide](https://github.com/alephgrid/alephgrid/blob/main/docs/OPERATIONS.md#windows) lists what else is
+different there.
+
+`npx alephgrid` also needs Node 18 or newer. The [download page](/download/) has a command and a file for each system.
 
 ## Files and tables
 

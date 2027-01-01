@@ -89,6 +89,7 @@ with databases you trust, and limit with a firewall where the server may connect
 
 ## Limits and known issues
 
+- Not on Windows yet.
 - Read only.
 - 10,000,000 rows, and ten minutes for one read.
 - A query over several tables reads them one after another, so they may not show the same moment.

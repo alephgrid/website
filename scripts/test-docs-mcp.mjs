@@ -422,7 +422,7 @@ async function unchanged(withServer, without) {
     '/blog/', '/blog.md', '/blog/rss.xml', '/docs/teams', '/docs/teams/index.html', '/index.html', '/docs/', '/docs', '/404', '/404.html', '/_headers',
     '/llms.txt', '/llms-full.txt', '/llms-small.txt', '/robots.txt', '/sitemap-index.xml', '/sitemap-0.xml', '/favicon.svg', '/opengraph.png', '/samples/orders.csv',
     '/.well-known/mcp.json', '/.well-known/mcp/server.json', '/.well-known/mcp/docs-server.json', '/docs-index/about.json', '/docs-index/pages.txt', '/docs-index/a.txt', '/docs-index/', '/docs-index.json', '/pagefind/pagefind.js',
-    '/no-such-page', '/no-such-page/', '/docs/no-such-page/', '/no-such.js', '/mcp/', '/mcp/x', '/mcpx', '/MCP', '/docs/teams/?a=1', '/%6dcp2', '//docs/teams/',
+    '/install.sh', '/no-such-page', '/no-such-page/', '/docs/no-such-page/', '/no-such.js', '/mcp/', '/mcp/x', '/mcpx', '/MCP', '/docs/teams/?a=1', '/%6dcp2', '//docs/teams/',
     ...[...readFileSync(join(dist, 'index.html'), 'utf8').matchAll(/(?:href|src)="(\/_astro\/[^"]+)"/g)].map((match) => match[1]),
   ];
   const kinds = [
@@ -452,6 +452,13 @@ async function unchanged(withServer, without) {
     const twin = await fetch(`${withServer}/docs/teams.md`);
     assert.equal(twin.headers.get('content-type'), 'text/markdown; charset=utf-8');
     assert.equal(twin.headers.get('link'), '<https://alephgrid.dev/docs/teams/>; rel="canonical"');
+  });
+  await check('the installer is served as text, for the version of the data', async () => {
+    const script = await fetch(`${withServer}/install.sh`);
+    assert.equal(script.status, 200);
+    assert.equal(script.headers.get('content-type'), 'text/plain; charset=utf-8');
+    assert.equal(script.headers.get('x-content-type-options'), 'nosniff');
+    assert.ok((await script.text()).includes(`\nversion='${version}'\n`));
   });
 }
 

@@ -2,6 +2,7 @@
 // writes the structured data of the posts.
 import releases from '../data/releases.json';
 import { pages } from '../data/pages.mjs';
+import { systemNames } from './downloads.mjs';
 import { url, repo } from '../data/nav';
 
 /** JSON that is safe inside a script element. */
@@ -37,9 +38,9 @@ export const homeJsonLd = (site: URL | undefined, screenshot: string) => ({
       name: 'Alephgrid',
       description: pages.index.description,
       applicationCategory: 'BusinessApplication',
-      operatingSystem: 'macOS, Linux',
+      operatingSystem: systemNames,
       softwareVersion: releases.current.version,
-      softwareRequirements: 'macOS 11 or newer, or Linux with glibc 2.31 or newer',
+      softwareRequirements: 'macOS 11 or newer, Linux with glibc 2.31 or newer, or 64-bit Windows',
       dateModified: releases.current.date,
       releaseNotes: at('/releases/', site),
       screenshot: new URL(screenshot, site).href,

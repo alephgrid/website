@@ -10,7 +10,7 @@ import Rows from '../components/Rows.astro';
 import releases from '../data/releases.json';
 import { url, repo } from '../data/nav';
 import { detect, find } from '../lib/detect.mjs';
-import { artifacts, binaries, buttonFor, docker, dockerLogs, dockerRun, filesFor, hasWindows, npm, powershell, pypi, windowsGuide, windowsParts } from '../lib/downloads.mjs';
+import { artifacts, binaries, buttonFor, docker, dockerLogs, dockerRun, filesFor, hasWindows, homebrew, homebrewBehind, install, installed, npm, powershell, powershellScript, pypi, windowsGuide, windowsParts, windowsStart, withHomebrew } from '../lib/downloads.mjs';
 import { systems } from '../lib/picker.mjs';
 
 const v = releases.current.version;
@@ -56,16 +56,24 @@ const early = `(() => { const page = document.currentScript.parentElement; page.
       <section class="block" data-for={os} aria-labelledby={os}>
         <div class="side"><h2 id={os}>{os === 'mac' ? 'macOS' : 'Linux'}</h2></div>
         <div class="body">
+          {os === 'mac' && <p class="txt">To open Terminal, press Cmd+Space, type <b>Terminal</b> and press Return.</p>}
+          <Code title={os === 'mac' ? 'Paste this into Terminal' : 'Paste this into a terminal'} label="install command" lines={[`$ ${install}`]} data-wrap />
+          <Rows rows={[['Then start it', installed]]} />
+          <p class="txt">The script downloads the file for this computer, checks its SHA-256, runs it once to read its version, and puts it in your home folder. It needs no administrator rights, and it prints how to update and remove Alephgrid. <a href={url('/install.sh')}>Read the script</a></p>
+          <h3 class="h3">Or, if you have one of these</h3>
+          <Rows rows={os === 'mac' && homebrew ? [[withHomebrew, homebrew.command], ...commands] : commands} />
+          {os === 'mac'
+            ? <p class="txt">{homebrew && <Fragment>After Homebrew, start it with <code>alephgrid</code>. The others start it at once. </Fragment>}Needs macOS 11 or newer.</p>
+            : <p class="txt">Needs glibc 2.31 or newer. For a server that runs all the time, use the <a href={`${url('/docs/self-hosting/')}#install-it`}>server script</a>.</p>}
+          <h3 class="h3" id={`${os}-file`}>Download the file yourself</h3>
+          {os === 'mac'
+            ? <p class="txt">A file you download in a browser is stopped by macOS the first time, because the program is not signed or notarized yet. A command above avoids this. If you have the file already, see <a href="#mac-open">how to open it</a>.</p>
+            : <p class="txt">The commands above are quicker. The archives are not signed yet.</p>}
           <Files os={os}>
             {os === 'mac'
               ? <Fragment>Which one? Open the Apple menu and choose <b>About This Mac</b>. “Chip: Apple …” means Apple silicon. “Processor: … Intel” means Intel.</Fragment>
               : <Fragment>Which one? Run <code class="nb">uname -m</code>. It prints <code>x86_64</code>, or <code>aarch64</code> for arm64.</Fragment>}
           </Files>
-          <h3 class="h3">Or start it with one command</h3>
-          <Rows rows={commands} />
-          {os === 'mac'
-            ? <p class="txt">Needs macOS 11 or newer. The program is not signed or notarized yet: <a href="#mac-open">how to open it</a>.</p>
-            : <p class="txt">Needs glibc 2.31 or newer. The archives are not signed yet. On a server, use the <a href={`${url('/docs/self-hosting/')}#install-it`}>install script</a>.</p>}
           <h3 class="h3">Check, unpack and start the download</h3>
           {filesFor(os).map((a, i) => (
             <div class="does" data-arch={a.arch} data-likely={i === 0 || undefined}>
@@ -77,7 +85,7 @@ const early = `(() => { const page = document.currentScript.parentElement; page.
           {os === 'mac' && (
             <Fragment>
               <h3 class="h3" id="mac-open">If macOS blocks it</h3>
-              <p class="txt">The program is not signed or notarized yet. On macOS 15 or later, try to open it once. Then open <b>System Settings</b>, choose <b>Privacy &amp; Security</b>, and choose <b>Open Anyway</b>. On macOS 14 or earlier, right-click it and choose <b>Open</b>.</p>
+              <p class="txt">On macOS 15 or later, try to open it once. Then open <b>System Settings</b>, choose <b>Privacy &amp; Security</b>, and choose <b>Open Anyway</b>. On macOS 14 or earlier, right-click it and choose <b>Open</b>.</p>
               <p class="txt">Or run this in the folder of the program:</p>
               <Rows rows={[['Unblock it', 'xattr -d com.apple.quarantine alephgrid']]} />
             </Fragment>
@@ -90,12 +98,15 @@ const early = `(() => { const page = document.currentScript.parentElement; page.
       <section class="block" data-for={parts.native} aria-labelledby="windows">
         <div class="side"><h2 id="windows">Windows</h2></div>
         <div class="body">
-          <Files os="windows">For 64-bit Windows on Intel or AMD processors. We tested on Windows Server 2022 only, not on Windows 10 or 11. Windows on Arm? <a href="#windows-arm" data-pick="windows-arm64">Use Docker</a>. There is no native build for Arm.</Files>
-          <h3 class="h3">Or let PowerShell check and unpack it</h3>
-          <Code title="PowerShell" label="PowerShell install command" lines={[powershell]} data-wrap />
-          <p class="txt">This line downloads the zip, stops if its SHA-256 is wrong, and unpacks the program into your own user folder. It needs no administrator rights. Open a new terminal and start it with <code>alephgrid --data-dir "$HOME\alephgrid-data"</code>.</p>
-          <h3 class="h3">Or start it with one command</h3>
+          <Code title="Paste this into PowerShell" label="PowerShell install command" lines={[powershell]} data-wrap />
+          <Rows rows={[['Then start it', windowsStart]]} />
+          <p class="txt">The script downloads the zip, checks its SHA-256, runs the program once to read its version, and puts it in your user folder. It needs no administrator rights. It adds that folder to your own PATH, and prints how to remove Alephgrid. <a href={powershellScript}>Read the script</a></p>
+          <p class="txt">For 64-bit Windows on Intel or AMD processors. We tested on Windows Server 2022 only, not on Windows 10 or 11. Smart App Control on Windows&nbsp;11 <a href="#windows-open">may block it</a>. Windows on Arm? <a href="#windows-arm" data-pick="windows-arm64">Use Docker</a>. There is no native build for Arm.</p>
+          <h3 class="h3">Or, if you have one of these</h3>
           <Rows rows={commands} />
+          <h3 class="h3" id="windows-file">Download the zip yourself</h3>
+          <p class="txt">Windows may warn about a zip that you download in a browser, because the program is not code-signed yet.</p>
+          <Files os="windows" />
           <h3 class="h3">Check, unpack and start the zip</h3>
           <Rows rows={[
             ['1. Check it', `certutil -hashfile ${zip} SHA256`],
@@ -104,8 +115,8 @@ const early = `(() => { const page = document.currentScript.parentElement; page.
           ]} />
           <p class="txt">Run these in PowerShell, in the folder of the download. The first answer must be the SHA-256 above.</p>
           <h3 class="h3" id="windows-open">If Windows blocks it</h3>
-          <p class="txt">The program is not code-signed yet. Windows may show “Windows protected your PC”. Check the download first. If it matches, choose <b>More info</b>, then <b>Run anyway</b>. Your organization may have turned that choice off.</p>
-          <p class="txt">On Windows 11, Smart App Control may block the program, and it has no “Run anyway”. Use Docker there. Docker needs administrator rights to set up. Some things <a href={windowsGuide}>are different on Windows</a>.</p>
+          <p class="txt">Windows may show “Windows protected your PC”. Check the download first. If it matches, choose <b>More info</b>, then <b>Run anyway</b>. Your organization may have turned that choice off.</p>
+          <p class="txt">On Windows&nbsp;11, Smart App Control may block the program, however you installed it, and it has no “Run anyway”. Use Docker there. Docker needs administrator rights to set up. Some things <a href={windowsGuide}>are different on Windows</a>.</p>
         </div>
       </section>
     )}
@@ -148,7 +159,7 @@ const early = `(() => { const page = document.currentScript.parentElement; page.
       <div class="side"><h2 id="then">What happens next</h2></div>
       <div class="body">
         <ol class="four three">
-          <li><h3>Start it</h3><p>Run the command, or start the program you unpacked. Keep the terminal open while you work. Ctrl+C there stops it. <a href={`${start}#install-and-start`}>Install and start</a></p></li>
+          <li><h3>Start it</h3><p>Use the start command above. <code class="nb">npx alephgrid</code> and <code class="nb">uvx alephgrid</code> start it at once. Keep the terminal open while you work. Ctrl+C there stops it. <a href={`${start}#install-and-start`}>Install and start</a></p></li>
           <li><h3>A page opens</h3><p>It is the home screen, normally at <code>http://127.0.0.1:7878</code>. You need no account. <a href={`${start}#import-a-file`}>Import a file</a></p></li>
           <li><h3>Your data stays here</h3><p>Workbooks are kept in <code>alephgrid-data</code>, in the folder you started from.{hasWindows && <Fragment> The Windows commands with <code class="nb">--data-dir</code> keep them in your user folder.</Fragment>} <a href={`${url('/docs/operations/')}#what-is-on-disk`}>What is on disk</a></p></li>
         </ol>
@@ -177,9 +188,10 @@ const early = `(() => { const page = document.currentScript.parentElement; page.
     )}
 
     <section class="block" aria-labelledby="packages">
-      <div class="side"><h2 id="packages">Package managers</h2><p>All of them give you the same program.</p></div>
+      <div class="side"><h2 id="packages">Package managers</h2><p>{homebrewBehind ? `Homebrew has version ${homebrew?.version}. The others have ${v}.` : 'All of them give you the same program.'}</p></div>
       <div class="body">
         <Rows rows={[
+          homebrew && [withHomebrew.replace('With ', ''), homebrew.command],
           npm && ['npm, to keep it', 'npm install -g alephgrid'],
           pypi && ['pipx', 'pipx install alephgrid'],
           pypi && ['pip', 'pip install alephgrid'],

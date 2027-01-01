@@ -154,6 +154,30 @@ If a new version stores workbooks in another way, it changes each one when it fi
 into an empty folder. Work done since then is not in it. Before 1.0 the format can change with a release, so do not skip the
 backup. See the [versioning policy](../reference/versioning/).
 
+### From 0.6.0 to 0.7.0
+
+These notes come from the [changelog](https://github.com/alephgrid/alephgrid/blob/main/CHANGELOG.md).
+
+- **Back up first.** The storage format is the same, so no copy is made when a workbook first opens. To go back to 0.6.0,
+  restore that backup.
+- **Do not go on using a workbook in 0.6.0 after 0.7.0 has opened it.** Totals that 0.6.0 then saves wrong can stay wrong,
+  with no mark.
+- **The first open works out every formula over a Table again,** because 0.6.0 could save a wrong total. The cells are marked
+  as waiting until then. Formulas on hidden sheets are left out.
+- **Show hidden sheets that have formulas over Tables.** While such a sheet is hidden, its totals are old, and so is every
+  cell that reads them. Nothing marks them. Once shown, the sheet stays visible to everyone who can open the workbook until
+  the next version.
+- **Some of these sheets cannot be shown.** The message says that an earlier version may have damaged the formulas. Leave the
+  sheet as it is, and do not use numbers that come from it. If you need them now, enter the formulas again on a visible sheet.
+- **Some sheets can no longer be hidden, for now:** a sheet with a formula or a pivot table over a Table, or a data table that
+  depends on one, and a sheet whose cells such a formula or a column of a Table reads.
+- **Do not type a formula that reads a hidden sheet, or a Table on one.** It can show a wrong number.
+- If you hid a sheet in 0.6.0 or earlier, moved cells and then showed it again, check its formulas over Tables by hand.
+- **Make a new backup after the upgrade.** One made during a change could be incomplete in 0.6.0 and earlier. This finds such
+  a copy in an old backup: `alephgrid backup verify DIR --deep`.
+- On Linux, run the new install script again. It closes the settings file, which every user of the server could read. If other
+  people use that server, change the secrets that were in it.
+
 ### From 0.5 to 0.6.0
 
 - The storage format is the same as in 0.5.1. A workbook that uses something new may still not open in 0.5.1 again.
